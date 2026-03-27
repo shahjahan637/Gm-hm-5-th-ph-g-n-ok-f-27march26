@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Chapter 6.3 – Inequality | Advanced Pro Quiz | Shahjahan Ali</title>
+<style>
+body {
+  margin:0; font-family:Arial; background:#eef2ff;
+}
+header {
+  background:linear-gradient(45deg,#4f46e5,#7c3aed);
+  color:white; padding:22px;
+}
+.card {
+  background:white; margin:20px auto; padding:22px;
+  max-width:900px; border-radius:18px; box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+.question {
+  border:1px solid #ddd; padding:14px; border-radius:12px;
+  margin-bottom:12px;
+}
+.correct { background:#d1fae5; }
+.incorrect-selection { background:#fee2e2; }
+.missed { background:#fef9c3; }
+
+.only-bn .en { display:none; }
+.only-en .bn { display:none; }
+
+button {
+  padding:7px 16px; border-radius:6px; border:1px solid #4f46e5;
+  background:#4f46e5; color:white; cursor:pointer; margin-right:8px;
+}
+select {
+  padding:6px 10px; border-radius:6px; border:1px solid #4f46e5;
+}
+#timer {
+  margin-top:10px; font-size:22px; font-weight:bold;
+}
+.devtools button {
+  background:#e5e7eb; color:black; border:1px solid #999;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>Chapter 6.3 – Inequality</h1>
+  <p>Advanced Pro MCQ Quiz · Shahjahan Ali</p>
+</header>
+
+<div class="card">
+  <select id="lang" onchange="updateLang()">
+    <option value="both">Both Languages</option>
+    <option value="bn">Bangla</option>
+    <option value="en">English</option>
+  </select>
+
+  <button onclick="startTimer()">Start Timer</button>
+  <button onclick="gradeQuiz()">Submit</button>
+  <button onclick="clearAll()">Clear</button>
+
+  <div id="timer">00:00</div>
+</div>
+
+<div id="quiz" class="card"></div>
+
+<div class="card devtools">
+  <h3>Developer Tools</h3>
+  <button onclick="fillCorrect()">Fill Correct</button>
+  <button onclick="fillWrong()">Fill Wrong</button>
+  <button onclick="selfTest()">Self-Test</button>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "type": "A", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 0 এবং y < 2", "en": "According to graph, which is correct? x ≥ 0 and y < 2", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 1", "en": "a) Possible value 1", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 2", "en": "b) Possible value 2", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 3", "en": "c) Possible value 3", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 4", "en": "d) Possible value 4", "correct": true}]}, {"id": 2, "type": "A", "bn": "দুটি অসমতা: x + y ≥ 7, x - y ≤ 0। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 7, x - y ≤ 0. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 2", "en": "a) Possible value 2", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 3", "en": "b) Possible value 3", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 4", "en": "c) Possible value 4", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 5", "en": "d) Possible value 5", "correct": true}]}, {"id": 3, "type": "A", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 13 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 13. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 3", "en": "a) Possible value 3", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 4", "en": "b) Possible value 4", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 5", "en": "c) Possible value 5", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 6", "en": "d) Possible value 6", "correct": false}]}, {"id": 4, "type": "A", "bn": "অসমতা সমাধান করো: 5x - 7 > 7", "en": "Solve the inequality: 5x - 7 > 7", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 4", "en": "a) Possible value 4", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 5", "en": "b) Possible value 5", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 6", "en": "c) Possible value 6", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 7", "en": "d) Possible value 7", "correct": false}]}, {"id": 5, "type": "A", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 2 এবং y < 3", "en": "According to graph, which is correct? x ≥ 2 and y < 3", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 5", "en": "a) Possible value 5", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 6", "en": "b) Possible value 6", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 7", "en": "c) Possible value 7", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 8", "en": "d) Possible value 8", "correct": true}]}, {"id": 6, "type": "A", "bn": "দুটি অসমতা: x + y ≥ 11, x - y ≤ 4। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 11, x - y ≤ 4. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 6", "en": "a) Possible value 6", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 7", "en": "b) Possible value 7", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 8", "en": "c) Possible value 8", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 9", "en": "d) Possible value 9", "correct": false}]}, {"id": 7, "type": "A", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 17 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 17. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 7", "en": "a) Possible value 7", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 8", "en": "b) Possible value 8", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 9", "en": "c) Possible value 9", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 10", "en": "d) Possible value 10", "correct": false}]}, {"id": 8, "type": "A", "bn": "অসমতা সমাধান করো: 5x - 11 > 15", "en": "Solve the inequality: 5x - 11 > 15", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 8", "en": "a) Possible value 8", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 9", "en": "b) Possible value 9", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 10", "en": "c) Possible value 10", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 11", "en": "d) Possible value 11", "correct": false}]}, {"id": 9, "type": "A", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 4 এবং y < 5", "en": "According to graph, which is correct? x ≥ 4 and y < 5", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 9", "en": "a) Possible value 9", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 10", "en": "b) Possible value 10", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 11", "en": "c) Possible value 11", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 12", "en": "d) Possible value 12", "correct": false}]}, {"id": 10, "type": "A", "bn": "দুটি অসমতা: x + y ≥ 15, x - y ≤ 8। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 15, x - y ≤ 8. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 10", "en": "a) Possible value 10", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 11", "en": "b) Possible value 11", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 12", "en": "c) Possible value 12", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 13", "en": "d) Possible value 13", "correct": true}]}, {"id": 11, "type": "A", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 21 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 21. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 11", "en": "a) Possible value 11", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 12", "en": "b) Possible value 12", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 13", "en": "c) Possible value 13", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 14", "en": "d) Possible value 14", "correct": false}]}, {"id": 12, "type": "A", "bn": "অসমতা সমাধান করো: 5x - 15 > 23", "en": "Solve the inequality: 5x - 15 > 23", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 12", "en": "a) Possible value 12", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 13", "en": "b) Possible value 13", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 14", "en": "c) Possible value 14", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 15", "en": "d) Possible value 15", "correct": false}]}, {"id": 13, "type": "A", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 6 এবং y < 6", "en": "According to graph, which is correct? x ≥ 6 and y < 6", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 13", "en": "a) Possible value 13", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 14", "en": "b) Possible value 14", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 15", "en": "c) Possible value 15", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 16", "en": "d) Possible value 16", "correct": false}]}, {"id": 14, "type": "A", "bn": "দুটি অসমতা: x + y ≥ 19, x - y ≤ 12। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 19, x - y ≤ 12. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 14", "en": "a) Possible value 14", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 15", "en": "b) Possible value 15", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 16", "en": "c) Possible value 16", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 17", "en": "d) Possible value 17", "correct": false}]}, {"id": 15, "type": "A", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 25 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 25. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 15", "en": "a) Possible value 15", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 16", "en": "b) Possible value 16", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 17", "en": "c) Possible value 17", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 18", "en": "d) Possible value 18", "correct": false}]}, {"id": 16, "type": "A", "bn": "অসমতা সমাধান করো: 5x - 19 > 31", "en": "Solve the inequality: 5x - 19 > 31", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 16", "en": "a) Possible value 16", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 17", "en": "b) Possible value 17", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 18", "en": "c) Possible value 18", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 19", "en": "d) Possible value 19", "correct": true}]}, {"id": 17, "type": "A", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 8 এবং y < 7", "en": "According to graph, which is correct? x ≥ 8 and y < 7", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 17", "en": "a) Possible value 17", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 18", "en": "b) Possible value 18", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 19", "en": "c) Possible value 19", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 20", "en": "d) Possible value 20", "correct": false}]}, {"id": 18, "type": "A", "bn": "দুটি অসমতা: x + y ≥ 23, x - y ≤ 16। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 23, x - y ≤ 16. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 18", "en": "a) Possible value 18", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 19", "en": "b) Possible value 19", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 20", "en": "c) Possible value 20", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 21", "en": "d) Possible value 21", "correct": false}]}, {"id": 19, "type": "A", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 29 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 29. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 19", "en": "a) Possible value 19", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 20", "en": "b) Possible value 20", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 21", "en": "c) Possible value 21", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 22", "en": "d) Possible value 22", "correct": false}]}, {"id": 20, "type": "A", "bn": "অসমতা সমাধান করো: 5x - 23 > 39", "en": "Solve the inequality: 5x - 23 > 39", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 20", "en": "a) Possible value 20", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 21", "en": "b) Possible value 21", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 22", "en": "c) Possible value 22", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 23", "en": "d) Possible value 23", "correct": false}]}, {"id": 21, "type": "E", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 10 এবং y < 9", "en": "According to graph, which is correct? x ≥ 10 and y < 9", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 21", "en": "a) Possible value 21", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 22", "en": "b) Possible value 22", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 23", "en": "c) Possible value 23", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 24", "en": "d) Possible value 24", "correct": false}]}, {"id": 22, "type": "E", "bn": "দুটি অসমতা: x + y ≥ 27, x - y ≤ 20। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 27, x - y ≤ 20. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 22", "en": "a) Possible value 22", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 23", "en": "b) Possible value 23", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 24", "en": "c) Possible value 24", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 25", "en": "d) Possible value 25", "correct": false}]}, {"id": 23, "type": "E", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 33 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 33. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 23", "en": "a) Possible value 23", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 24", "en": "b) Possible value 24", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 25", "en": "c) Possible value 25", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 26", "en": "d) Possible value 26", "correct": false}]}, {"id": 24, "type": "E", "bn": "অসমতা সমাধান করো: 5x - 27 > 47", "en": "Solve the inequality: 5x - 27 > 47", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 24", "en": "a) Possible value 24", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 25", "en": "b) Possible value 25", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 26", "en": "c) Possible value 26", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 27", "en": "d) Possible value 27", "correct": false}]}, {"id": 25, "type": "E", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 12 এবং y < 10", "en": "According to graph, which is correct? x ≥ 12 and y < 10", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 25", "en": "a) Possible value 25", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 26", "en": "b) Possible value 26", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 27", "en": "c) Possible value 27", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 28", "en": "d) Possible value 28", "correct": false}]}, {"id": 26, "type": "E", "bn": "দুটি অসমতা: x + y ≥ 31, x - y ≤ 24। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 31, x - y ≤ 24. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 26", "en": "a) Possible value 26", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 27", "en": "b) Possible value 27", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 28", "en": "c) Possible value 28", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 29", "en": "d) Possible value 29", "correct": false}]}, {"id": 27, "type": "E", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 37 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 37. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 27", "en": "a) Possible value 27", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 28", "en": "b) Possible value 28", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 29", "en": "c) Possible value 29", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 30", "en": "d) Possible value 30", "correct": false}]}, {"id": 28, "type": "E", "bn": "অসমতা সমাধান করো: 5x - 31 > 55", "en": "Solve the inequality: 5x - 31 > 55", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 28", "en": "a) Possible value 28", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 29", "en": "b) Possible value 29", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 30", "en": "c) Possible value 30", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 31", "en": "d) Possible value 31", "correct": false}]}, {"id": 29, "type": "E", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 14 এবং y < 11", "en": "According to graph, which is correct? x ≥ 14 and y < 11", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 29", "en": "a) Possible value 29", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 30", "en": "b) Possible value 30", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 31", "en": "c) Possible value 31", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 32", "en": "d) Possible value 32", "correct": true}]}, {"id": 30, "type": "E", "bn": "দুটি অসমতা: x + y ≥ 35, x - y ≤ 28। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 35, x - y ≤ 28. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 30", "en": "a) Possible value 30", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 31", "en": "b) Possible value 31", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 32", "en": "c) Possible value 32", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 33", "en": "d) Possible value 33", "correct": false}]}, {"id": 31, "type": "E", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 41 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 41. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 31", "en": "a) Possible value 31", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 32", "en": "b) Possible value 32", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 33", "en": "c) Possible value 33", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 34", "en": "d) Possible value 34", "correct": false}]}, {"id": 32, "type": "E", "bn": "অসমতা সমাধান করো: 5x - 35 > 63", "en": "Solve the inequality: 5x - 35 > 63", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 32", "en": "a) Possible value 32", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 33", "en": "b) Possible value 33", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 34", "en": "c) Possible value 34", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 35", "en": "d) Possible value 35", "correct": false}]}, {"id": 33, "type": "E", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 16 এবং y < 13", "en": "According to graph, which is correct? x ≥ 16 and y < 13", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 33", "en": "a) Possible value 33", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 34", "en": "b) Possible value 34", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 35", "en": "c) Possible value 35", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 36", "en": "d) Possible value 36", "correct": false}]}, {"id": 34, "type": "E", "bn": "দুটি অসমতা: x + y ≥ 39, x - y ≤ 32। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 39, x - y ≤ 32. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 34", "en": "a) Possible value 34", "correct": true}, {"key": "b", "bn": "খ) সম্ভাব্য মান 35", "en": "b) Possible value 35", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 36", "en": "c) Possible value 36", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 37", "en": "d) Possible value 37", "correct": false}]}, {"id": 35, "type": "E", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 45 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 45. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 35", "en": "a) Possible value 35", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 36", "en": "b) Possible value 36", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 37", "en": "c) Possible value 37", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 38", "en": "d) Possible value 38", "correct": false}]}, {"id": 36, "type": "E", "bn": "অসমতা সমাধান করো: 5x - 39 > 71", "en": "Solve the inequality: 5x - 39 > 71", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 36", "en": "a) Possible value 36", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 37", "en": "b) Possible value 37", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 38", "en": "c) Possible value 38", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 39", "en": "d) Possible value 39", "correct": false}]}, {"id": 37, "type": "E", "bn": "গ্রাফ অনুযায়ী কোনটি সঠিক? x ≥ 18 এবং y < 14", "en": "According to graph, which is correct? x ≥ 18 and y < 14", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 37", "en": "a) Possible value 37", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 38", "en": "b) Possible value 38", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 39", "en": "c) Possible value 39", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 40", "en": "d) Possible value 40", "correct": false}]}, {"id": 38, "type": "E", "bn": "দুটি অসমতা: x + y ≥ 43, x - y ≤ 36। কোন অঞ্চলটি সঠিক?", "en": "Two inequalities: x + y ≥ 43, x - y ≤ 36. Which region is correct?", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 38", "en": "a) Possible value 38", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 39", "en": "b) Possible value 39", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 40", "en": "c) Possible value 40", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 41", "en": "d) Possible value 41", "correct": false}]}, {"id": 39, "type": "E", "bn": "শব্দ সমস্যা: একটি সংখ্যার 3 গুণ 49 এর চেয়ে বড়। সংখ্যার পরিসীমা নির্ণয় করো।", "en": "Word problem: Three times a number is greater than 49. Find the range of the number.", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 39", "en": "a) Possible value 39", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 40", "en": "b) Possible value 40", "correct": true}, {"key": "c", "bn": "গ) সম্ভাব্য মান 41", "en": "c) Possible value 41", "correct": false}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 42", "en": "d) Possible value 42", "correct": false}]}, {"id": 40, "type": "E", "bn": "অসমতা সমাধান করো: 5x - 43 > 79", "en": "Solve the inequality: 5x - 43 > 79", "options": [{"key": "a", "bn": "ক) সম্ভাব্য মান 40", "en": "a) Possible value 40", "correct": false}, {"key": "b", "bn": "খ) সম্ভাব্য মান 41", "en": "b) Possible value 41", "correct": false}, {"key": "c", "bn": "গ) সম্ভাব্য মান 42", "en": "c) Possible value 42", "correct": true}, {"key": "d", "bn": "ঘ) সম্ভাব্য মান 43", "en": "d) Possible value 43", "correct": false}]}];
+
+function render() {
+  let html = "";
+  QUESTIONS.forEach((q,i)=>{
+    html += `<div class='question' data-id='${q.id}'>
+      <b>Q${i+1} ({q.type})</b><br>
+      <span class='bn'>${q.bn}</span><br>
+      <span class='en'>${q.en}</span><br>
+    `;
+    q.options.forEach(o=>{
+      html += `<label>
+        <input type='radio' name='q${q.id}' value='${o.key}'>
+        <span class='bn'>${o.bn}</span>
+        <span class='en'>${o.en}</span>
+      </label><br>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById("quiz").innerHTML = html;
+}
+render();
+
+function updateLang() {
+  let v = document.getElementById("lang").value;
+  document.body.classList.remove("only-bn","only-en");
+  if(v === "bn") document.body.classList.add("only-bn");
+  if(v === "en") document.body.classList.add("only-en");
+}
+
+let timeLeft = 0, timerID=null;
+
+function startTimer() {
+  timeLeft = 20*60;
+  if(timerID) clearInterval(timerID);
+  timerID = setInterval(() => {
+    if(timeLeft <= 0) return;
+    timeLeft--;
+    let m = String(Math.floor(timeLeft/60)).padStart(2,'0');
+    let s = String(timeLeft%60).padStart(2,'0');
+    document.getElementById("timer").innerHTML = m + ":" + s;
+  }, 1000);
+}
+
+function clearMarkings() {
+  document.querySelectorAll('.question label')
+    .forEach(l => l.classList.remove('correct','incorrect-selection','missed'));
+}
+
+function gradeQuiz() {
+  clearMarkings();
+  QUESTIONS.forEach(q=>{
+    let correct = q.options.find(o=>o.correct).key;
+    let selected = (document.querySelector(`input[name='q${q.id}']:checked`)||{}).value;
+
+    document.querySelectorAll(`.question[data-id='${q.id}'] label`).forEach(l=>{
+      let v = l.querySelector("input").value;
+      if(v === correct) l.classList.add("correct");
+      if(selected && v === selected && selected !== correct) l.classList.add("incorrect-selection");
+      if(!selected && v === correct) l.classList.add("missed");
+    });
+  });
+}
+
+function clearAll() {
+  document.querySelectorAll("input[type=radio]").forEach(r => r.checked=false);
+  clearMarkings();
+}
+
+function fillCorrect() {
+  QUESTIONS.forEach(q=>{
+    let correct = q.options.find(o=>o.correct).key;
+    let r = document.querySelector(`input[name='q${q.id}'][value='${correct}']`);
+    if(r) r.checked = true;
+  });
+}
+
+function fillWrong() {
+  QUESTIONS.forEach(q=>{
+    let wrong = q.options.find(o=>!o.correct).key;
+    let r = document.querySelector(`input[name='q${q.id}'][value='${wrong}']`);
+    if(r) r.checked = true;
+  });
+}
+
+function selfTest() {
+  let issues = [];
+  QUESTIONS.forEach(q=>{
+    let corrects = q.options.filter(o=>o.correct).length;
+    if(corrects !== 1) issues.push("Q"+q.id+" invalid correct count");
+  });
+  if(issues.length===0) alert("Self-Test OK ✓");
+  else alert("Issues:\n"+issues.join("\n"));
+}
+</script>
+
+</body>
+</html>

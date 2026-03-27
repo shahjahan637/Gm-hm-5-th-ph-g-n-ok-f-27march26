@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>Brahmagupta Theorem – 20 Olympiad MCQ</title>
+<style>body{font-family:Arial;padding:20px;}</style>
+<script>
+function grade(){
+ let s=0;
+ document.querySelectorAll("input[type=radio]:checked").forEach(r=>{if(r.value==='c') s++;});
+ document.getElementById('s').innerText="Score: "+s+"/20";
+}
+</script>
+</head>
+<body>
+<h2>Advanced Pro Geometry – Brahmagupta Theorem (20 Olympiad MCQ)</h2>
+<ol>
+<li><b>Q1.</b> 
+Brahmagupta's formula for cyclic quadrilateral area is?
+<br><label><input type='radio' name='q1' value=c> √((s−a)(s−b)(s−c)(s−d))</label><br><label><input type='radio' name='q1' value=x> √(abcd)</label><br><label><input type='radio' name='q1' value=x> (a+b+c+d)/2</label><br><label><input type='radio' name='q1' value=x> ½(ac+bd)</label><br></li><li><b>Q2.</b> 
+Brahmagupta reduces to Heron's formula when?
+<br><label><input type='radio' name='q2' value=x> Quadrilateral is convex</label><br><label><input type='radio' name='q2' value=x> Two opposite sides equal</label><br><label><input type='radio' name='q2' value=c> When it becomes a triangle (one side=0)</label><br><label><input type='radio' name='q2' value=x> Circle radius is 1</label><br></li><li><b>Q3.</b> 
+For a cyclic quadrilateral, opposite angles sum to?
+<br><label><input type='radio' name='q3' value=x> 90°</label><br><label><input type='radio' name='q3' value=x> 120°</label><br><label><input type='radio' name='q3' value=c> 180°</label><br><label><input type='radio' name='q3' value=x> 270°</label><br></li><li><b>Q4.</b> 
+If sides of cyclic quadrilateral are a,b,c,d, semiperimeter s =?
+<br><label><input type='radio' name='q4' value=x> a+b+c+d</label><br><label><input type='radio' name='q4' value=c> (a+b+c+d)/2</label><br><label><input type='radio' name='q4' value=x> ac+bd</label><br><label><input type='radio' name='q4' value=x> (ab+cd)/2</label><br></li><li><b>Q5.</b> 
+Brahmagupta works only when figure is?
+<br><label><input type='radio' name='q5' value=c> Cyclic</label><br><label><input type='radio' name='q5' value=x> Convex</label><br><label><input type='radio' name='q5' value=x> Concave</label><br><label><input type='radio' name='q5' value=x> Orthogonal</label><br></li><li><b>Q6.</b> 
+If quadrilateral not cyclic, then Brahmagupta area becomes?
+<br><label><input type='radio' name='q6' value=x> Exact</label><br><label><input type='radio' name='q6' value=x> Upper bound</label><br><label><input type='radio' name='q6' value=x> Lower bound</label><br><label><input type='radio' name='q6' value=c> Incorrect</label><br></li><li><b>Q7.</b> 
+A cyclic quadrilateral with one right angle has area?
+<br><label><input type='radio' name='q7' value=c> (product of diagonals)/2</label><br><label><input type='radio' name='q7' value=x> ab</label><br><label><input type='radio' name='q7' value=x> √((s−a)(s−b)(s−c)(s−d))</label><br><label><input type='radio' name='q7' value=x> ½(a+c)(b+d)</label><br></li><li><b>Q8.</b> 
+If cyclic quadrilateral has diameter as one side, opposite angle is?
+<br><label><input type='radio' name='q8' value=x> 30°</label><br><label><input type='radio' name='q8' value=x> 45°</label><br><label><input type='radio' name='q8' value=x> 60°</label><br><label><input type='radio' name='q8' value=c> 90°</label><br></li><li><b>Q9.</b> 
+Maximum area for fixed sides occurs when?
+<br><label><input type='radio' name='q9' value=x> Concave</label><br><label><input type='radio' name='q9' value=x> Tangential</label><br><label><input type='radio' name='q9' value=x> Self-intersecting</label><br><label><input type='radio' name='q9' value=c> Cyclic</label><br></li><li><b>Q10.</b> 
+Diagonal rule for cyclic quadrilateral?
+<br><label><input type='radio' name='q10' value=c> AB·CD = AD·BC</label><br><label><input type='radio' name='q10' value=x> Opposite angles equal</label><br><label><input type='radio' name='q10' value=x> Arc lengths equal</label><br><label><input type='radio' name='q10' value=x> Perpendicular diagonals</label><br></li><li><b>Q11.</b> 
+Cyclic condition using sides: a² + c² + b² + d² equals?
+<br><label><input type='radio' name='q11' value=x> (ac + bd)</label><br><label><input type='radio' name='q11' value=x> 4R²</label><br><label><input type='radio' name='q11' value=x> 2(ac+bd)·cosθ</label><br><label><input type='radio' name='q11' value=c> Diagonal expression</label><br></li><li><b>Q12.</b> 
+If a=b=c=d in a cyclic quadrilateral, shape is?
+<br><label><input type='radio' name='q12' value=c> Square</label><br><label><input type='radio' name='q12' value=x> Rhombus</label><br><label><input type='radio' name='q12' value=x> Kite</label><br><label><input type='radio' name='q12' value=x> Rectangle</label><br></li><li><b>Q13.</b> 
+Area using sides & opposite angles: area =?
+<br><label><input type='radio' name='q13' value=x> ac sin(A)</label><br><label><input type='radio' name='q13' value=x> bd sin(B)</label><br><label><input type='radio' name='q13' value=c> √((s−a)(s−b)(s−c)(s−d))</label><br><label><input type='radio' name='q13' value=x> ½(ac+bd)sin(θ)</label><br></li><li><b>Q14.</b> 
+A cyclic quadrilateral with equal opposite sides is?
+<br><label><input type='radio' name='q14' value=c> Isosceles trapezium</label><br><label><input type='radio' name='q14' value=x> Square</label><br><label><input type='radio' name='q14' value=x> Rectangle</label><br><label><input type='radio' name='q14' value=x> Rhombus</label><br></li><li><b>Q15.</b> 
+If ∠A = 100° in cyclic quadrilateral, ∠C =?
+<br><label><input type='radio' name='q15' value=c> 80°</label><br><label><input type='radio' name='q15' value=x> 100°</label><br><label><input type='radio' name='q15' value=x> 40°</label><br><label><input type='radio' name='q15' value=x> 60°</label><br></li><li><b>Q16.</b> 
+If diagonals of a cyclic quadrilateral are perpendicular, area equals?
+<br><label><input type='radio' name='q16' value=x> ½(ac+bd)</label><br><label><input type='radio' name='q16' value=c> ½pq</label><br><label><input type='radio' name='q16' value=x> p+q</label><br><label><input type='radio' name='q16' value=x> s²</label><br></li><li><b>Q17.</b> 
+When two sides a,b are perpendicular inside circle, quadrilateral formed is?
+<br><label><input type='radio' name='q17' value=c> Cyclic</label><br><label><input type='radio' name='q17' value=x> Concave</label><br><label><input type='radio' name='q17' value=x> Self-crossing</label><br><label><input type='radio' name='q17' value=x> Impossible</label><br></li><li><b>Q18.</b> 
+In a cyclic quadrilateral, if a=c and b=d, shape must be?
+<br><label><input type='radio' name='q18' value=c> Rectangle</label><br><label><input type='radio' name='q18' value=x> Isosceles trapezoid</label><br><label><input type='radio' name='q18' value=x> Parallelogram</label><br><label><input type='radio' name='q18' value=x> Rhombus</label><br></li><li><b>Q19.</b> 
+For fixed perimeter, max area quadrilateral is?
+<br><label><input type='radio' name='q19' value=x> Square</label><br><label><input type='radio' name='q19' value=x> Rectangle</label><br><label><input type='radio' name='q19' value=c> Cyclic & symmetric</label><br><label><input type='radio' name='q19' value=x> Right trapezoid</label><br></li><li><b>Q20.</b> 
+If two angles sum to 200°, quadrilateral is?
+<br><label><input type='radio' name='q20' value=x> Always cyclic</label><br><label><input type='radio' name='q20' value=c> Never cyclic</label><br><label><input type='radio' name='q20' value=x> Possibly cyclic</label><br><label><input type='radio' name='q20' value=x> Orthogonal</label><br></li>
+</ol>
+<button onclick='grade()'>Submit</button>
+<p id='s'></p>
+</body>
+</html>

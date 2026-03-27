@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 5 – Advanced Pro Quiz | Shahjahan Ali</title>
+<style>
+body { font-family: Arial; margin:0; background:#eef2ff; }
+header { background:#4f46e5; color:white; padding:20px; }
+.card { background:white; margin:20px auto; padding:20px; border-radius:16px; max-width:900px; }
+.question { border:1px solid #ccc; padding:12px; margin-bottom:10px; border-radius:10px; }
+.correct { background:#d1fae5; }
+.incorrect-selection { background:#fee2e2; }
+.missed { background:#fef9c3; }
+.only-bn .en { display:none; }
+.only-en .bn { display:none; }
+</style>
+</head>
+<body>
+<header>
+<h1>Chapter 5 – Advanced Pro MCQ Quiz</h1>
+<p>Shahjahan Ali</p>
+</header>
+
+<div class="card">
+<select id="lang" onchange="updateLang()">
+<option value="both">Both Languages</option>
+<option value="bn">Bangla</option>
+<option value="en">English</option>
+</select>
+<button onclick="startQuiz()">Start Timer</button>
+<button onclick="gradeQuiz()">Submit</button>
+<button onclick="clearAll()">Clear</button>
+<div id="timer" style="font-size:22px;font-weight:bold;margin-top:10px;">00:00</div>
+</div>
+
+<div id="quiz" class="card"></div>
+
+<script>
+const QUESTIONS = [{"id": 1, "type": "A", "bn": "সমীকরণটি সমাধান করো: x² - 4x + 6 = 0", "en": "Solve: x² - 4x + 6 = 0", "options": [{"key": "a", "bn": "ক) মান 1", "en": "a) value 1", "correct": false}, {"key": "b", "bn": "খ) মান 2", "en": "b) value 2", "correct": true}, {"key": "c", "bn": "গ) মান 3", "en": "c) value 3", "correct": false}, {"key": "d", "bn": "ঘ) মান 4", "en": "d) value 4", "correct": false}]}, {"id": 2, "type": "A", "bn": "সমীকরণ সমাধান করো: √(x+2) + √(x-1) = 4", "en": "Solve: √(x+2) + √(x-1) = 4", "options": [{"key": "a", "bn": "ক) মান 2", "en": "a) value 2", "correct": false}, {"key": "b", "bn": "খ) মান 3", "en": "b) value 3", "correct": true}, {"key": "c", "bn": "গ) মান 4", "en": "c) value 4", "correct": false}, {"key": "d", "bn": "ঘ) মান 5", "en": "d) value 5", "correct": false}]}, {"id": 3, "type": "A", "bn": "সূচকীয় সমীকরণ: 2^(2x-3) = 2^6", "en": "Exponential: 2^(2x-3) = 2^6", "options": [{"key": "a", "bn": "ক) মান 3", "en": "a) value 3", "correct": false}, {"key": "b", "bn": "খ) মান 4", "en": "b) value 4", "correct": false}, {"key": "c", "bn": "গ) মান 5", "en": "c) value 5", "correct": true}, {"key": "d", "bn": "ঘ) মান 6", "en": "d) value 6", "correct": false}]}, {"id": 4, "type": "A", "bn": "যুগপৎ সমীকরণ: x+y = 9, xy = 7", "en": "Simultaneous: x+y = 9, xy = 7", "options": [{"key": "a", "bn": "ক) মান 4", "en": "a) value 4", "correct": false}, {"key": "b", "bn": "খ) মান 5", "en": "b) value 5", "correct": true}, {"key": "c", "bn": "গ) মান 6", "en": "c) value 6", "correct": false}, {"key": "d", "bn": "ঘ) মান 7", "en": "d) value 7", "correct": false}]}, {"id": 5, "type": "A", "bn": "সমীকরণটি সমাধান করো: x² - 8x + 10 = 0", "en": "Solve: x² - 8x + 10 = 0", "options": [{"key": "a", "bn": "ক) মান 5", "en": "a) value 5", "correct": false}, {"key": "b", "bn": "খ) মান 6", "en": "b) value 6", "correct": false}, {"key": "c", "bn": "গ) মান 7", "en": "c) value 7", "correct": true}, {"key": "d", "bn": "ঘ) মান 8", "en": "d) value 8", "correct": false}]}, {"id": 6, "type": "A", "bn": "সমীকরণ সমাধান করো: √(x+6) + √(x-3) = 6", "en": "Solve: √(x+6) + √(x-3) = 6", "options": [{"key": "a", "bn": "ক) মান 6", "en": "a) value 6", "correct": true}, {"key": "b", "bn": "খ) মান 7", "en": "b) value 7", "correct": false}, {"key": "c", "bn": "গ) মান 8", "en": "c) value 8", "correct": false}, {"key": "d", "bn": "ঘ) মান 9", "en": "d) value 9", "correct": false}]}, {"id": 7, "type": "A", "bn": "সূচকীয় সমীকরণ: 3^(2x-2) = 3^3", "en": "Exponential: 3^(2x-2) = 3^3", "options": [{"key": "a", "bn": "ক) মান 7", "en": "a) value 7", "correct": false}, {"key": "b", "bn": "খ) মান 8", "en": "b) value 8", "correct": false}, {"key": "c", "bn": "গ) মান 9", "en": "c) value 9", "correct": true}, {"key": "d", "bn": "ঘ) মান 10", "en": "d) value 10", "correct": false}]}, {"id": 8, "type": "A", "bn": "যুগপৎ সমীকরণ: x+y = 13, xy = 11", "en": "Simultaneous: x+y = 13, xy = 11", "options": [{"key": "a", "bn": "ক) মান 8", "en": "a) value 8", "correct": false}, {"key": "b", "bn": "খ) মান 9", "en": "b) value 9", "correct": false}, {"key": "c", "bn": "গ) মান 10", "en": "c) value 10", "correct": false}, {"key": "d", "bn": "ঘ) মান 11", "en": "d) value 11", "correct": true}]}, {"id": 9, "type": "A", "bn": "সমীকরণটি সমাধান করো: x² - 12x + 14 = 0", "en": "Solve: x² - 12x + 14 = 0", "options": [{"key": "a", "bn": "ক) মান 9", "en": "a) value 9", "correct": false}, {"key": "b", "bn": "খ) মান 10", "en": "b) value 10", "correct": true}, {"key": "c", "bn": "গ) মান 11", "en": "c) value 11", "correct": false}, {"key": "d", "bn": "ঘ) মান 12", "en": "d) value 12", "correct": false}]}, {"id": 10, "type": "A", "bn": "সমীকরণ সমাধান করো: √(x+10) + √(x-5) = 7", "en": "Solve: √(x+10) + √(x-5) = 7", "options": [{"key": "a", "bn": "ক) মান 10", "en": "a) value 10", "correct": false}, {"key": "b", "bn": "খ) মান 11", "en": "b) value 11", "correct": true}, {"key": "c", "bn": "গ) মান 12", "en": "c) value 12", "correct": false}, {"key": "d", "bn": "ঘ) মান 13", "en": "d) value 13", "correct": false}]}, {"id": 11, "type": "A", "bn": "সূচকীয় সমীকরণ: 4^(2x-1) = 4^7", "en": "Exponential: 4^(2x-1) = 4^7", "options": [{"key": "a", "bn": "ক) মান 11", "en": "a) value 11", "correct": false}, {"key": "b", "bn": "খ) মান 12", "en": "b) value 12", "correct": false}, {"key": "c", "bn": "গ) মান 13", "en": "c) value 13", "correct": true}, {"key": "d", "bn": "ঘ) মান 14", "en": "d) value 14", "correct": false}]}, {"id": 12, "type": "A", "bn": "যুগপৎ সমীকরণ: x+y = 17, xy = 15", "en": "Simultaneous: x+y = 17, xy = 15", "options": [{"key": "a", "bn": "ক) মান 12", "en": "a) value 12", "correct": false}, {"key": "b", "bn": "খ) মান 13", "en": "b) value 13", "correct": true}, {"key": "c", "bn": "গ) মান 14", "en": "c) value 14", "correct": false}, {"key": "d", "bn": "ঘ) মান 15", "en": "d) value 15", "correct": false}]}, {"id": 13, "type": "A", "bn": "সমীকরণটি সমাধান করো: x² - 16x + 18 = 0", "en": "Solve: x² - 16x + 18 = 0", "options": [{"key": "a", "bn": "ক) মান 13", "en": "a) value 13", "correct": true}, {"key": "b", "bn": "খ) মান 14", "en": "b) value 14", "correct": false}, {"key": "c", "bn": "গ) মান 15", "en": "c) value 15", "correct": false}, {"key": "d", "bn": "ঘ) মান 16", "en": "d) value 16", "correct": false}]}, {"id": 14, "type": "A", "bn": "সমীকরণ সমাধান করো: √(x+14) + √(x-7) = 8", "en": "Solve: √(x+14) + √(x-7) = 8", "options": [{"key": "a", "bn": "ক) মান 14", "en": "a) value 14", "correct": false}, {"key": "b", "bn": "খ) মান 15", "en": "b) value 15", "correct": false}, {"key": "c", "bn": "গ) মান 16", "en": "c) value 16", "correct": true}, {"key": "d", "bn": "ঘ) মান 17", "en": "d) value 17", "correct": false}]}, {"id": 15, "type": "A", "bn": "সূচকীয় সমীকরণ: 2^(2x-0) = 2^4", "en": "Exponential: 2^(2x-0) = 2^4", "options": [{"key": "a", "bn": "ক) মান 15", "en": "a) value 15", "correct": false}, {"key": "b", "bn": "খ) মান 16", "en": "b) value 16", "correct": false}, {"key": "c", "bn": "গ) মান 17", "en": "c) value 17", "correct": true}, {"key": "d", "bn": "ঘ) মান 18", "en": "d) value 18", "correct": false}]}, {"id": 16, "type": "A", "bn": "যুগপৎ সমীকরণ: x+y = 21, xy = 19", "en": "Simultaneous: x+y = 21, xy = 19", "options": [{"key": "a", "bn": "ক) মান 16", "en": "a) value 16", "correct": false}, {"key": "b", "bn": "খ) মান 17", "en": "b) value 17", "correct": true}, {"key": "c", "bn": "গ) মান 18", "en": "c) value 18", "correct": false}, {"key": "d", "bn": "ঘ) মান 19", "en": "d) value 19", "correct": false}]}, {"id": 17, "type": "A", "bn": "সমীকরণটি সমাধান করো: x² - 20x + 22 = 0", "en": "Solve: x² - 20x + 22 = 0", "options": [{"key": "a", "bn": "ক) মান 17", "en": "a) value 17", "correct": false}, {"key": "b", "bn": "খ) মান 18", "en": "b) value 18", "correct": false}, {"key": "c", "bn": "গ) মান 19", "en": "c) value 19", "correct": false}, {"key": "d", "bn": "ঘ) মান 20", "en": "d) value 20", "correct": true}]}, {"id": 18, "type": "A", "bn": "সমীকরণ সমাধান করো: √(x+18) + √(x-9) = 10", "en": "Solve: √(x+18) + √(x-9) = 10", "options": [{"key": "a", "bn": "ক) মান 18", "en": "a) value 18", "correct": false}, {"key": "b", "bn": "খ) মান 19", "en": "b) value 19", "correct": false}, {"key": "c", "bn": "গ) মান 20", "en": "c) value 20", "correct": true}, {"key": "d", "bn": "ঘ) মান 21", "en": "d) value 21", "correct": false}]}, {"id": 19, "type": "A", "bn": "সূচকীয় সমীকরণ: 3^(2x-4) = 3^8", "en": "Exponential: 3^(2x-4) = 3^8", "options": [{"key": "a", "bn": "ক) মান 19", "en": "a) value 19", "correct": false}, {"key": "b", "bn": "খ) মান 20", "en": "b) value 20", "correct": true}, {"key": "c", "bn": "গ) মান 21", "en": "c) value 21", "correct": false}, {"key": "d", "bn": "ঘ) মান 22", "en": "d) value 22", "correct": false}]}, {"id": 20, "type": "A", "bn": "যুগপৎ সমীকরণ: x+y = 25, xy = 23", "en": "Simultaneous: x+y = 25, xy = 23", "options": [{"key": "a", "bn": "ক) মান 20", "en": "a) value 20", "correct": false}, {"key": "b", "bn": "খ) মান 21", "en": "b) value 21", "correct": false}, {"key": "c", "bn": "গ) মান 22", "en": "c) value 22", "correct": true}, {"key": "d", "bn": "ঘ) মান 23", "en": "d) value 23", "correct": false}]}, {"id": 21, "type": "E", "bn": "সমীকরণটি সমাধান করো: x² - 24x + 26 = 0", "en": "Solve: x² - 24x + 26 = 0", "options": [{"key": "a", "bn": "ক) মান 21", "en": "a) value 21", "correct": true}, {"key": "b", "bn": "খ) মান 22", "en": "b) value 22", "correct": false}, {"key": "c", "bn": "গ) মান 23", "en": "c) value 23", "correct": false}, {"key": "d", "bn": "ঘ) মান 24", "en": "d) value 24", "correct": false}]}, {"id": 22, "type": "E", "bn": "সমীকরণ সমাধান করো: √(x+22) + √(x-11) = 11", "en": "Solve: √(x+22) + √(x-11) = 11", "options": [{"key": "a", "bn": "ক) মান 22", "en": "a) value 22", "correct": false}, {"key": "b", "bn": "খ) মান 23", "en": "b) value 23", "correct": false}, {"key": "c", "bn": "গ) মান 24", "en": "c) value 24", "correct": false}, {"key": "d", "bn": "ঘ) মান 25", "en": "d) value 25", "correct": true}]}, {"id": 23, "type": "E", "bn": "সূচকীয় সমীকরণ: 4^(2x-3) = 4^5", "en": "Exponential: 4^(2x-3) = 4^5", "options": [{"key": "a", "bn": "ক) মান 23", "en": "a) value 23", "correct": false}, {"key": "b", "bn": "খ) মান 24", "en": "b) value 24", "correct": true}, {"key": "c", "bn": "গ) মান 25", "en": "c) value 25", "correct": false}, {"key": "d", "bn": "ঘ) মান 26", "en": "d) value 26", "correct": false}]}, {"id": 24, "type": "E", "bn": "যুগপৎ সমীকরণ: x+y = 29, xy = 27", "en": "Simultaneous: x+y = 29, xy = 27", "options": [{"key": "a", "bn": "ক) মান 24", "en": "a) value 24", "correct": true}, {"key": "b", "bn": "খ) মান 25", "en": "b) value 25", "correct": false}, {"key": "c", "bn": "গ) মান 26", "en": "c) value 26", "correct": false}, {"key": "d", "bn": "ঘ) মান 27", "en": "d) value 27", "correct": false}]}, {"id": 25, "type": "E", "bn": "সমীকরণটি সমাধান করো: x² - 28x + 30 = 0", "en": "Solve: x² - 28x + 30 = 0", "options": [{"key": "a", "bn": "ক) মান 25", "en": "a) value 25", "correct": true}, {"key": "b", "bn": "খ) মান 26", "en": "b) value 26", "correct": false}, {"key": "c", "bn": "গ) মান 27", "en": "c) value 27", "correct": false}, {"key": "d", "bn": "ঘ) মান 28", "en": "d) value 28", "correct": false}]}, {"id": 26, "type": "E", "bn": "সমীকরণ সমাধান করো: √(x+26) + √(x-13) = 12", "en": "Solve: √(x+26) + √(x-13) = 12", "options": [{"key": "a", "bn": "ক) মান 26", "en": "a) value 26", "correct": false}, {"key": "b", "bn": "খ) মান 27", "en": "b) value 27", "correct": false}, {"key": "c", "bn": "গ) মান 28", "en": "c) value 28", "correct": true}, {"key": "d", "bn": "ঘ) মান 29", "en": "d) value 29", "correct": false}]}, {"id": 27, "type": "E", "bn": "সূচকীয় সমীকরণ: 2^(2x-2) = 2^9", "en": "Exponential: 2^(2x-2) = 2^9", "options": [{"key": "a", "bn": "ক) মান 27", "en": "a) value 27", "correct": false}, {"key": "b", "bn": "খ) মান 28", "en": "b) value 28", "correct": false}, {"key": "c", "bn": "গ) মান 29", "en": "c) value 29", "correct": false}, {"key": "d", "bn": "ঘ) মান 30", "en": "d) value 30", "correct": true}]}, {"id": 28, "type": "E", "bn": "যুগপৎ সমীকরণ: x+y = 33, xy = 31", "en": "Simultaneous: x+y = 33, xy = 31", "options": [{"key": "a", "bn": "ক) মান 28", "en": "a) value 28", "correct": false}, {"key": "b", "bn": "খ) মান 29", "en": "b) value 29", "correct": false}, {"key": "c", "bn": "গ) মান 30", "en": "c) value 30", "correct": false}, {"key": "d", "bn": "ঘ) মান 31", "en": "d) value 31", "correct": true}]}, {"id": 29, "type": "E", "bn": "সমীকরণটি সমাধান করো: x² - 32x + 34 = 0", "en": "Solve: x² - 32x + 34 = 0", "options": [{"key": "a", "bn": "ক) মান 29", "en": "a) value 29", "correct": true}, {"key": "b", "bn": "খ) মান 30", "en": "b) value 30", "correct": false}, {"key": "c", "bn": "গ) মান 31", "en": "c) value 31", "correct": false}, {"key": "d", "bn": "ঘ) মান 32", "en": "d) value 32", "correct": false}]}, {"id": 30, "type": "E", "bn": "সমীকরণ সমাধান করো: √(x+30) + √(x-15) = 14", "en": "Solve: √(x+30) + √(x-15) = 14", "options": [{"key": "a", "bn": "ক) মান 30", "en": "a) value 30", "correct": false}, {"key": "b", "bn": "খ) মান 31", "en": "b) value 31", "correct": false}, {"key": "c", "bn": "গ) মান 32", "en": "c) value 32", "correct": false}, {"key": "d", "bn": "ঘ) মান 33", "en": "d) value 33", "correct": true}]}, {"id": 31, "type": "E", "bn": "সূচকীয় সমীকরণ: 3^(2x-1) = 3^6", "en": "Exponential: 3^(2x-1) = 3^6", "options": [{"key": "a", "bn": "ক) মান 31", "en": "a) value 31", "correct": false}, {"key": "b", "bn": "খ) মান 32", "en": "b) value 32", "correct": false}, {"key": "c", "bn": "গ) মান 33", "en": "c) value 33", "correct": false}, {"key": "d", "bn": "ঘ) মান 34", "en": "d) value 34", "correct": true}]}, {"id": 32, "type": "E", "bn": "যুগপৎ সমীকরণ: x+y = 37, xy = 35", "en": "Simultaneous: x+y = 37, xy = 35", "options": [{"key": "a", "bn": "ক) মান 32", "en": "a) value 32", "correct": true}, {"key": "b", "bn": "খ) মান 33", "en": "b) value 33", "correct": false}, {"key": "c", "bn": "গ) মান 34", "en": "c) value 34", "correct": false}, {"key": "d", "bn": "ঘ) মান 35", "en": "d) value 35", "correct": false}]}, {"id": 33, "type": "E", "bn": "সমীকরণটি সমাধান করো: x² - 36x + 38 = 0", "en": "Solve: x² - 36x + 38 = 0", "options": [{"key": "a", "bn": "ক) মান 33", "en": "a) value 33", "correct": false}, {"key": "b", "bn": "খ) মান 34", "en": "b) value 34", "correct": false}, {"key": "c", "bn": "গ) মান 35", "en": "c) value 35", "correct": true}, {"key": "d", "bn": "ঘ) মান 36", "en": "d) value 36", "correct": false}]}, {"id": 34, "type": "E", "bn": "সমীকরণ সমাধান করো: √(x+34) + √(x-17) = 15", "en": "Solve: √(x+34) + √(x-17) = 15", "options": [{"key": "a", "bn": "ক) মান 34", "en": "a) value 34", "correct": false}, {"key": "b", "bn": "খ) মান 35", "en": "b) value 35", "correct": false}, {"key": "c", "bn": "গ) মান 36", "en": "c) value 36", "correct": true}, {"key": "d", "bn": "ঘ) মান 37", "en": "d) value 37", "correct": false}]}, {"id": 35, "type": "E", "bn": "সূচকীয় সমীকরণ: 4^(2x-0) = 4^3", "en": "Exponential: 4^(2x-0) = 4^3", "options": [{"key": "a", "bn": "ক) মান 35", "en": "a) value 35", "correct": false}, {"key": "b", "bn": "খ) মান 36", "en": "b) value 36", "correct": false}, {"key": "c", "bn": "গ) মান 37", "en": "c) value 37", "correct": true}, {"key": "d", "bn": "ঘ) মান 38", "en": "d) value 38", "correct": false}]}, {"id": 36, "type": "E", "bn": "যুগপৎ সমীকরণ: x+y = 41, xy = 39", "en": "Simultaneous: x+y = 41, xy = 39", "options": [{"key": "a", "bn": "ক) মান 36", "en": "a) value 36", "correct": true}, {"key": "b", "bn": "খ) মান 37", "en": "b) value 37", "correct": false}, {"key": "c", "bn": "গ) মান 38", "en": "c) value 38", "correct": false}, {"key": "d", "bn": "ঘ) মান 39", "en": "d) value 39", "correct": false}]}, {"id": 37, "type": "E", "bn": "সমীকরণটি সমাধান করো: x² - 40x + 42 = 0", "en": "Solve: x² - 40x + 42 = 0", "options": [{"key": "a", "bn": "ক) মান 37", "en": "a) value 37", "correct": false}, {"key": "b", "bn": "খ) মান 38", "en": "b) value 38", "correct": false}, {"key": "c", "bn": "গ) মান 39", "en": "c) value 39", "correct": true}, {"key": "d", "bn": "ঘ) মান 40", "en": "d) value 40", "correct": false}]}, {"id": 38, "type": "E", "bn": "সমীকরণ সমাধান করো: √(x+38) + √(x-19) = 16", "en": "Solve: √(x+38) + √(x-19) = 16", "options": [{"key": "a", "bn": "ক) মান 38", "en": "a) value 38", "correct": false}, {"key": "b", "bn": "খ) মান 39", "en": "b) value 39", "correct": true}, {"key": "c", "bn": "গ) মান 40", "en": "c) value 40", "correct": false}, {"key": "d", "bn": "ঘ) মান 41", "en": "d) value 41", "correct": false}]}, {"id": 39, "type": "E", "bn": "সূচকীয় সমীকরণ: 2^(2x-4) = 2^7", "en": "Exponential: 2^(2x-4) = 2^7", "options": [{"key": "a", "bn": "ক) মান 39", "en": "a) value 39", "correct": true}, {"key": "b", "bn": "খ) মান 40", "en": "b) value 40", "correct": false}, {"key": "c", "bn": "গ) মান 41", "en": "c) value 41", "correct": false}, {"key": "d", "bn": "ঘ) মান 42", "en": "d) value 42", "correct": false}]}, {"id": 40, "type": "E", "bn": "যুগপৎ সমীকরণ: x+y = 45, xy = 43", "en": "Simultaneous: x+y = 45, xy = 43", "options": [{"key": "a", "bn": "ক) মান 40", "en": "a) value 40", "correct": false}, {"key": "b", "bn": "খ) মান 41", "en": "b) value 41", "correct": true}, {"key": "c", "bn": "গ) মান 42", "en": "c) value 42", "correct": false}, {"key": "d", "bn": "ঘ) মান 43", "en": "d) value 43", "correct": false}]}];
+
+function render() {
+  let out="";
+  QUESTIONS.forEach((q,i)=>{
+    out+=`<div class='question' data-id='${q.id}'>
+      <b>Q${i+1} ({q.type})</b><br>
+      <span class='bn'>${q.bn}</span><br>
+      <span class='en'>${q.en}</span><br>`;
+    q.options.forEach(o=>{
+      out+=`<label><input type='radio' name='q${q.id}' value='${o.key}'>
+            <span class='bn'>${o.bn}</span> <span class='en'>${o.en}</span></label><br>`;
+    });
+    out+=`</div>`;
+  });
+  document.getElementById("quiz").innerHTML=out;
+}
+render();
+
+function updateLang(){
+  let v=document.getElementById("lang").value;
+  document.body.classList.remove("only-bn","only-en");
+  if(v==="bn") document.body.classList.add("only-bn");
+  if(v==="en") document.body.classList.add("only-en");
+}
+
+let t=0, iv=null;
+function startQuiz(){
+  t=20*60;
+  if(iv) clearInterval(iv);
+  iv=setInterval(()=>{
+    if(t<=0) return;
+    t--;
+    let m=String(Math.floor(t/60)).padStart(2,'0');
+    let s=String(t%60).padStart(2,'0');
+    document.getElementById("timer").innerText=m+":"+s;
+  },1000);
+}
+
+function clearHighlights(){
+ document.querySelectorAll('.question label').forEach(l=>l.classList.remove('correct','incorrect-selection','missed'));
+}
+
+function gradeQuiz(){
+ clearHighlights();
+ QUESTIONS.forEach(q=>{
+   let correct=q.options.find(o=>o.correct).key;
+   let sel=(document.querySelector(`input[name="q${q.id}"]:checked`)||{}).value;
+   document.querySelectorAll(`.question[data-id="${q.id}"] label`).forEach(l=>{
+     let v=l.querySelector('input').value;
+     if(v===correct) l.classList.add("correct");
+     if(sel && v===sel && sel!==correct) l.classList.add("incorrect-selection");
+     if(!sel && v===correct) l.classList.add("missed");
+   });
+ });
+}
+
+function clearAll(){
+ document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+ clearHighlights();
+}
+
+</script>
+
+</body>
+</html>

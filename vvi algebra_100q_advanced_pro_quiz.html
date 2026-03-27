@@ -1,0 +1,4544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algebra – 100 Q Advanced Pro Bilingual Quiz</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+    .timer {
+      font-weight: bold;
+    }
+    .lang-toggle label {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    .question {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .question.correct {
+      border-color: #2e7d32;
+      background: #e8f5e9;
+    }
+    .question.wrong {
+      border-color: #c62828;
+      background: #ffebee;
+    }
+    .q-text {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .options {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+    .options li {
+      margin: 3px 0;
+    }
+    .options label {
+      cursor: pointer;
+      display: inline-block;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .primary-btn {
+      background: #1976d2;
+      color: white;
+    }
+    .primary-btn:hover {
+      background: #1565c0;
+    }
+    .secondary-btn {
+      background: #eeeeee;
+    }
+    .secondary-btn:hover {
+      background: #e0e0e0;
+    }
+    .danger-btn {
+      background: #c62828;
+      color: white;
+    }
+    .danger-btn:hover {
+      background: #b71c1c;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .dev-tools {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px dashed #ccc;
+    }
+    .dev-tools h3 {
+      margin-top: 0;
+      font-size: 15px;
+      text-align: center;
+      color: #444;
+    }
+    .en-text { display: inline; }
+    .bn-text { display: inline; }
+    @media (max-width: 600px) {
+      .meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Algebra – 100 Question Advanced Pro Quiz</h1>
+    <h2>বীজগণিত – ১০০ প্রশ্নের অ্যাডভান্সড প্রো কুইজ</h2>
+    <div class="meta">
+      <div class="timer">⏱ Timer: <span id="time">30:00</span></div>
+      <div class="lang-toggle">
+        Language / ভাষা:
+        <label><input type="radio" name="lang" value="both" checked> EN + BN</label>
+        <label><input type="radio" name="lang" value="en"> EN</label>
+        <label><input type="radio" name="lang" value="bn"> BN</label>
+      </div>
+    </div>
+
+    <form id="quizForm">
+
+      <div class="question" data-index="0">
+        <div class="q-text">
+          <span class="en-text"><strong>Q1.</strong> For the quadratic equation 2x² − 5x + k = 0, the sum of the roots is equal to the product of the roots. What is the value of k?</span><br>
+          <span class="bn-text">দ্বিঘাত সমীকরণ 2x² − 5x + k = 0 এর দুটি মূলের যোগফল এবং গুণফল সমান। k এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q0" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q0" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q0" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q0" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="1">
+        <div class="q-text">
+          <span class="en-text"><strong>Q2.</strong> For which value of a does the equation |2x − 1| = a have exactly one real solution?</span><br>
+          <span class="bn-text">কোন মানের a এর জন্য |2x − 1| = a সমীকরণের ঠিক একটি বাস্তব সমাধান থাকবে?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q1" value="−1">
+              <span class="en-text">−1</span>
+              <span class="bn-text"> — −1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q1" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q1" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q1" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="2">
+        <div class="q-text">
+          <span class="en-text"><strong>Q3.</strong> Solve the exponential equation 3^(2x − 1) = 27. What is the value of x?</span><br>
+          <span class="bn-text">সূচকীয় সমীকরণ 3^(2x − 1) = 27 এর জন্য x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q2" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q2" value="3⁄2">
+              <span class="en-text">3⁄2</span>
+              <span class="bn-text"> — 3⁄2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q2" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q2" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="3">
+        <div class="q-text">
+          <span class="en-text"><strong>Q4.</strong> For which value of k are the lines 3x − 2y = 5 and 6x − ky = 10 parallel to each other?</span><br>
+          <span class="bn-text">কোন মানের k এর জন্য সরলরেখা 3x − 2y = 5 এবং 6x − ky = 10 একে অপরের সমান্তরাল হবে?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q3" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — ২</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q3" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — ৩</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q3" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — ৪</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q3" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — ৫</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="4">
+        <div class="q-text">
+          <span class="en-text"><strong>Q5.</strong> Solve the inequality x² − 5x + 6 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 5x + 6 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q4" value="x < 2 or x > 3">
+              <span class="en-text">x < 2 or x > 3</span>
+              <span class="bn-text"> — x < 2 অথবা x > 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q4" value="x ≤ 2 or x ≥ 3">
+              <span class="en-text">x ≤ 2 or x ≥ 3</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q4" value="2 < x < 3">
+              <span class="en-text">2 < x < 3</span>
+              <span class="bn-text"> — 2 < x < 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q4" value="x ≥ 2 and x ≤ 3">
+              <span class="en-text">x ≥ 2 and x ≤ 3</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="5">
+        <div class="q-text">
+          <span class="en-text"><strong>Q6.</strong> In an arithmetic progression, the first term is 5 and the common difference is 3. Which term of the progression is equal to 50?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ ৫ এবং সমানুপাতিক পার্থক্য ৩। শ্রেণিটির কোন তম পদটির মান ৫০?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q5" value="14th">
+              <span class="en-text">14th</span>
+              <span class="bn-text"> — ১৪তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q5" value="15th">
+              <span class="en-text">15th</span>
+              <span class="bn-text"> — ১৫তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q5" value="16th">
+              <span class="en-text">16th</span>
+              <span class="bn-text"> — ১৬তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q5" value="17th">
+              <span class="en-text">17th</span>
+              <span class="bn-text"> — ১৭তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="6">
+        <div class="q-text">
+          <span class="en-text"><strong>Q7.</strong> The sum of the first n terms of a geometric progression with first term 2 and common ratio 3 is 242. What is the value of n?</span><br>
+          <span class="bn-text">প্রথম পদ ২ এবং সাধারণ অনুপাত ৩ বিশিষ্ট একটি গুণোত্তর শ্রেণির প্রথম n পদের যোগফল ২৪২। n এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q6" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — ৩</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q6" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — ৪</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q6" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — ৫</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q6" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — ৬</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="7">
+        <div class="q-text">
+          <span class="en-text"><strong>Q8.</strong> Let z = 3 − 4i be a complex number. What is |z|, the modulus of z?</span><br>
+          <span class="bn-text">ধরা হোক z = 3 − 4i একটি জটিল সংখ্যা। |z|, অর্থাৎ z এর মডুলাস কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q7" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — ৩</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q7" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — ৪</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q7" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — ৫</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q7" value="7">
+              <span class="en-text">7</span>
+              <span class="bn-text"> — ৭</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="8">
+        <div class="q-text">
+          <span class="en-text"><strong>Q9.</strong> Let f(x) = 2x + 1 be a bijective function from ℝ to ℝ. What is the value of f⁻¹(7)?</span><br>
+          <span class="bn-text">ধরা হোক f(x) = 2x + 1 একটি দ্বিপদী ফাংশন, যেখানে f : ℝ → ℝ। f⁻¹(7) এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q8" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — ২</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q8" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — ৩</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q8" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — ৪</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q8" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — ৫</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="9">
+        <div class="q-text">
+          <span class="en-text"><strong>Q10.</strong> Solve the system of equations: 2x + 3y = 12 and x − y = 1. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণযুগল 2x + 3y = 12 এবং x − y = 1 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q9" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — ১</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q9" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — ২</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q9" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — ৩</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q9" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — ৪</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="10">
+        <div class="q-text">
+          <span class="en-text"><strong>Q11.</strong> Solve the equation 4x + 4 = -4. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + 4 = -4 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q10" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q10" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q10" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q10" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="11">
+        <div class="q-text">
+          <span class="en-text"><strong>Q12.</strong> In an arithmetic progression with first term -3 and common difference 5, which term is equal to 52?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -3 এবং সমানুপাতিক পার্থক্য 5। শ্রেণিটির কোন তম পদটির মান 52?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q11" value="14th">
+              <span class="en-text">14th</span>
+              <span class="bn-text"> — 14তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q11" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q11" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q11" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="12">
+        <div class="q-text">
+          <span class="en-text"><strong>Q13.</strong> Solve the inequality x² − -8x + 15 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -8x + 15 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q12" value="x < -5 or x > -3">
+              <span class="en-text">x < -5 or x > -3</span>
+              <span class="bn-text"> — x < -5 অথবা x > -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q12" value="x ≤ -5 or x ≥ -3">
+              <span class="en-text">x ≤ -5 or x ≥ -3</span>
+              <span class="bn-text"> — x ≤ -5 অথবা x ≥ -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q12" value="-5 < x < -3">
+              <span class="en-text">-5 < x < -3</span>
+              <span class="bn-text"> — -5 < x < -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q12" value="x ≥ -5 and x ≤ -3">
+              <span class="en-text">x ≥ -5 and x ≤ -3</span>
+              <span class="bn-text"> — x ≥ -5 এবং x ≤ -3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="13">
+        <div class="q-text">
+          <span class="en-text"><strong>Q14.</strong> Solve the equation 5x + 7 = 52. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 5x + 7 = 52 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q13" value="-9">
+              <span class="en-text">-9</span>
+              <span class="bn-text"> — -9</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q13" value="8">
+              <span class="en-text">8</span>
+              <span class="bn-text"> — 8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q13" value="9">
+              <span class="en-text">9</span>
+              <span class="bn-text"> — 9</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q13" value="10">
+              <span class="en-text">10</span>
+              <span class="bn-text"> — 10</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="14">
+        <div class="q-text">
+          <span class="en-text"><strong>Q15.</strong> In an arithmetic progression with first term -1 and common difference 5, which term is equal to 34?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -1 এবং সমানুপাতিক পার্থক্য 5। শ্রেণিটির কোন তম পদটির মান 34?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q14" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q14" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q14" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q14" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="15">
+        <div class="q-text">
+          <span class="en-text"><strong>Q16.</strong> Solve the inequality x² − 6x + 8 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 6x + 8 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q15" value="x < 2 or x > 4">
+              <span class="en-text">x < 2 or x > 4</span>
+              <span class="bn-text"> — x < 2 অথবা x > 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q15" value="x ≤ 2 or x ≥ 4">
+              <span class="en-text">x ≤ 2 or x ≥ 4</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q15" value="2 < x < 4">
+              <span class="en-text">2 < x < 4</span>
+              <span class="bn-text"> — 2 < x < 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q15" value="x ≥ 2 and x ≤ 4">
+              <span class="en-text">x ≥ 2 and x ≤ 4</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="16">
+        <div class="q-text">
+          <span class="en-text"><strong>Q17.</strong> Solve the equation 3x + -6 = -3. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 3x + -6 = -3 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q16" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q16" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q16" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q16" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="17">
+        <div class="q-text">
+          <span class="en-text"><strong>Q18.</strong> In an arithmetic progression with first term -2 and common difference 2, which term is equal to 8?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -2 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 8?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q17" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q17" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q17" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q17" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="18">
+        <div class="q-text">
+          <span class="en-text"><strong>Q19.</strong> Solve the inequality x² − -2x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -2x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q18" value="x < -2 or x > 0">
+              <span class="en-text">x < -2 or x > 0</span>
+              <span class="bn-text"> — x < -2 অথবা x > 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q18" value="x ≤ -2 or x ≥ 0">
+              <span class="en-text">x ≤ -2 or x ≥ 0</span>
+              <span class="bn-text"> — x ≤ -2 অথবা x ≥ 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q18" value="-2 < x < 0">
+              <span class="en-text">-2 < x < 0</span>
+              <span class="bn-text"> — -2 < x < 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q18" value="x ≥ -2 and x ≤ 0">
+              <span class="en-text">x ≥ -2 and x ≤ 0</span>
+              <span class="bn-text"> — x ≥ -2 এবং x ≤ 0</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="19">
+        <div class="q-text">
+          <span class="en-text"><strong>Q20.</strong> Solve the equation 7x + -6 = 1. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 7x + -6 = 1 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q19" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q19" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q19" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q19" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="20">
+        <div class="q-text">
+          <span class="en-text"><strong>Q21.</strong> In an arithmetic progression with first term 8 and common difference 3, which term is equal to 26?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 8 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 26?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q20" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q20" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q20" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q20" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="21">
+        <div class="q-text">
+          <span class="en-text"><strong>Q22.</strong> Solve the inequality x² − -4x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -4x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q21" value="x < -4 or x > 0">
+              <span class="en-text">x < -4 or x > 0</span>
+              <span class="bn-text"> — x < -4 অথবা x > 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q21" value="x ≤ -4 or x ≥ 0">
+              <span class="en-text">x ≤ -4 or x ≥ 0</span>
+              <span class="bn-text"> — x ≤ -4 অথবা x ≥ 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q21" value="-4 < x < 0">
+              <span class="en-text">-4 < x < 0</span>
+              <span class="bn-text"> — -4 < x < 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q21" value="x ≥ -4 and x ≤ 0">
+              <span class="en-text">x ≥ -4 and x ≤ 0</span>
+              <span class="bn-text"> — x ≥ -4 এবং x ≤ 0</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="22">
+        <div class="q-text">
+          <span class="en-text"><strong>Q23.</strong> Solve the equation 2x + -6 = -12. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 2x + -6 = -12 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q22" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q22" value="-4">
+              <span class="en-text">-4</span>
+              <span class="bn-text"> — -4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q22" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q22" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — 3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="23">
+        <div class="q-text">
+          <span class="en-text"><strong>Q24.</strong> In an arithmetic progression with first term 7 and common difference 4, which term is equal to 31?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 7 এবং সমানুপাতিক পার্থক্য 4। শ্রেণিটির কোন তম পদটির মান 31?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q23" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q23" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q23" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q23" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="24">
+        <div class="q-text">
+          <span class="en-text"><strong>Q25.</strong> Solve the inequality x² − -4x + -5 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -4x + -5 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q24" value="x < -5 or x > 1">
+              <span class="en-text">x < -5 or x > 1</span>
+              <span class="bn-text"> — x < -5 অথবা x > 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q24" value="x ≤ -5 or x ≥ 1">
+              <span class="en-text">x ≤ -5 or x ≥ 1</span>
+              <span class="bn-text"> — x ≤ -5 অথবা x ≥ 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q24" value="-5 < x < 1">
+              <span class="en-text">-5 < x < 1</span>
+              <span class="bn-text"> — -5 < x < 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q24" value="x ≥ -5 and x ≤ 1">
+              <span class="en-text">x ≥ -5 and x ≤ 1</span>
+              <span class="bn-text"> — x ≥ -5 এবং x ≤ 1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="25">
+        <div class="q-text">
+          <span class="en-text"><strong>Q26.</strong> Solve the equation 4x + -1 = 27. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + -1 = 27 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q25" value="-7">
+              <span class="en-text">-7</span>
+              <span class="bn-text"> — -7</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q25" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q25" value="8">
+              <span class="en-text">8</span>
+              <span class="bn-text"> — 8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q25" value="7">
+              <span class="en-text">7</span>
+              <span class="bn-text"> — 7</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="26">
+        <div class="q-text">
+          <span class="en-text"><strong>Q27.</strong> In an arithmetic progression with first term 3 and common difference 2, which term is equal to 13?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 3 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 13?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q26" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q26" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q26" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q26" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="27">
+        <div class="q-text">
+          <span class="en-text"><strong>Q28.</strong> Solve the inequality x² − 0x + -9 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 0x + -9 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q27" value="x < -3 or x > 3">
+              <span class="en-text">x < -3 or x > 3</span>
+              <span class="bn-text"> — x < -3 অথবা x > 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q27" value="x ≤ -3 or x ≥ 3">
+              <span class="en-text">x ≤ -3 or x ≥ 3</span>
+              <span class="bn-text"> — x ≤ -3 অথবা x ≥ 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q27" value="-3 < x < 3">
+              <span class="en-text">-3 < x < 3</span>
+              <span class="bn-text"> — -3 < x < 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q27" value="x ≥ -3 and x ≤ 3">
+              <span class="en-text">x ≥ -3 and x ≤ 3</span>
+              <span class="bn-text"> — x ≥ -3 এবং x ≤ 3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="28">
+        <div class="q-text">
+          <span class="en-text"><strong>Q29.</strong> Solve the equation 5x + 6 = 31. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 5x + 6 = 31 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q28" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q28" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q28" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q28" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="29">
+        <div class="q-text">
+          <span class="en-text"><strong>Q30.</strong> In an arithmetic progression with first term 2 and common difference 2, which term is equal to 16?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 2 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 16?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q29" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q29" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q29" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q29" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="30">
+        <div class="q-text">
+          <span class="en-text"><strong>Q31.</strong> Solve the inequality x² − 4x + 3 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 4x + 3 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q30" value="x < 1 or x > 3">
+              <span class="en-text">x < 1 or x > 3</span>
+              <span class="bn-text"> — x < 1 অথবা x > 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q30" value="x ≤ 1 or x ≥ 3">
+              <span class="en-text">x ≤ 1 or x ≥ 3</span>
+              <span class="bn-text"> — x ≤ 1 অথবা x ≥ 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q30" value="1 < x < 3">
+              <span class="en-text">1 < x < 3</span>
+              <span class="bn-text"> — 1 < x < 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q30" value="x ≥ 1 and x ≤ 3">
+              <span class="en-text">x ≥ 1 and x ≤ 3</span>
+              <span class="bn-text"> — x ≥ 1 এবং x ≤ 3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="31">
+        <div class="q-text">
+          <span class="en-text"><strong>Q32.</strong> Solve the equation 5x + -4 = -4. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 5x + -4 = -4 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q31" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q31" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q31" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q31" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="32">
+        <div class="q-text">
+          <span class="en-text"><strong>Q33.</strong> In an arithmetic progression with first term 1 and common difference 2, which term is equal to 17?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 1 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 17?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q32" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q32" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q32" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q32" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="33">
+        <div class="q-text">
+          <span class="en-text"><strong>Q34.</strong> Solve the inequality x² − -5x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -5x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q33" value="x < -5 or x > 0">
+              <span class="en-text">x < -5 or x > 0</span>
+              <span class="bn-text"> — x < -5 অথবা x > 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q33" value="x ≤ -5 or x ≥ 0">
+              <span class="en-text">x ≤ -5 or x ≥ 0</span>
+              <span class="bn-text"> — x ≤ -5 অথবা x ≥ 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q33" value="-5 < x < 0">
+              <span class="en-text">-5 < x < 0</span>
+              <span class="bn-text"> — -5 < x < 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q33" value="x ≥ -5 and x ≤ 0">
+              <span class="en-text">x ≥ -5 and x ≤ 0</span>
+              <span class="bn-text"> — x ≥ -5 এবং x ≤ 0</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="34">
+        <div class="q-text">
+          <span class="en-text"><strong>Q35.</strong> Solve the equation 5x + 0 = 25. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 5x + 0 = 25 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q34" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q34" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q34" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q34" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="35">
+        <div class="q-text">
+          <span class="en-text"><strong>Q36.</strong> In an arithmetic progression with first term -2 and common difference 3, which term is equal to 25?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -2 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 25?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q35" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q35" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q35" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q35" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="36">
+        <div class="q-text">
+          <span class="en-text"><strong>Q37.</strong> Solve the inequality x² − 7x + 10 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 7x + 10 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q36" value="x < 2 or x > 5">
+              <span class="en-text">x < 2 or x > 5</span>
+              <span class="bn-text"> — x < 2 অথবা x > 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q36" value="x ≤ 2 or x ≥ 5">
+              <span class="en-text">x ≤ 2 or x ≥ 5</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q36" value="2 < x < 5">
+              <span class="en-text">2 < x < 5</span>
+              <span class="bn-text"> — 2 < x < 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q36" value="x ≥ 2 and x ≤ 5">
+              <span class="en-text">x ≥ 2 and x ≤ 5</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="37">
+        <div class="q-text">
+          <span class="en-text"><strong>Q38.</strong> Solve the equation 7x + 1 = 36. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 7x + 1 = 36 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q37" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q37" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q37" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q37" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="38">
+        <div class="q-text">
+          <span class="en-text"><strong>Q39.</strong> In an arithmetic progression with first term 0 and common difference 2, which term is equal to 10?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 0 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 10?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q38" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q38" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q38" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q38" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="39">
+        <div class="q-text">
+          <span class="en-text"><strong>Q40.</strong> Solve the inequality x² − 4x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 4x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q39" value="x < 0 or x > 4">
+              <span class="en-text">x < 0 or x > 4</span>
+              <span class="bn-text"> — x < 0 অথবা x > 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q39" value="x ≤ 0 or x ≥ 4">
+              <span class="en-text">x ≤ 0 or x ≥ 4</span>
+              <span class="bn-text"> — x ≤ 0 অথবা x ≥ 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q39" value="0 < x < 4">
+              <span class="en-text">0 < x < 4</span>
+              <span class="bn-text"> — 0 < x < 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q39" value="x ≥ 0 and x ≤ 4">
+              <span class="en-text">x ≥ 0 and x ≤ 4</span>
+              <span class="bn-text"> — x ≥ 0 এবং x ≤ 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="40">
+        <div class="q-text">
+          <span class="en-text"><strong>Q41.</strong> Solve the equation 5x + 1 = 1. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 5x + 1 = 1 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q40" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q40" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q40" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q40" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="41">
+        <div class="q-text">
+          <span class="en-text"><strong>Q42.</strong> In an arithmetic progression with first term 8 and common difference 2, which term is equal to 30?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 8 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 30?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q41" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q41" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q41" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q41" value="14th">
+              <span class="en-text">14th</span>
+              <span class="bn-text"> — 14তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="42">
+        <div class="q-text">
+          <span class="en-text"><strong>Q43.</strong> Solve the inequality x² − 2x + -8 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 2x + -8 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q42" value="x < -2 or x > 4">
+              <span class="en-text">x < -2 or x > 4</span>
+              <span class="bn-text"> — x < -2 অথবা x > 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q42" value="x ≤ -2 or x ≥ 4">
+              <span class="en-text">x ≤ -2 or x ≥ 4</span>
+              <span class="bn-text"> — x ≤ -2 অথবা x ≥ 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q42" value="-2 < x < 4">
+              <span class="en-text">-2 < x < 4</span>
+              <span class="bn-text"> — -2 < x < 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q42" value="x ≥ -2 and x ≤ 4">
+              <span class="en-text">x ≥ -2 and x ≤ 4</span>
+              <span class="bn-text"> — x ≥ -2 এবং x ≤ 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="43">
+        <div class="q-text">
+          <span class="en-text"><strong>Q44.</strong> Solve the equation 7x + 8 = 71. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 7x + 8 = 71 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q43" value="10">
+              <span class="en-text">10</span>
+              <span class="bn-text"> — 10</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q43" value="9">
+              <span class="en-text">9</span>
+              <span class="bn-text"> — 9</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q43" value="-9">
+              <span class="en-text">-9</span>
+              <span class="bn-text"> — -9</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q43" value="8">
+              <span class="en-text">8</span>
+              <span class="bn-text"> — 8</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="44">
+        <div class="q-text">
+          <span class="en-text"><strong>Q45.</strong> In an arithmetic progression with first term 8 and common difference 2, which term is equal to 16?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 8 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 16?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q44" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q44" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q44" value="4th">
+              <span class="en-text">4th</span>
+              <span class="bn-text"> — 4তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q44" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="45">
+        <div class="q-text">
+          <span class="en-text"><strong>Q46.</strong> Solve the inequality x² − -2x + -8 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -2x + -8 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q45" value="x < -4 or x > 2">
+              <span class="en-text">x < -4 or x > 2</span>
+              <span class="bn-text"> — x < -4 অথবা x > 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q45" value="x ≤ -4 or x ≥ 2">
+              <span class="en-text">x ≤ -4 or x ≥ 2</span>
+              <span class="bn-text"> — x ≤ -4 অথবা x ≥ 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q45" value="-4 < x < 2">
+              <span class="en-text">-4 < x < 2</span>
+              <span class="bn-text"> — -4 < x < 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q45" value="x ≥ -4 and x ≤ 2">
+              <span class="en-text">x ≥ -4 and x ≤ 2</span>
+              <span class="bn-text"> — x ≥ -4 এবং x ≤ 2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="46">
+        <div class="q-text">
+          <span class="en-text"><strong>Q47.</strong> Solve the equation 3x + -6 = -18. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 3x + -6 = -18 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q46" value="-4">
+              <span class="en-text">-4</span>
+              <span class="bn-text"> — -4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q46" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q46" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q46" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="47">
+        <div class="q-text">
+          <span class="en-text"><strong>Q48.</strong> In an arithmetic progression with first term -3 and common difference 3, which term is equal to 6?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -3 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 6?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q47" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q47" value="4th">
+              <span class="en-text">4th</span>
+              <span class="bn-text"> — 4তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q47" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q47" value="3th">
+              <span class="en-text">3th</span>
+              <span class="bn-text"> — 3তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="48">
+        <div class="q-text">
+          <span class="en-text"><strong>Q49.</strong> Solve the inequality x² − 4x + -5 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 4x + -5 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q48" value="x < -1 or x > 5">
+              <span class="en-text">x < -1 or x > 5</span>
+              <span class="bn-text"> — x < -1 অথবা x > 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q48" value="x ≤ -1 or x ≥ 5">
+              <span class="en-text">x ≤ -1 or x ≥ 5</span>
+              <span class="bn-text"> — x ≤ -1 অথবা x ≥ 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q48" value="-1 < x < 5">
+              <span class="en-text">-1 < x < 5</span>
+              <span class="bn-text"> — -1 < x < 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q48" value="x ≥ -1 and x ≤ 5">
+              <span class="en-text">x ≥ -1 and x ≤ 5</span>
+              <span class="bn-text"> — x ≥ -1 এবং x ≤ 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="49">
+        <div class="q-text">
+          <span class="en-text"><strong>Q50.</strong> Solve the equation 5x + 10 = 0. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 5x + 10 = 0 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q49" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q49" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q49" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q49" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="50">
+        <div class="q-text">
+          <span class="en-text"><strong>Q51.</strong> In an arithmetic progression with first term 7 and common difference 3, which term is equal to 28?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 7 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 28?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q50" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q50" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q50" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q50" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="51">
+        <div class="q-text">
+          <span class="en-text"><strong>Q52.</strong> Solve the inequality x² − 7x + 10 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 7x + 10 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q51" value="x < 2 or x > 5">
+              <span class="en-text">x < 2 or x > 5</span>
+              <span class="bn-text"> — x < 2 অথবা x > 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q51" value="x ≤ 2 or x ≥ 5">
+              <span class="en-text">x ≤ 2 or x ≥ 5</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q51" value="2 < x < 5">
+              <span class="en-text">2 < x < 5</span>
+              <span class="bn-text"> — 2 < x < 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q51" value="x ≥ 2 and x ≤ 5">
+              <span class="en-text">x ≥ 2 and x ≤ 5</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="52">
+        <div class="q-text">
+          <span class="en-text"><strong>Q53.</strong> Solve the equation 6x + -5 = -29. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 6x + -5 = -29 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q52" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q52" value="-4">
+              <span class="en-text">-4</span>
+              <span class="bn-text"> — -4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q52" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q52" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="53">
+        <div class="q-text">
+          <span class="en-text"><strong>Q54.</strong> In an arithmetic progression with first term 6 and common difference 2, which term is equal to 28?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 6 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 28?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q53" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q53" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q53" value="14th">
+              <span class="en-text">14th</span>
+              <span class="bn-text"> — 14তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q53" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="54">
+        <div class="q-text">
+          <span class="en-text"><strong>Q55.</strong> Solve the inequality x² − 6x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 6x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q54" value="x < 0 or x > 6">
+              <span class="en-text">x < 0 or x > 6</span>
+              <span class="bn-text"> — x < 0 অথবা x > 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q54" value="x ≤ 0 or x ≥ 6">
+              <span class="en-text">x ≤ 0 or x ≥ 6</span>
+              <span class="bn-text"> — x ≤ 0 অথবা x ≥ 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q54" value="0 < x < 6">
+              <span class="en-text">0 < x < 6</span>
+              <span class="bn-text"> — 0 < x < 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q54" value="x ≥ 0 and x ≤ 6">
+              <span class="en-text">x ≥ 0 and x ≤ 6</span>
+              <span class="bn-text"> — x ≥ 0 এবং x ≤ 6</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="55">
+        <div class="q-text">
+          <span class="en-text"><strong>Q56.</strong> Solve the equation 4x + 5 = 1. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + 5 = 1 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q55" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q55" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q55" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q55" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="56">
+        <div class="q-text">
+          <span class="en-text"><strong>Q57.</strong> In an arithmetic progression with first term 2 and common difference 2, which term is equal to 16?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 2 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 16?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q56" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q56" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q56" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q56" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="57">
+        <div class="q-text">
+          <span class="en-text"><strong>Q58.</strong> Solve the inequality x² − -6x + 5 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -6x + 5 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q57" value="x < -5 or x > -1">
+              <span class="en-text">x < -5 or x > -1</span>
+              <span class="bn-text"> — x < -5 অথবা x > -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q57" value="x ≤ -5 or x ≥ -1">
+              <span class="en-text">x ≤ -5 or x ≥ -1</span>
+              <span class="bn-text"> — x ≤ -5 অথবা x ≥ -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q57" value="-5 < x < -1">
+              <span class="en-text">-5 < x < -1</span>
+              <span class="bn-text"> — -5 < x < -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q57" value="x ≥ -5 and x ≤ -1">
+              <span class="en-text">x ≥ -5 and x ≤ -1</span>
+              <span class="bn-text"> — x ≥ -5 এবং x ≤ -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="58">
+        <div class="q-text">
+          <span class="en-text"><strong>Q59.</strong> Solve the equation 2x + -6 = -4. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 2x + -6 = -4 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q58" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q58" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q58" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q58" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="59">
+        <div class="q-text">
+          <span class="en-text"><strong>Q60.</strong> In an arithmetic progression with first term -1 and common difference 5, which term is equal to 54?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -1 এবং সমানুপাতিক পার্থক্য 5। শ্রেণিটির কোন তম পদটির মান 54?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q59" value="14th">
+              <span class="en-text">14th</span>
+              <span class="bn-text"> — 14তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q59" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q59" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q59" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="60">
+        <div class="q-text">
+          <span class="en-text"><strong>Q61.</strong> Solve the inequality x² − 0x + -4 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 0x + -4 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q60" value="x < -2 or x > 2">
+              <span class="en-text">x < -2 or x > 2</span>
+              <span class="bn-text"> — x < -2 অথবা x > 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q60" value="x ≤ -2 or x ≥ 2">
+              <span class="en-text">x ≤ -2 or x ≥ 2</span>
+              <span class="bn-text"> — x ≤ -2 অথবা x ≥ 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q60" value="-2 < x < 2">
+              <span class="en-text">-2 < x < 2</span>
+              <span class="bn-text"> — -2 < x < 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q60" value="x ≥ -2 and x ≤ 2">
+              <span class="en-text">x ≥ -2 and x ≤ 2</span>
+              <span class="bn-text"> — x ≥ -2 এবং x ≤ 2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="61">
+        <div class="q-text">
+          <span class="en-text"><strong>Q62.</strong> Solve the equation 4x + -5 = -13. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + -5 = -13 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q61" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q61" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q61" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q61" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="62">
+        <div class="q-text">
+          <span class="en-text"><strong>Q63.</strong> In an arithmetic progression with first term 5 and common difference 2, which term is equal to 17?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 5 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 17?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q62" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q62" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q62" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q62" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="63">
+        <div class="q-text">
+          <span class="en-text"><strong>Q64.</strong> Solve the inequality x² − 6x + 8 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 6x + 8 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q63" value="x < 2 or x > 4">
+              <span class="en-text">x < 2 or x > 4</span>
+              <span class="bn-text"> — x < 2 অথবা x > 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q63" value="x ≤ 2 or x ≥ 4">
+              <span class="en-text">x ≤ 2 or x ≥ 4</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q63" value="2 < x < 4">
+              <span class="en-text">2 < x < 4</span>
+              <span class="bn-text"> — 2 < x < 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q63" value="x ≥ 2 and x ≤ 4">
+              <span class="en-text">x ≥ 2 and x ≤ 4</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="64">
+        <div class="q-text">
+          <span class="en-text"><strong>Q65.</strong> Solve the equation 4x + 1 = 13. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + 1 = 13 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q64" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q64" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q64" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q64" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="65">
+        <div class="q-text">
+          <span class="en-text"><strong>Q66.</strong> In an arithmetic progression with first term -5 and common difference 3, which term is equal to 4?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -5 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 4?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q65" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q65" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q65" value="3th">
+              <span class="en-text">3th</span>
+              <span class="bn-text"> — 3তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q65" value="4th">
+              <span class="en-text">4th</span>
+              <span class="bn-text"> — 4তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="66">
+        <div class="q-text">
+          <span class="en-text"><strong>Q67.</strong> Solve the inequality x² − 7x + 10 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 7x + 10 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q66" value="x < 2 or x > 5">
+              <span class="en-text">x < 2 or x > 5</span>
+              <span class="bn-text"> — x < 2 অথবা x > 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q66" value="x ≤ 2 or x ≥ 5">
+              <span class="en-text">x ≤ 2 or x ≥ 5</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q66" value="2 < x < 5">
+              <span class="en-text">2 < x < 5</span>
+              <span class="bn-text"> — 2 < x < 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q66" value="x ≥ 2 and x ≤ 5">
+              <span class="en-text">x ≥ 2 and x ≤ 5</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="67">
+        <div class="q-text">
+          <span class="en-text"><strong>Q68.</strong> Solve the equation 6x + -1 = 47. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 6x + -1 = 47 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q67" value="9">
+              <span class="en-text">9</span>
+              <span class="bn-text"> — 9</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q67" value="-8">
+              <span class="en-text">-8</span>
+              <span class="bn-text"> — -8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q67" value="7">
+              <span class="en-text">7</span>
+              <span class="bn-text"> — 7</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q67" value="8">
+              <span class="en-text">8</span>
+              <span class="bn-text"> — 8</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="68">
+        <div class="q-text">
+          <span class="en-text"><strong>Q69.</strong> In an arithmetic progression with first term 2 and common difference 2, which term is equal to 24?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 2 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 24?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q68" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q68" value="14th">
+              <span class="en-text">14th</span>
+              <span class="bn-text"> — 14তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q68" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q68" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="69">
+        <div class="q-text">
+          <span class="en-text"><strong>Q70.</strong> Solve the inequality x² − 6x + 5 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 6x + 5 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q69" value="x < 1 or x > 5">
+              <span class="en-text">x < 1 or x > 5</span>
+              <span class="bn-text"> — x < 1 অথবা x > 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q69" value="x ≤ 1 or x ≥ 5">
+              <span class="en-text">x ≤ 1 or x ≥ 5</span>
+              <span class="bn-text"> — x ≤ 1 অথবা x ≥ 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q69" value="1 < x < 5">
+              <span class="en-text">1 < x < 5</span>
+              <span class="bn-text"> — 1 < x < 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q69" value="x ≥ 1 and x ≤ 5">
+              <span class="en-text">x ≥ 1 and x ≤ 5</span>
+              <span class="bn-text"> — x ≥ 1 এবং x ≤ 5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="70">
+        <div class="q-text">
+          <span class="en-text"><strong>Q71.</strong> Solve the equation 7x + 4 = -31. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 7x + 4 = -31 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q70" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q70" value="-4">
+              <span class="en-text">-4</span>
+              <span class="bn-text"> — -4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q70" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q70" value="-6">
+              <span class="en-text">-6</span>
+              <span class="bn-text"> — -6</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="71">
+        <div class="q-text">
+          <span class="en-text"><strong>Q72.</strong> In an arithmetic progression with first term -5 and common difference 2, which term is equal to 9?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -5 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 9?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q71" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q71" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q71" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q71" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="72">
+        <div class="q-text">
+          <span class="en-text"><strong>Q73.</strong> Solve the inequality x² − 10x + 16 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 10x + 16 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q72" value="x < 2 or x > 8">
+              <span class="en-text">x < 2 or x > 8</span>
+              <span class="bn-text"> — x < 2 অথবা x > 8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q72" value="x ≤ 2 or x ≥ 8">
+              <span class="en-text">x ≤ 2 or x ≥ 8</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q72" value="2 < x < 8">
+              <span class="en-text">2 < x < 8</span>
+              <span class="bn-text"> — 2 < x < 8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q72" value="x ≥ 2 and x ≤ 8">
+              <span class="en-text">x ≥ 2 and x ≤ 8</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 8</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="73">
+        <div class="q-text">
+          <span class="en-text"><strong>Q74.</strong> Solve the equation 4x + -1 = -17. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + -1 = -17 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q73" value="-4">
+              <span class="en-text">-4</span>
+              <span class="bn-text"> — -4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q73" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q73" value="-3">
+              <span class="en-text">-3</span>
+              <span class="bn-text"> — -3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q73" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="74">
+        <div class="q-text">
+          <span class="en-text"><strong>Q75.</strong> In an arithmetic progression with first term 2 and common difference 4, which term is equal to 30?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 2 এবং সমানুপাতিক পার্থক্য 4। শ্রেণিটির কোন তম পদটির মান 30?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q74" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q74" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q74" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q74" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="75">
+        <div class="q-text">
+          <span class="en-text"><strong>Q76.</strong> Solve the inequality x² − 3x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 3x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q75" value="x < 0 or x > 3">
+              <span class="en-text">x < 0 or x > 3</span>
+              <span class="bn-text"> — x < 0 অথবা x > 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q75" value="x ≤ 0 or x ≥ 3">
+              <span class="en-text">x ≤ 0 or x ≥ 3</span>
+              <span class="bn-text"> — x ≤ 0 অথবা x ≥ 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q75" value="0 < x < 3">
+              <span class="en-text">0 < x < 3</span>
+              <span class="bn-text"> — 0 < x < 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q75" value="x ≥ 0 and x ≤ 3">
+              <span class="en-text">x ≥ 0 and x ≤ 3</span>
+              <span class="bn-text"> — x ≥ 0 এবং x ≤ 3</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="76">
+        <div class="q-text">
+          <span class="en-text"><strong>Q77.</strong> Solve the equation 3x + 7 = 25. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 3x + 7 = 25 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q76" value="7">
+              <span class="en-text">7</span>
+              <span class="bn-text"> — 7</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q76" value="-6">
+              <span class="en-text">-6</span>
+              <span class="bn-text"> — -6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q76" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q76" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="77">
+        <div class="q-text">
+          <span class="en-text"><strong>Q78.</strong> In an arithmetic progression with first term 2 and common difference 3, which term is equal to 29?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 2 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 29?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q77" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q77" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q77" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q77" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="78">
+        <div class="q-text">
+          <span class="en-text"><strong>Q79.</strong> Solve the inequality x² − 6x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 6x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q78" value="x < 0 or x > 6">
+              <span class="en-text">x < 0 or x > 6</span>
+              <span class="bn-text"> — x < 0 অথবা x > 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q78" value="x ≤ 0 or x ≥ 6">
+              <span class="en-text">x ≤ 0 or x ≥ 6</span>
+              <span class="bn-text"> — x ≤ 0 অথবা x ≥ 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q78" value="0 < x < 6">
+              <span class="en-text">0 < x < 6</span>
+              <span class="bn-text"> — 0 < x < 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q78" value="x ≥ 0 and x ≤ 6">
+              <span class="en-text">x ≥ 0 and x ≤ 6</span>
+              <span class="bn-text"> — x ≥ 0 এবং x ≤ 6</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="79">
+        <div class="q-text">
+          <span class="en-text"><strong>Q80.</strong> Solve the equation 4x + -1 = 19. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + -1 = 19 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q79" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q79" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q79" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q79" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="80">
+        <div class="q-text">
+          <span class="en-text"><strong>Q81.</strong> In an arithmetic progression with first term -1 and common difference 2, which term is equal to 15?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -1 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 15?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q80" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q80" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q80" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q80" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="81">
+        <div class="q-text">
+          <span class="en-text"><strong>Q82.</strong> Solve the inequality x² − 6x + 8 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 6x + 8 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q81" value="x < 2 or x > 4">
+              <span class="en-text">x < 2 or x > 4</span>
+              <span class="bn-text"> — x < 2 অথবা x > 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q81" value="x ≤ 2 or x ≥ 4">
+              <span class="en-text">x ≤ 2 or x ≥ 4</span>
+              <span class="bn-text"> — x ≤ 2 অথবা x ≥ 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q81" value="2 < x < 4">
+              <span class="en-text">2 < x < 4</span>
+              <span class="bn-text"> — 2 < x < 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q81" value="x ≥ 2 and x ≤ 4">
+              <span class="en-text">x ≥ 2 and x ≤ 4</span>
+              <span class="bn-text"> — x ≥ 2 এবং x ≤ 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="82">
+        <div class="q-text">
+          <span class="en-text"><strong>Q83.</strong> Solve the equation 3x + 1 = 16. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 3x + 1 = 16 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q82" value="4">
+              <span class="en-text">4</span>
+              <span class="bn-text"> — 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q82" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q82" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q82" value="6">
+              <span class="en-text">6</span>
+              <span class="bn-text"> — 6</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="83">
+        <div class="q-text">
+          <span class="en-text"><strong>Q84.</strong> In an arithmetic progression with first term 1 and common difference 4, which term is equal to 41?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 1 এবং সমানুপাতিক পার্থক্য 4। শ্রেণিটির কোন তম পদটির মান 41?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q83" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q83" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q83" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q83" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="84">
+        <div class="q-text">
+          <span class="en-text"><strong>Q85.</strong> Solve the inequality x² − -6x + 8 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -6x + 8 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q84" value="x < -4 or x > -2">
+              <span class="en-text">x < -4 or x > -2</span>
+              <span class="bn-text"> — x < -4 অথবা x > -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q84" value="x ≤ -4 or x ≥ -2">
+              <span class="en-text">x ≤ -4 or x ≥ -2</span>
+              <span class="bn-text"> — x ≤ -4 অথবা x ≥ -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q84" value="-4 < x < -2">
+              <span class="en-text">-4 < x < -2</span>
+              <span class="bn-text"> — -4 < x < -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q84" value="x ≥ -4 and x ≤ -2">
+              <span class="en-text">x ≥ -4 and x ≤ -2</span>
+              <span class="bn-text"> — x ≥ -4 এবং x ≤ -2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="85">
+        <div class="q-text">
+          <span class="en-text"><strong>Q86.</strong> Solve the equation 2x + 8 = -2. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 2x + 8 = -2 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q85" value="5">
+              <span class="en-text">5</span>
+              <span class="bn-text"> — 5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q85" value="-4">
+              <span class="en-text">-4</span>
+              <span class="bn-text"> — -4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q85" value="-5">
+              <span class="en-text">-5</span>
+              <span class="bn-text"> — -5</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q85" value="-6">
+              <span class="en-text">-6</span>
+              <span class="bn-text"> — -6</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="86">
+        <div class="q-text">
+          <span class="en-text"><strong>Q87.</strong> In an arithmetic progression with first term 6 and common difference 3, which term is equal to 18?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 6 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 18?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q86" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q86" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q86" value="4th">
+              <span class="en-text">4th</span>
+              <span class="bn-text"> — 4তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q86" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="87">
+        <div class="q-text">
+          <span class="en-text"><strong>Q88.</strong> Solve the inequality x² − 4x + 0 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 4x + 0 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q87" value="x < 0 or x > 4">
+              <span class="en-text">x < 0 or x > 4</span>
+              <span class="bn-text"> — x < 0 অথবা x > 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q87" value="x ≤ 0 or x ≥ 4">
+              <span class="en-text">x ≤ 0 or x ≥ 4</span>
+              <span class="bn-text"> — x ≤ 0 অথবা x ≥ 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q87" value="0 < x < 4">
+              <span class="en-text">0 < x < 4</span>
+              <span class="bn-text"> — 0 < x < 4</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q87" value="x ≥ 0 and x ≤ 4">
+              <span class="en-text">x ≥ 0 and x ≤ 4</span>
+              <span class="bn-text"> — x ≥ 0 এবং x ≤ 4</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="88">
+        <div class="q-text">
+          <span class="en-text"><strong>Q89.</strong> Solve the equation 4x + 4 = 36. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 4x + 4 = 36 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q88" value="-8">
+              <span class="en-text">-8</span>
+              <span class="bn-text"> — -8</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q88" value="9">
+              <span class="en-text">9</span>
+              <span class="bn-text"> — 9</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q88" value="7">
+              <span class="en-text">7</span>
+              <span class="bn-text"> — 7</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q88" value="8">
+              <span class="en-text">8</span>
+              <span class="bn-text"> — 8</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="89">
+        <div class="q-text">
+          <span class="en-text"><strong>Q90.</strong> In an arithmetic progression with first term 1 and common difference 4, which term is equal to 33?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 1 এবং সমানুপাতিক পার্থক্য 4। শ্রেণিটির কোন তম পদটির মান 33?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q89" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q89" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q89" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q89" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="90">
+        <div class="q-text">
+          <span class="en-text"><strong>Q91.</strong> Solve the inequality x² − 0x + -4 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 0x + -4 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q90" value="x < -2 or x > 2">
+              <span class="en-text">x < -2 or x > 2</span>
+              <span class="bn-text"> — x < -2 অথবা x > 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q90" value="x ≤ -2 or x ≥ 2">
+              <span class="en-text">x ≤ -2 or x ≥ 2</span>
+              <span class="bn-text"> — x ≤ -2 অথবা x ≥ 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q90" value="-2 < x < 2">
+              <span class="en-text">-2 < x < 2</span>
+              <span class="bn-text"> — -2 < x < 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q90" value="x ≥ -2 and x ≤ 2">
+              <span class="en-text">x ≥ -2 and x ≤ 2</span>
+              <span class="bn-text"> — x ≥ -2 এবং x ≤ 2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="91">
+        <div class="q-text">
+          <span class="en-text"><strong>Q92.</strong> Solve the equation 3x + -1 = -4. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 3x + -1 = -4 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q91" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q91" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q91" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q91" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="92">
+        <div class="q-text">
+          <span class="en-text"><strong>Q93.</strong> In an arithmetic progression with first term -3 and common difference 3, which term is equal to 27?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ -3 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 27?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q92" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q92" value="12th">
+              <span class="en-text">12th</span>
+              <span class="bn-text"> — 12তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q92" value="13th">
+              <span class="en-text">13th</span>
+              <span class="bn-text"> — 13তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q92" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="93">
+        <div class="q-text">
+          <span class="en-text"><strong>Q94.</strong> Solve the inequality x² − -4x + -5 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -4x + -5 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q93" value="x < -5 or x > 1">
+              <span class="en-text">x < -5 or x > 1</span>
+              <span class="bn-text"> — x < -5 অথবা x > 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q93" value="x ≤ -5 or x ≥ 1">
+              <span class="en-text">x ≤ -5 or x ≥ 1</span>
+              <span class="bn-text"> — x ≤ -5 অথবা x ≥ 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q93" value="-5 < x < 1">
+              <span class="en-text">-5 < x < 1</span>
+              <span class="bn-text"> — -5 < x < 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q93" value="x ≥ -5 and x ≤ 1">
+              <span class="en-text">x ≥ -5 and x ≤ 1</span>
+              <span class="bn-text"> — x ≥ -5 এবং x ≤ 1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="94">
+        <div class="q-text">
+          <span class="en-text"><strong>Q95.</strong> Solve the equation 7x + -2 = 12. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 7x + -2 = 12 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q94" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q94" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q94" value="3">
+              <span class="en-text">3</span>
+              <span class="bn-text"> — 3</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q94" value="-2">
+              <span class="en-text">-2</span>
+              <span class="bn-text"> — -2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="95">
+        <div class="q-text">
+          <span class="en-text"><strong>Q96.</strong> In an arithmetic progression with first term 0 and common difference 2, which term is equal to 8?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 0 এবং সমানুপাতিক পার্থক্য 2। শ্রেণিটির কোন তম পদটির মান 8?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q95" value="4th">
+              <span class="en-text">4th</span>
+              <span class="bn-text"> — 4তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q95" value="7th">
+              <span class="en-text">7th</span>
+              <span class="bn-text"> — 7তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q95" value="5th">
+              <span class="en-text">5th</span>
+              <span class="bn-text"> — 5তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q95" value="6th">
+              <span class="en-text">6th</span>
+              <span class="bn-text"> — 6তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="96">
+        <div class="q-text">
+          <span class="en-text"><strong>Q97.</strong> Solve the inequality x² − -4x + -5 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − -4x + -5 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q96" value="x < -5 or x > 1">
+              <span class="en-text">x < -5 or x > 1</span>
+              <span class="bn-text"> — x < -5 অথবা x > 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q96" value="x ≤ -5 or x ≥ 1">
+              <span class="en-text">x ≤ -5 or x ≥ 1</span>
+              <span class="bn-text"> — x ≤ -5 অথবা x ≥ 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q96" value="-5 < x < 1">
+              <span class="en-text">-5 < x < 1</span>
+              <span class="bn-text"> — -5 < x < 1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q96" value="x ≥ -5 and x ≤ 1">
+              <span class="en-text">x ≥ -5 and x ≤ 1</span>
+              <span class="bn-text"> — x ≥ -5 এবং x ≤ 1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="97">
+        <div class="q-text">
+          <span class="en-text"><strong>Q98.</strong> Solve the equation 2x + 2 = 4. What is the value of x?</span><br>
+          <span class="bn-text">সমীকরণ 2x + 2 = 4 সমাধান কর। x এর মান কত?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q97" value="2">
+              <span class="en-text">2</span>
+              <span class="bn-text"> — 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q97" value="-1">
+              <span class="en-text">-1</span>
+              <span class="bn-text"> — -1</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q97" value="0">
+              <span class="en-text">0</span>
+              <span class="bn-text"> — 0</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q97" value="1">
+              <span class="en-text">1</span>
+              <span class="bn-text"> — 1</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="98">
+        <div class="q-text">
+          <span class="en-text"><strong>Q99.</strong> In an arithmetic progression with first term 3 and common difference 3, which term is equal to 27?</span><br>
+          <span class="bn-text">একটি গাণিতিক শ্রেণিতে প্রথম পদ 3 এবং সমানুপাতিক পার্থক্য 3। শ্রেণিটির কোন তম পদটির মান 27?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q98" value="10th">
+              <span class="en-text">10th</span>
+              <span class="bn-text"> — 10তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q98" value="11th">
+              <span class="en-text">11th</span>
+              <span class="bn-text"> — 11তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q98" value="8th">
+              <span class="en-text">8th</span>
+              <span class="bn-text"> — 8তম</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q98" value="9th">
+              <span class="en-text">9th</span>
+              <span class="bn-text"> — 9তম</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="question" data-index="99">
+        <div class="q-text">
+          <span class="en-text"><strong>Q100.</strong> Solve the inequality x² − 0x + -4 > 0. Which of the following is the solution set?</span><br>
+          <span class="bn-text">অসমতা x² − 0x + -4 > 0 সমাধান কর। নিচের কোনটি সমাধান সেট?</span>
+        </div>
+        <ul class="options">
+    
+          <li>
+            <label>
+              <input type="radio" name="q99" value="x < -2 or x > 2">
+              <span class="en-text">x < -2 or x > 2</span>
+              <span class="bn-text"> — x < -2 অথবা x > 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q99" value="x ≤ -2 or x ≥ 2">
+              <span class="en-text">x ≤ -2 or x ≥ 2</span>
+              <span class="bn-text"> — x ≤ -2 অথবা x ≥ 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q99" value="-2 < x < 2">
+              <span class="en-text">-2 < x < 2</span>
+              <span class="bn-text"> — -2 < x < 2</span>
+            </label>
+          </li>
+        
+          <li>
+            <label>
+              <input type="radio" name="q99" value="x ≥ -2 and x ≤ 2">
+              <span class="en-text">x ≥ -2 and x ≤ 2</span>
+              <span class="bn-text"> — x ≥ -2 এবং x ≤ 2</span>
+            </label>
+          </li>
+        
+        </ul>
+      </div>
+    
+      <div class="controls">
+        <button type="submit" class="primary-btn">Submit / সাবমিট</button>
+      </div>
+    </form>
+
+    <div id="result"></div>
+
+    <div class="dev-tools">
+      <h3>Self-Test & Dev Tools</h3>
+      <div class="controls">
+        <button type="button" class="secondary-btn" onclick="runSelfTest()">Run Self-Test</button>
+        <button type="button" class="secondary-btn" onclick="fillAllCorrect()">Fill All Correct</button>
+        <button type="button" class="secondary-btn" onclick="fillAllWrong()">Fill All Wrong</button>
+        <button type="button" class="danger-btn" onclick="clearAnswers()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const TOTAL_TIME = 1800; // 30 minutes
+  const STORAGE_KEY = "algebra_100q_advanced_pro_quiz_v1";
+  let timeLeft = TOTAL_TIME;
+  const answers = ["5", "0", "2", "4", "x < 2 or x > 3", "16th", "5", "5", "3", "3", "-2", "12th", "x < -5 or x > -3", "9", "8th", "x < 2 or x > 4", "1", "6th", "x < -2 or x > 0", "1", "7th", "x < -4 or x > 0", "-3", "7th", "x < -5 or x > 1", "7", "6th", "x < -3 or x > 3", "5", "8th", "x < 1 or x > 3", "0", "9th", "x < -5 or x > 0", "5", "10th", "x < 2 or x > 5", "5", "6th", "x < 0 or x > 4", "0", "12th", "x < -2 or x > 4", "9", "5th", "x < -4 or x > 2", "-4", "4th", "x < -1 or x > 5", "-2", "8th", "x < 2 or x > 5", "-4", "12th", "x < 0 or x > 6", "-1", "8th", "x < -5 or x > -1", "1", "12th", "x < -2 or x > 2", "-2", "7th", "x < 2 or x > 4", "3", "4th", "x < 2 or x > 5", "8", "12th", "x < 1 or x > 5", "-5", "8th", "x < 2 or x > 8", "-4", "8th", "x < 0 or x > 3", "6", "10th", "x < 0 or x > 6", "5", "9th", "x < 2 or x > 4", "5", "11th", "x < -4 or x > -2", "-5", "5th", "x < 0 or x > 4", "8", "9th", "x < -2 or x > 2", "-1", "11th", "x < -5 or x > 1", "2", "5th", "x < -5 or x > 1", "1", "9th", "x < -2 or x > 2"];
+
+  function formatTime(secs) {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return String(m).padStart(2, '0') + ":" + String(s).padStart(2, '0');
+  }
+
+  function updateTimerDisplay() {
+    const t = document.getElementById("time");
+    if (t) t.textContent = formatTime(timeLeft);
+  }
+
+  function startTimer() {
+    updateTimerDisplay();
+    setInterval(function() {
+      if (timeLeft <= 0) return;
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft === 0) {
+        alert("Time is over! Submitting your quiz.");
+        gradeQuiz();
+      }
+    }, 1000);
+  }
+
+  function shuffleQuestions() {
+    const form = document.getElementById("quizForm");
+    const qs = Array.from(form.querySelectorAll(".question"));
+    for (let i = qs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      form.insertBefore(qs[j], qs[i].nextSibling);
+      const tmp = qs[i];
+      qs[i] = qs[j];
+      qs[j] = tmp;
+    }
+  }
+
+  function loadSavedAnswers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        if (data[input.name] === input.value) {
+          input.checked = true;
+        }
+      });
+    } catch (e) { }
+  }
+
+  function setupAutosave() {
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.addEventListener("change", () => {
+        let data = {};
+        try {
+          data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch (e) { }
+        data[input.name] = input.value;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      });
+    });
+  }
+
+  function applyLanguage(lang) {
+    const enElems = document.querySelectorAll(".en-text");
+    const bnElems = document.querySelectorAll(".bn-text");
+    enElems.forEach(el => {
+      el.style.display = (lang === "bn") ? "none" : "inline";
+    });
+    bnElems.forEach(el => {
+      el.style.display = (lang === "en") ? "none" : "inline";
+    });
+  }
+
+  function setupLanguageToggle() {
+    const radios = document.querySelectorAll('input[name="lang"]');
+    radios.forEach(r => {
+      r.addEventListener("change", () => {
+        applyLanguage(r.value);
+      });
+      if (r.checked) applyLanguage(r.value);
+    });
+  }
+
+  function clearHighlight() {
+    document.querySelectorAll(".question").forEach(q => {
+      q.classList.remove("correct", "wrong");
+    });
+  }
+
+  function gradeQuiz(showPerQuestion) {
+    const resultDiv = document.getElementById("result");
+    let correct = 0;
+    const total = answers.length;
+    clearHighlight();
+
+    for (let i = 0; i < total; i++) {
+      const qDiv = document.querySelector('.question[data-index="' + i + '"]');
+      if (!qDiv) continue;
+      const selected = qDiv.querySelector('input[type="radio"]:checked');
+      const isCorrect = selected && selected.value === answers[i];
+      if (isCorrect) correct++;
+      if (showPerQuestion) {
+        qDiv.classList.add(isCorrect ? "correct" : "wrong");
+      }
+    }
+
+    resultDiv.textContent = "Score: " + correct + " / " + total + "  (" + Math.round(correct * 100 / total) + "%)";
+    return correct;
+  }
+
+  window.runSelfTest = function() {
+    gradeQuiz(true);
+  };
+
+  window.clearAnswers = function() {
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.checked = false;
+    });
+    localStorage.removeItem(STORAGE_KEY);
+    clearHighlight();
+    const resultDiv = document.getElementById("result");
+    resultDiv.textContent = "";
+  };
+
+  window.fillAllCorrect = function() {
+    clearAnswers();
+    const total = answers.length;
+    for (let i = 0; i < total; i++) {
+      const qDiv = document.querySelector('.question[data-index="' + i + '"]');
+      if (!qDiv) continue;
+      const correctVal = answers[i];
+      const options = Array.from(qDiv.querySelectorAll('input[type="radio"]'));
+      const match = options.find(inp => inp.value === correctVal);
+      if (match) match.checked = true;
+    }
+    gradeQuiz(true);
+  };
+
+  window.fillAllWrong = function() {
+    clearAnswers();
+    const total = answers.length;
+    for (let i = 0; i < total; i++) {
+      const qDiv = document.querySelector('.question[data-index="' + i + '"]');
+      if (!qDiv) continue;
+      const correctVal = answers[i];
+      const options = Array.from(qDiv.querySelectorAll('input[type="radio"]'));
+      const wrong = options.find(inp => inp.value !== correctVal);
+      if (wrong) wrong.checked = true;
+    }
+    gradeQuiz(true);
+  };
+
+  document.getElementById("quizForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    gradeQuiz(true);
+    alert("Quiz submitted! Check your score below.");
+  });
+
+  shuffleQuestions();
+  loadSavedAnswers();
+  setupAutosave();
+  setupLanguageToggle();
+  startTimer();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Theory Advanced Pro HTML Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        h2 { text-align: center; color: #333; }
+        .question { margin-bottom: 20px; }
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        .options li input { margin-right: 10px; }
+        .submit-btn { width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; }
+        .submit-btn:hover { background-color: #45a049; }
+        .timer { text-align: right; font-size: 18px; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Set Theory Advanced Pro HTML Quiz</h2>
+        <div id="timer" class="timer">Time remaining: <span id="time">00:00</span></div>
+        <form id="quizForm">
+
+        <div class="question">
+            <p><strong>1. Given sets A = {1, 2, 3} and B = {2, 3, 4}, what is the difference A - B?<br> ধরা হোক A = {1, 2, 3} এবং B = {2, 3, 4}। তাহলে A - B এর পার্থক্য কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q0" value="{1, 2, 3}" required> {1, 2, 3} <br>
+                    {1, 2, 3} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q0" value="{1}" required> {1} <br>
+                    {1} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q0" value="{2, 3}" required> {2, 3} <br>
+                    {2, 3} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q0" value="{4}" required> {4} <br>
+                    {4} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>2. Given a set A = {1, 2, 3, 4}, what is the power set of A?<br> ধরা হোক A = {1, 2, 3, 4}। তাহলে A এর পাওয়ার সেট কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q1" value="{1, 2, 3, 4, {1}, {2}, {3}, {4}, {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4}, {1, 2, 3}, {1, 2, 4}, {1, 3, 4}, {2, 3, 4}, {1, 2, 3, 4}}" required> {1, 2, 3, 4, {1}, {2}, {3}, {4}, {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4}, {1, 2, 3}, {1, 2, 4}, {1, 3, 4}, {2, 3, 4}, {1, 2, 3, 4}} <br>
+                    {1, 2, 3, 4, {1}, {2}, {3}, {4}, {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4}, {1, 2, 3}, {1, 2, 4}, {1, 3, 4}, {2, 3, 4}, {1, 2, 3, 4}} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q1" value="{1, 2, 3, 4}" required> {1, 2, 3, 4} <br>
+                    {1, 2, 3, 4} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q1" value="{1, 2, 3}" required> {1, 2, 3} <br>
+                    {1, 2, 3} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q1" value="{1, 2, 3, 4, {1, 2}, {2, 3}}" required> {1, 2, 3, 4, {1, 2}, {2, 3}} <br>
+                    {1, 2, 3, 4, {1, 2}, {2, 3}} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>3. If A = {1, 2, 3, 4} and B = {2, 4, 6, 8}, what is A × B?<br> ধরা হোক A = {1, 2, 3, 4} এবং B = {2, 4, 6, 8}। তাহলে A × B এর মান কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q2" value="{(1, 2), (1, 4), (1, 6), (1, 8), (2, 2), (2, 4), (2, 6), (2, 8)}" required> {(1, 2), (1, 4), (1, 6), (1, 8), (2, 2), (2, 4), (2, 6), (2, 8)} <br>
+                    {(1, 2), (1, 4), (1, 6), (1, 8), (2, 2), (2, 4), (2, 6), (2, 8)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q2" value="{(1, 2), (1, 4), (1, 6), (1, 8)}" required> {(1, 2), (1, 4), (1, 6), (1, 8)} <br>
+                    {(1, 2), (1, 4), (1, 6), (1, 8)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q2" value="{(1, 2), (2, 4), (3, 6)}" required> {(1, 2), (2, 4), (3, 6)} <br>
+                    {(1, 2), (2, 4), (3, 6)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q2" value="{(1, 2), (2, 4)}" required> {(1, 2), (2, 4)} <br>
+                    {(1, 2), (2, 4)} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>4. Given set A = {1, 2, 3} and B = {3, 4, 5}, what is A × B × A?<br> ধরা হোক A = {1, 2, 3} এবং B = {3, 4, 5}। তাহলে A × B × A এর মান কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q3" value="{(1, 3, 1), (1, 3, 2), (1, 3, 3), (1, 4, 1), (1, 4, 2), (1, 4, 3)}" required> {(1, 3, 1), (1, 3, 2), (1, 3, 3), (1, 4, 1), (1, 4, 2), (1, 4, 3)} <br>
+                    {(1, 3, 1), (1, 3, 2), (1, 3, 3), (1, 4, 1), (1, 4, 2), (1, 4, 3)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q3" value="{(1, 3, 3), (2, 4, 4), (3, 5, 5)}" required> {(1, 3, 3), (2, 4, 4), (3, 5, 5)} <br>
+                    {(1, 3, 3), (2, 4, 4), (3, 5, 5)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q3" value="{(1, 3), (2, 4), (3, 5)}" required> {(1, 3), (2, 4), (3, 5)} <br>
+                    {(1, 3), (2, 4), (3, 5)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q3" value="{(1, 3, 3), (1, 4, 4)}" required> {(1, 3, 3), (1, 4, 4)} <br>
+                    {(1, 3, 3), (1, 4, 4)} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>5. Let A = {1, 2, 3, 4} and B = {3, 4, 5, 6}. What is A ⊕ B (symmetric difference)?<br> ধরা হোক A = {1, 2, 3, 4} এবং B = {3, 4, 5, 6}। তাহলে A ⊕ B (সীমান্ত পার্থক্য) এর মান কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q4" value="{1, 2, 5, 6}" required> {1, 2, 5, 6} <br>
+                    {1, 2, 5, 6} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q4" value="{1, 3, 5, 6}" required> {1, 3, 5, 6} <br>
+                    {1, 3, 5, 6} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q4" value="{3, 4}" required> {3, 4} <br>
+                    {3, 4} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q4" value="{2, 4, 5, 6}" required> {2, 4, 5, 6} <br>
+                    {2, 4, 5, 6} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>6. If A = {x | x is an even number} and B = {x | x is divisible by 3}, what is A ∩ B?<br> ধরা হোক A = {x | x একটি জোড়া সংখ্যা} এবং B = {x | x 3 দ্বারা বিভাজ্য}। তাহলে A ∩ B এর মান কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q5" value="{2, 4, 6, 8, 10, 12}" required> {2, 4, 6, 8, 10, 12} <br>
+                    {2, 4, 6, 8, 10, 12} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q5" value="{6, 12, 18}" required> {6, 12, 18} <br>
+                    {6, 12, 18} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q5" value="{2, 6, 12}" required> {2, 6, 12} <br>
+                    {2, 6, 12} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q5" value="{3, 9}" required> {3, 9} <br>
+                    {3, 9} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>7. Given sets A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, what is the union of A and B?<br> ধরা হোক A = {1, 2, 3, 4} এবং B = {3, 4, 5, 6}। তাহলে A এবং B এর ইউনিয়ন কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q6" value="{1, 2, 3, 4, 5, 6}" required> {1, 2, 3, 4, 5, 6} <br>
+                    {1, 2, 3, 4, 5, 6} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q6" value="{1, 2, 3, 4}" required> {1, 2, 3, 4} <br>
+                    {1, 2, 3, 4} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q6" value="{3, 4, 5, 6}" required> {3, 4, 5, 6} <br>
+                    {3, 4, 5, 6} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q6" value="{1, 2}" required> {1, 2} <br>
+                    {1, 2} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>8. Given A = {x | x is a prime number less than 10}, B = {x | x is an even number greater than 5}, what is A ∪ B?<br> ধরা হোক A = {x | x ১০ এর কম একটি মৌলিক সংখ্যা} এবং B = {x | x ৫ এর বেশি একটি জোড়া সংখ্যা}। তাহলে A ∪ B এর মান কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q7" value="{2, 3, 5, 7, 6, 8, 10}" required> {2, 3, 5, 7, 6, 8, 10} <br>
+                    {2, 3, 5, 7, 6, 8, 10} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q7" value="{2, 3, 5, 7}" required> {2, 3, 5, 7} <br>
+                    {2, 3, 5, 7} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q7" value="{2, 3, 5, 7, 6, 8}" required> {2, 3, 5, 7, 6, 8} <br>
+                    {2, 3, 5, 7, 6, 8} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q7" value="{5, 7, 8, 10}" required> {5, 7, 8, 10} <br>
+                    {5, 7, 8, 10} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>9. Given sets A = {a, b, c} and B = {b, c, d}, what is the intersection of A and B?<br> ধরা হোক A = {a, b, c} এবং B = {b, c, d}। তাহলে A এবং B এর ইন্টারসেকশন কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q8" value="{a, b, c}" required> {a, b, c} <br>
+                    {a, b, c} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q8" value="{b, c}" required> {b, c} <br>
+                    {b, c} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q8" value="{a, c}" required> {a, c} <br>
+                    {a, c} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q8" value="{b}" required> {b} <br>
+                    {b} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+
+<script>
+// Timer functionality
+var time = 600; // 10 minutes timer
+var timerInterval = setInterval(function() {
+    var minutes = Math.floor(time / 60);
+    var seconds = time % 60;
+    document.getElementById("time").textContent = minutes.toString().padStart(2, '0') + ":" + seconds.toString().padStart(2, '0');
+    time--;
+    if (time < 0) {
+        clearInterval(timerInterval);
+        alert("Time's up!");
+        document.getElementById("quizForm").submit();
+    }
+}, 1000);
+
+// Autosave answers
+let quizAnswers = JSON.parse(localStorage.getItem("quizAnswers")) || [];
+document.querySelectorAll('input[type="radio"]').forEach((input) => {
+    input.addEventListener('change', () => {
+        quizAnswers[input.name] = input.value;
+        localStorage.setItem("quizAnswers", JSON.stringify(quizAnswers));
+    });
+});
+
+// Submit quiz
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    let correctAnswers = 0;
+    let answers = [
+        "{1, 2, 3, 4, 5, 6}",
+        "{b, c}",
+        "{1}",
+        "{6, 12}",
+        "{2, 3, 5, 7, 6, 8, 10}",
+        "{(1, 2), (1, 4), (1, 6), (1, 8), (2, 2), (2, 4), (2, 6), (2, 8)}",
+        "{1, 2, 5, 6}",
+        "{1, 2, 3, 4, 5, 6, 7, 8, 10}",
+        "{1, 3, 1), (1, 3, 2), (1, 3, 3), (1, 4, 1), (1, 4, 2)}"
+    ];
+
+    for (let i = 0; i < answers.length; i++) {
+        let selectedAnswer = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selectedAnswer && selectedAnswer.value === answers[i]) {
+            correctAnswers++;
+        }
+    }
+
+    alert(`You answered ${correctAnswers} out of ${answers.length} questions correctly.`);
+});
+</script>
+
+</body>
+</html>

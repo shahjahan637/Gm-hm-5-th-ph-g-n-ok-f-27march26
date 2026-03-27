@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>Ptolemy Theorem – 20 Olympiad MCQ</title>
+<style>body{font-family:Arial;padding:20px;}</style>
+<script>
+function grade(){
+ let s=0;
+ document.querySelectorAll("input[type=radio]:checked").forEach(r=>{if(r.value==='c') s++;});
+ document.getElementById('s').innerText="Score: "+s+"/20";
+}
+</script>
+</head>
+<body>
+<h2>Advanced Pro Geometry – Ptolemy’s Theorem (20 Olympiad MCQ)</h2>
+<ol>
+<li><b>Q1.</b> 
+Ptolemy’s theorem for a cyclic quadrilateral ABCD states:
+<br><label><input type='radio' name='q1' value=x> AC·BD = AB·CD − BC·AD</label><br><label><input type='radio' name='q1' value=c> AC·BD = AB·CD + BC·AD</label><br><label><input type='radio' name='q1' value=x> AC + BD = AB + CD</label><br><label><input type='radio' name='q1' value=x> AC·BD = (AB + CD)/2</label><br></li><li><b>Q2.</b> 
+Ptolemy’s theorem is valid only when quadrilateral is:
+<br><label><input type='radio' name='q2' value=x> Convex</label><br><label><input type='radio' name='q2' value=c> Cyclic</label><br><label><input type='radio' name='q2' value=x> Self-intersecting</label><br><label><input type='radio' name='q2' value=x> Tangential</label><br></li><li><b>Q3.</b> 
+If cyclic quadrilateral is a rectangle, Ptolemy simplifies to:
+<br><label><input type='radio' name='q3' value=x> Diagonal² = sum of sides²</label><br><label><input type='radio' name='q3' value=x> Diagonal² = side·side</label><br><label><input type='radio' name='q3' value=x> AC·BD = 2AB·BC</label><br><label><input type='radio' name='q3' value=c> AC = BD</label><br></li><li><b>Q4.</b> 
+If in a cyclic quadrilateral AB = CD and BC = AD, then:
+<br><label><input type='radio' name='q4' value=x> It is a square</label><br><label><input type='radio' name='q4' value=x> It is a kite</label><br><label><input type='radio' name='q4' value=c> It is an isosceles trapezoid</label><br><label><input type='radio' name='q4' value=x> It is a parallelogram</label><br></li><li><b>Q5.</b> 
+Using Ptolemy, triangle inequality in cyclic quadrilateral becomes:
+<br><label><input type='radio' name='q5' value=x> AC·BD > AB·CD + AD·BC</label><br><label><input type='radio' name='q5' value=c> AC·BD < AB·CD + AD·BC</label><br><label><input type='radio' name='q5' value=x> AC > BD</label><br><label><input type='radio' name='q5' value=x> AB + BC = AD</label><br></li><li><b>Q6.</b> 
+If AC = BD in a cyclic quadrilateral, then:
+<br><label><input type='radio' name='q6' value=c> It must be isosceles trapezoid</label><br><label><input type='radio' name='q6' value=x> All sides equal</label><br><label><input type='radio' name='q6' value=x> Opposite angles equal</label><br><label><input type='radio' name='q6' value=x> It is symmetric</label><br></li><li><b>Q7.</b> 
+Degenerate case of Ptolemy gives:
+<br><label><input type='radio' name='q7' value=c> Cosine law</label><br><label><input type='radio' name='q7' value=x> Triangle inequality</label><br><label><input type='radio' name='q7' value=x> Sine rule</label><br><label><input type='radio' name='q7' value=x> Euler’s formula</label><br></li><li><b>Q8.</b> 
+For cyclic quadrilateral with perpendicular diagonals p and q, Ptolemy implies:
+<br><label><input type='radio' name='q8' value=x> Sides form harmonic set</label><br><label><input type='radio' name='q8' value=c> pq = AB·CD + BC·AD</label><br><label><input type='radio' name='q8' value=x> p² + q² = 4R²</label><br><label><input type='radio' name='q8' value=x> pq = 2Δ</label><br></li><li><b>Q9.</b> 
+If AB = 3, BC = 4, CD = 5, AD = 6, then AC·BD equals?
+<br><label><input type='radio' name='q9' value=c> 3·5 + 4·6</label><br><label><input type='radio' name='q9' value=x> 3·4 + 5·6</label><br><label><input type='radio' name='q9' value=x> 2(3+4+5+6)</label><br><label><input type='radio' name='q9' value=x> 3·6 + 4·5</label><br></li><li><b>Q10.</b> 
+Ptolemy is equality case of:
+<br><label><input type='radio' name='q10' value=x> Triangle inequality</label><br><label><input type='radio' name='q10' value=x> AM-GM inequality</label><br><label><input type='radio' name='q10' value=c> Cauchy-Schwarz</label><br><label><input type='radio' name='q10' value=x> Harmonic mean</label><br></li><li><b>Q11.</b> 
+If diagonals satisfy AC·BD = AB·CD in a quadrilateral, then:
+<br><label><input type='radio' name='q11' value=x> Always cyclic</label><br><label><input type='radio' name='q11' value=x> Never cyclic</label><br><label><input type='radio' name='q11' value=c> Possibly cyclic</label><br><label><input type='radio' name='q11' value=x> It is a parallelogram</label><br></li><li><b>Q12.</b> 
+If AB·CD + BC·AD = 0, quadrilateral is:
+<br><label><input type='radio' name='q12' value=c> Impossible</label><br><label><input type='radio' name='q12' value=x> Right-angled</label><br><label><input type='radio' name='q12' value=x> Self-intersecting</label><br><label><input type='radio' name='q12' value=x> Square</label><br></li><li><b>Q13.</b> 
+Ptolemy is used to derive:
+<br><label><input type='radio' name='q13' value=c> Law of Cosines</label><br><label><input type='radio' name='q13' value=x> Law of Sines</label><br><label><input type='radio' name='q13' value=x> Power of point</label><br><label><input type='radio' name='q13' value=x> Angle bisector theorem</label><br></li><li><b>Q14.</b> 
+If AB = BC = CD = DA, then AC·BD =?
+<br><label><input type='radio' name='q14' value=c> 2a²</label><br><label><input type='radio' name='q14' value=x> 4a²</label><br><label><input type='radio' name='q14' value=x> a²</label><br><label><input type='radio' name='q14' value=x> a√2</label><br></li><li><b>Q15.</b> 
+If Ptolemy holds with reversed inequality, quadrilateral is:
+<br><label><input type='radio' name='q15' value=x> Concave</label><br><label><input type='radio' name='q15' value=x> Tangent</label><br><label><input type='radio' name='q15' value=c> Non-cyclic</label><br><label><input type='radio' name='q15' value=x> Trapezoid</label><br></li><li><b>Q16.</b> 
+Which quadrilateral always satisfies reverse Ptolemy inequality?
+<br><label><input type='radio' name='q16' value=x> Cyclic</label><br><label><input type='radio' name='q16' value=c> Non-cyclic</label><br><label><input type='radio' name='q16' value=x> Kite</label><br><label><input type='radio' name='q16' value=x> Rectangle</label><br></li><li><b>Q17.</b> 
+Cyclic quadrilateral with equal diagonals must be:
+<br><label><input type='radio' name='q17' value=x> Square</label><br><label><input type='radio' name='q17' value=x> Rectangle</label><br><label><input type='radio' name='q17' value=c> Isosceles trapezoid</label><br><label><input type='radio' name='q17' value=x> Rhombus</label><br></li><li><b>Q18.</b> 
+If Ptolemy used in coordinate geometry, diagonal product corresponds to:
+<br><label><input type='radio' name='q18' value=x> Dot product</label><br><label><input type='radio' name='q18' value=c> Cross product</label><br><label><input type='radio' name='q18' value=x> Determinant</label><br><label><input type='radio' name='q18' value=x> Midpoint property</label><br></li><li><b>Q19.</b> 
+Ptolemy theorem used to show:
+<br><label><input type='radio' name='q19' value=x> Arc length equality</label><br><label><input type='radio' name='q19' value=c> Chord product relation</label><br><label><input type='radio' name='q19' value=x> Inscribed angle theorem</label><br><label><input type='radio' name='q19' value=x> Cosine identity</label><br></li><li><b>Q20.</b> 
+If a quadrilateral is cyclic and symmetric, diagonals satisfy:
+<br><label><input type='radio' name='q20' value=c> AC = BD</label><br><label><input type='radio' name='q20' value=x> AC + BD = P</label><br><label><input type='radio' name='q20' value=x> AC·BD = 0</label><br><label><input type='radio' name='q20' value=x> AC² = BD</label><br></li>
+</ol>
+<button onclick='grade()'>Submit</button>
+<p id='s'></p>
+</body>
+</html>

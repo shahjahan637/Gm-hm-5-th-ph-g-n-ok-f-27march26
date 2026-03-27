@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro – 30 MCQs (Set Theory & Functions)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: Arial; background:#f2f2f2; padding:20px; }
+  .card { background:white; padding:20px; border-radius:10px; margin-bottom:20px; }
+  h1 { text-align:center; }
+  .q { margin-bottom:18px; padding:12px; background:#fafafa; border-radius:8px; border:1px solid #ddd; }
+  .correct { background:#e6ffed !important; }
+  .wrong { background:#ffe6e6 !important; }
+  button { padding:9px 18px; border:none; border-radius:30px; font-size:14px; cursor:pointer; margin-right:4px; }
+  .btn-primary { background:#2563eb; color:white; }
+  .btn-secondary { background:#e2e8f0; }
+  .btn-danger { background:#ef4444; color:white; }
+  select { padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; }
+  #timer { font-weight:bold; font-size:16px; margin:10px 0; }
+  .bn { display:inline; }
+  .en { display:none; }
+  @media (max-width:600px) { .card { padding:14px 14px; } }
+</style>
+</head>
+<body onload="setLanguage('bn')">
+
+<h1>Advanced Pro – 30 MCQs (Set Theory & Functions)</h1>
+<div class="card">
+<label>
+<span class="bn">ভাষা নির্বাচন:</span><span class="en">Select language:</span>
+<select onchange="setLanguage(this.value)">
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+<option value="both">বাংলা + English</option>
+</select>
+</label>
+
+<div id="timer">⏱ 00:00</div>
+<button class="btn-primary" onclick="startTimer()">Start Timer</button>
+<button class="btn-secondary" onclick="checkQuiz()">Submit & Check</button>
+</div>
+
+<!-- ============================
+      PART A – SET THEORY (Q1–Q15)
+============================= -->
+<div class="card">
+<h3><span class="bn">Part A – Set Theory Questions</span><span class="en">Part A – Set Theory Questions</span></h3>
+</div>
+
+<div class="card" id="quiz">
+<!-- Q1 -->
+<div class="q">
+<strong><span class="bn">১. দুটি সেট A এবং B এর মধ্যে যোগফল (Union) বের করুন যদি A = {1, 2, 3} এবং B = {3, 4, 5}।</span>
+<span class="en">1. Find the union of two sets A and B where A = {1, 2, 3} and B = {3, 4, 5}.</span></strong><br>
+<label><input type="radio" name="q1" value="a"> {1, 2, 3, 4, 5}</label><br>
+<label><input type="radio" name="q1" value="b"> {3, 4, 5}</label><br>
+<label><input type="radio" name="q1" value="c"> {1, 2}</label><br>
+<label><input type="radio" name="q1" value="d"> {2, 3, 4}</label><br>
+</div>
+
+<!-- Q2 -->
+<div class="q">
+<strong><span class="bn">২. যদি A = {1, 2, 3} এবং B = {2, 3, 4}, তাহলে A ∩ B এর মান কত?</span>
+<span class="en">2. If A = {1, 2, 3} and B = {2, 3, 4}, what is A ∩ B?</span></strong><br>
+<label><input type="radio" name="q2" value="a"> {2, 3}</label><br>
+<label><input type="radio" name="q2" value="b"> {1, 2, 3}</label><br>
+<label><input type="radio" name="q2" value="c"> {4}</label><br>
+<label><input type="radio" name="q2" value="d"> {1, 4}</label><br>
+</div>
+
+<!-- Q3 -->
+<div class="q">
+<strong><span class="bn">৩. A = {1, 2, 3}, B = {3, 4, 5} এর জন্য A - B এর মান কী?</span>
+<span class="en">3. What is the value of A - B if A = {1, 2, 3} and B = {3, 4, 5}?</span></strong><br>
+<label><input type="radio" name="q3" value="a"> {1, 2}</label><br>
+<label><input type="radio" name="q3" value="b"> {3, 4, 5}</label><br>
+<label><input type="radio" name="q3" value="c"> {1}</label><br>
+<label><input type="radio" name="q3" value="d"> {2}</label><br>
+</div>
+
+<!-- Q4 -->
+<div class="q">
+<strong><span class="bn">৪. যদি A = {a, b, c} এবং B = {c, d, e}, তাহলে A ∪ B এর মান কী?</span>
+<span class="en">4. If A = {a, b, c} and B = {c, d, e}, what is A ∪ B?</span></strong><br>
+<label><input type="radio" name="q4" value="a"> {a, b, c, d, e}</label><br>
+<label><input type="radio" name="q4" value="b"> {c, d}</label><br>
+<label><input type="radio" name="q4" value="c"> {a, b}</label><br>
+<label><input type="radio" name="q4" value="d"> {b, c, d}</label><br>
+</div>
+
+<!-- Q5 -->
+<div class="q">
+<strong><span class="bn">৫. A = {1, 2, 3}, B = {3, 4, 5} এর জন্য A ⊆ B কি সঠিক?</span>
+<span class="en">5. Is A ⊆ B true if A = {1, 2, 3} and B = {3, 4, 5}?</span></strong><br>
+<label><input type="radio" name="q5" value="a"> True</label><br>
+<label><input type="radio" name="q5" value="b"> False</label><br>
+</div>
+
+<!-- ============================
+      PART B – Functions (Q16–Q30)
+============================= -->
+<div class="card">
+<h3><span class="bn">Part B – Function Questions</span><span class="en">Part B – Function Questions</span></h3>
+</div>
+
+<!-- Function related questions will be inserted here -->
+
+</body>
+</html>

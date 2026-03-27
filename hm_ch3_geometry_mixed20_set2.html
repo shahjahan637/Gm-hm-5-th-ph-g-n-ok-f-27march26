@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>Advanced Pro Geometry – Mixed 20 (Set-2)</title>
+<style>body{font-family:Arial;padding:20px;}</style>
+<script>
+function grade(){
+ let s=0;
+ document.querySelectorAll("input[type=radio]:checked").forEach(r=>{if(r.value==="c") s++;});
+ document.getElementById('score').innerText="Score: "+s+"/20";
+}
+</script>
+</head>
+<body>
+<h2>Advanced Pro Geometry Mixed Olympiad – Set‑2</h2>
+<ol>
+<li><b>Q1.</b> 
+In △ABC, altitudes meet at H. If AH = 2R - a·cot(A), then triangle must be?
+<br><label><input type='radio' name='q1' value='x'> Obtuse at A</label><br><label><input type='radio' name='q1' value='c'> Acute</label><br><label><input type='radio' name='q1' value='x'> Right-angled</label><br><label><input type='radio' name='q1' value='x'> Isosceles at A</label><br></li><li><b>Q2.</b> 
+In a cyclic quadrilateral ABCD, if ∠A + ∠C = 180°, then diagonals satisfy?
+<br><label><input type='radio' name='q2' value='x'> AC = BD</label><br><label><input type='radio' name='q2' value='x'> AC ⟂ BD</label><br><label><input type='radio' name='q2' value='c'> AC·BD = AB·CD + BC·AD</label><br><label><input type='radio' name='q2' value='x'> AC+BD = AB+BC</label><br></li><li><b>Q3.</b> 
+For triangle ABC, projection of side c on side a equals?
+<br><label><input type='radio' name='q3' value='x'> c·cosA</label><br><label><input type='radio' name='q3' value='x'> b·cosC</label><br><label><input type='radio' name='q3' value='x'> a·cosB</label><br><label><input type='radio' name='q3' value='c'> c·cosB</label><br></li><li><b>Q4.</b> 
+If centroid divides median in ratio?
+<br><label><input type='radio' name='q4' value='x'> 1:1</label><br><label><input type='radio' name='q4' value='x'> 1:2</label><br><label><input type='radio' name='q4' value='c'> 2:1</label><br><label><input type='radio' name='q4' value='x'> 3:1</label><br></li><li><b>Q5.</b> 
+Nine-point circle touches incircle when triangle is?
+<br><label><input type='radio' name='q5' value='x'> Scalene</label><br><label><input type='radio' name='q5' value='x'> Isosceles</label><br><label><input type='radio' name='q5' value='c'> Equilateral</label><br><label><input type='radio' name='q5' value='x'> Obtuse</label><br></li><li><b>Q6.</b> 
+Apollonius: For median m_a, formula?
+<br><label><input type='radio' name='q6' value='c'> AB² + AC² = 2m_a² + ½BC²</label><br><label><input type='radio' name='q6' value='x'> AB² + AC² = 2(m_a² + ½BC²)</label><br><label><input type='radio' name='q6' value='x'> AB² + AC² = m_a² + BC²</label><br><label><input type='radio' name='q6' value='x'> AB²+AC² = 4m_a²</label><br></li><li><b>Q7.</b> 
+In right triangle, orthocenter lies?
+<br><label><input type='radio' name='q7' value='x'> Inside</label><br><label><input type='radio' name='q7' value='x'> Outside</label><br><label><input type='radio' name='q7' value='c'> On vertex of right angle</label><br><label><input type='radio' name='q7' value='x'> On hypotenuse</label><br></li><li><b>Q8.</b> 
+If circumradius R and inradius r, Euler inequality says?
+<br><label><input type='radio' name='q8' value='c'> R ≥ 2r</label><br><label><input type='radio' name='q8' value='x'> R ≤ 2r</label><br><label><input type='radio' name='q8' value='x'> R = r</label><br><label><input type='radio' name='q8' value='x'> R ≥ r</label><br></li><li><b>Q9.</b> 
+If angle at center is θ, then same arc subtends what angle at circumference?
+<br><label><input type='radio' name='q9' value='x'> θ</label><br><label><input type='radio' name='q9' value='x'> 2θ</label><br><label><input type='radio' name='q9' value='c'> θ/2</label><br><label><input type='radio' name='q9' value='x'> θ/3</label><br></li><li><b>Q10.</b> 
+Ptolemy equality holds iff quadrilateral is?
+<br><label><input type='radio' name='q10' value='c'> Cyclic</label><br><label><input type='radio' name='q10' value='x'> Parallelogram</label><br><label><input type='radio' name='q10' value='x'> Kite</label><br><label><input type='radio' name='q10' value='x'> Rhombus</label><br></li><li><b>Q11.</b> 
+If ∠B = 120° in triangle, circumcenter lies?
+<br><label><input type='radio' name='q11' value='x'> Inside</label><br><label><input type='radio' name='q11' value='c'> Outside</label><br><label><input type='radio' name='q11' value='x'> On side AC</label><br><label><input type='radio' name='q11' value='x'> At vertex B</label><br></li><li><b>Q12.</b> 
+In triangle ABC, if b² + c² − a² = 2bc·cosA, this is?
+<br><label><input type='radio' name='q12' value='x'> Ptolemy</label><br><label><input type='radio' name='q12' value='x'> Brahmagupta</label><br><label><input type='radio' name='q12' value='c'> Law of Cosines</label><br><label><input type='radio' name='q12' value='x'> Projection Law</label><br></li><li><b>Q13.</b> 
+Radius of nine‑point circle?
+<br><label><input type='radio' name='q13' value='x'> R</label><br><label><input type='radio' name='q13' value='c'> R/2</label><br><label><input type='radio' name='q13' value='x'> r</label><br><label><input type='radio' name='q13' value='x'> 2R</label><br></li><li><b>Q14.</b> 
+Distance OG in Euler line equals?
+<br><label><input type='radio' name='q14' value='x'> R−2r</label><br><label><input type='radio' name='q14' value='x'> R/3</label><br><label><input type='radio' name='q14' value='c'> √(R²−2Rr)</label><br><label><input type='radio' name='q14' value='x'> (H−O)/3</label><br></li><li><b>Q15.</b> 
+For excircle opposite A, radius r_a =?
+<br><label><input type='radio' name='q15' value='x'> Δ/s</label><br><label><input type='radio' name='q15' value='c'> Δ/(s−a)</label><br><label><input type='radio' name='q15' value='x'> Δ/(s−b)</label><br><label><input type='radio' name='q15' value='x'> Δ/(s−c)</label><br></li><li><b>Q16.</b> 
+If altitude from A meets BC at D, AD =?
+<br><label><input type='radio' name='q16' value='c'> √(c² − b²)</label><br><label><input type='radio' name='q16' value='x'> √(a² + b²)</label><br><label><input type='radio' name='q16' value='x'> a·b/c</label><br><label><input type='radio' name='q16' value='x'> 2R·sinA</label><br></li><li><b>Q17.</b> 
+Circumradius of obtuse triangle satisfies?
+<br><label><input type='radio' name='q17' value='x'> R < a/2</label><br><label><input type='radio' name='q17' value='c'> R > a/2</label><br><label><input type='radio' name='q17' value='x'> R = a/2</label><br><label><input type='radio' name='q17' value='x'> R = 2a</label><br></li><li><b>Q18.</b> 
+If chords AB and CD intersect inside circle, AC·BD =?
+<br><label><input type='radio' name='q18' value='x'> AB·CD</label><br><label><input type='radio' name='q18' value='c'> AD·BC</label><br><label><input type='radio' name='q18' value='x'> (AD)(BC) + (AB)(CD)</label><br><label><input type='radio' name='q18' value='x'> (AE)(EB)</label><br></li><li><b>Q19.</b> 
+Brahmagupta valid only for?
+<br><label><input type='radio' name='q19' value='x'> Any quadrilateral</label><br><label><input type='radio' name='q19' value='c'> Cyclic quadrilateral</label><br><label><input type='radio' name='q19' value='x'> Parallelogram</label><br><label><input type='radio' name='q19' value='x'> Orthodiagonal quadrilateral</label><br></li><li><b>Q20.</b> 
+If triangle is equilateral, orthocenter =?
+<br><label><input type='radio' name='q20' value='x'> Incenter</label><br><label><input type='radio' name='q20' value='x'> Circumcenter</label><br><label><input type='radio' name='q20' value='x'> Centroid</label><br><label><input type='radio' name='q20' value='c'> All same point</label><br></li>
+</ol>
+<button onclick='grade()'>Submit</button>
+<p id='score'></p>
+</body>
+</html>

@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Geometric Drawing – Advanced Pro MCQ Quiz | Shahjahan Ali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0ecff, #f9fafb);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      color: #f9fafb;
+      padding: 20px 22px;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      opacity: 0.95;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(249,250,251,0.4);
+      background: rgba(15,23,42,0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip span.icon {
+      font-size: 0.85rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0,3fr) minmax(260px, 1.2fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(15,23,42,0.04);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    select, button {
+      font-family: inherit;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    select:focus, button:focus {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 1px;
+    }
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: transparent;
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+    button.ghost {
+      background: transparent;
+    }
+    button.danger {
+      color: var(--danger);
+      border-color: rgba(220,38,38,0.35);
+      background: #fef2f2;
+    }
+    button.success {
+      color: var(--success);
+      border-color: rgba(22,163,74,0.35);
+      background: #ecfdf3;
+    }
+
+    .question {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 12px 14px 10px;
+      margin-bottom: 12px;
+      background: #f9fafb;
+      position: relative;
+      overflow: hidden;
+    }
+    .question::before {
+      content: attr(data-type);
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1e3a8a;
+    }
+    .q-header {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .q-text {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .lang-bn { display: inline; }
+    .lang-en { display: inline; }
+    .only-bn .lang-en { display: none; }
+    .only-en .lang-bn { display: none; }
+    .options {
+      display: grid;
+      gap: 5px;
+      margin-top: 3px;
+    }
+    .options label {
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .options input[type="radio"] {
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+    .options label:hover {
+      background: rgba(37,99,235,0.06);
+    }
+
+    .options label.correct {
+      background: rgba(22,163,74,0.08);
+      box-shadow: 0 0 0 1px rgba(22,163,74,0.5);
+    }
+    .options label.incorrect-selection {
+      background: rgba(220,38,38,0.04);
+      box-shadow: 0 0 0 1px rgba(220,38,38,0.5);
+    }
+    .options label.missed {
+      background: rgba(234,179,8,0.08);
+      box-shadow: 0 0 0 1px rgba(234,179,8,0.6);
+    }
+
+    .dev-tools {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      gap: 8px;
+    }
+    .dev-tools-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .dev-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      color: var(--muted);
+    }
+    .stat-value {
+      font-weight: 600;
+    }
+    .timer-display {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 10px 0 2px;
+    }
+    .timer-caption {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+    }
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .brand {
+      font-weight: 600;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Geometric Drawing – Advanced Pro MCQ Quiz</h1>
+      <p>Chapter: Geometric Drawing (Constructive Geometry) · Author/Brand: <strong>Shahjahan Ali</strong></p>
+      <div class="header-meta">
+        <div class="chip"><span class="icon">⏱</span><span>Timer + Auto Scoring</span></div>
+        <div class="chip"><span class="icon">🌐</span><span>Bilingual: বাংলা &amp; English</span></div>
+        <div class="chip"><span class="icon">🧪</span><span>Self‑Test &amp; Dev Tools</span></div>
+        <div class="chip"><span class="icon">📴</span><span>Fully Offline (Single HTML)</span></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="quiz-card" class="card">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="lang-select">Language / ভাষা:</label>
+            <select id="lang-select">
+              <option value="both">বাংলা + English</option>
+              <option value="bn">শুধু বাংলা</option>
+              <option value="en">English only</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <label for="timer-select">Timer preset:</label>
+            <select id="timer-select">
+              <option value="20">20 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="0">No timer</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button id="start-btn" class="primary">Start / Restart</button>
+            <button id="submit-btn">Submit Quiz</button>
+          </div>
+        </div>
+
+        <div id="questions-container">
+          <!-- Questions will be injected here -->
+        </div>
+
+        <div class="dev-tools">
+          <div class="dev-tools-title">Self‑Test &amp; Dev Tools (for teacher / developer use)</div>
+          <div class="dev-buttons">
+            <button id="btn-selftest" class="ghost">Run Self‑Test</button>
+            <button id="btn-fill-correct" class="success">Fill All Correct</button>
+            <button id="btn-fill-wrong" class="danger">Fill All Wrong</button>
+            <button id="btn-clear" class="ghost">Clear All</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <div class="badge"><span>⏱</span> Live Timer</div>
+          <div id="timer-display" class="timer-display">00:00</div>
+          <div id="timer-caption" class="timer-caption">Press “Start / Restart” to begin.</div>
+        </section>
+
+        <section class="card">
+          <div class="badge"><span>📊</span> Score &amp; Progress</div>
+          <div class="stat-line">
+            <span class="stat-label">Total Questions:</span>
+            <span id="stat-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Attempted:</span>
+            <span id="stat-attempted" class="stat-value">0</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Correct:</span>
+            <span id="stat-correct" class="stat-value">0</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Score (%):</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-line">
+            <span class="stat-label">Status:</span>
+            <span id="stat-status" class="stat-value">Idle</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="badge"><span>💾</span> Offline &amp; Autosave</div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.5;">
+            This single HTML file works fully offline. Your selections and remaining time are autosaved in this browser only.
+            To reset completely, use the <strong>Clear All</strong> button or clear browser storage.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <div class="footer-note">
+      Designed for advanced practice on <span class="brand">Geometric Drawing</span> · Single‑file quiz engine coded for <strong>Shahjahan Ali</strong>.
+    </div>
+  </div>
+
+  <script>
+    // ====== QUESTION BANK (Bilingual) ======
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: 'A',
+        bn: '∆ABC-তে, ∠A = 60° এবং ∠B = 50°। তবে ∠C এর মান কত?',
+        en: 'In △ABC, ∠A = 60° and ∠B = 50°. What is the measure of ∠C?',
+        options: [
+          { key: 'a', bn: 'ক) 60°', en: 'a) 60°', correct: false },
+          { key: 'b', bn: 'খ) 70°', en: 'b) 70°', correct: true },
+          { key: 'c', bn: 'গ) 80°', en: 'c) 80°', correct: false },
+          { key: 'd', bn: 'ঘ) 90°', en: 'd) 90°', correct: false },
+        ]
+      },
+      {
+        id: 2,
+        type: 'A',
+        bn: 'একটি সমদ্বিবাহু ত্রিভুজে AB = AC = 5 cm এবং BC = 6 cm। A থেকে BC-এর উপর নামানো লম্বের দৈর্ঘ্য কত?',
+        en: 'In an isosceles triangle, AB = AC = 5 cm and BC = 6 cm. What is the length of the altitude from A to BC?',
+        options: [
+          { key: 'a', bn: 'ক) 3 cm', en: 'a) 3 cm', correct: false },
+          { key: 'b', bn: 'খ) 4 cm', en: 'b) 4 cm', correct: true },
+          { key: 'c', bn: 'গ) 5 cm', en: 'c) 5 cm', correct: false },
+          { key: 'd', bn: 'ঘ) 6 cm', en: 'd) 6 cm', correct: false },
+        ]
+      },
+      {
+        id: 3,
+        type: 'A',
+        bn: 'একটি বৃত্তের ব্যাসার্ধ 5 cm এবং বৃত্তের বাহিরের বিন্দু T থেকে বৃত্তের কেন্দ্রে দূরত্ব 13 cm। T থেকে বৃত্তের স্পর্শকের দৈর্ঘ্য কত?',
+        en: 'A circle has radius 5 cm and the distance from an external point T to the centre is 13 cm. What is the length of the tangent from T to the circle?',
+        options: [
+          { key: 'a', bn: 'ক) 10 cm', en: 'a) 10 cm', correct: false },
+          { key: 'b', bn: 'খ) 12 cm', en: 'b) 12 cm', correct: true },
+          { key: 'c', bn: 'গ) 8 cm', en: 'c) 8 cm', correct: false },
+          { key: 'd', bn: 'ঘ) 5 cm', en: 'd) 5 cm', correct: false },
+        ]
+      },
+      {
+        id: 4,
+        type: 'A',
+        bn: '∆ABC-তে, BC = 10 cm, ∠A = 90°। যদি AC = 6 cm হয়, তবে AB এর দৈর্ঘ্য কত?',
+        en: 'In △ABC, BC = 10 cm and ∠A = 90°. If AC = 6 cm, what is the length of AB?',
+        options: [
+          { key: 'a', bn: 'ক) 8 cm', en: 'a) 8 cm', correct: true },
+          { key: 'b', bn: 'খ) 4 cm', en: 'b) 4 cm', correct: false },
+          { key: 'c', bn: 'গ) 6 cm', en: 'c) 6 cm', correct: false },
+          { key: 'd', bn: 'ঘ) 10 cm', en: 'd) 10 cm', correct: false },
+        ]
+      },
+      {
+        id: 5,
+        type: 'A',
+        bn: 'দুইটি কর্ড AB ও CD বৃত্তের ভিতরে বিন্দু P-তে ছেদ করে। যদি AP = 2 cm, PB = 6 cm এবং CP = 3 cm হয়, তবে PD এর মান কত?',
+        en: 'Two chords AB and CD intersect at point P inside a circle. If AP = 2 cm, PB = 6 cm and CP = 3 cm, what is PD?',
+        options: [
+          { key: 'a', bn: 'ক) 4 cm', en: 'a) 4 cm', correct: true },
+          { key: 'b', bn: 'খ) 6 cm', en: 'b) 6 cm', correct: false },
+          { key: 'c', bn: 'গ) 8 cm', en: 'c) 8 cm', correct: false },
+          { key: 'd', bn: 'ঘ) 3 cm', en: 'd) 3 cm', correct: false },
+        ]
+      },
+      {
+        id: 6,
+        type: 'A',
+        bn: '∆ABC-তে AD একটি কোণদ্বিখণ্ডক। যদি ∠BAD = 20° এবং ∠CAD = 40° হয়, তবে ∠A এর মান কত?',
+        en: 'In △ABC, AD is the angle bisector of ∠A. If ∠BAD = 20° and ∠CAD = 40°, what is ∠A?',
+        options: [
+          { key: 'a', bn: 'ক) 40°', en: 'a) 40°', correct: false },
+          { key: 'b', bn: 'খ) 50°', en: 'b) 50°', correct: false },
+          { key: 'c', bn: 'গ) 60°', en: 'c) 60°', correct: true },
+          { key: 'd', bn: 'ঘ) 70°', en: 'd) 70°', correct: false },
+        ]
+      },
+      {
+        id: 7,
+        type: 'A',
+        bn: 'দুইটি বৃত্তের ব্যাসার্ধ যথাক্রমে 4 cm ও 9 cm। যদি তারা বাহ্যিকভাবে স্পর্শী হয়, তবে তাদের কেন্দ্রদ্বয়ের দূরত্ব কত?',
+        en: 'Two circles have radii 4 cm and 9 cm. If they are externally tangent, what is the distance between their centres?',
+        options: [
+          { key: 'a', bn: 'ক) 5 cm', en: 'a) 5 cm', correct: false },
+          { key: 'b', bn: 'খ) 9 cm', en: 'b) 9 cm', correct: false },
+          { key: 'c', bn: 'গ) 13 cm', en: 'c) 13 cm', correct: true },
+          { key: 'd', bn: 'ঘ) 36 cm', en: 'd) 36 cm', correct: false },
+        ]
+      },
+      // Evaluating
+      {
+        id: 8,
+        type: 'E',
+        bn: '∆ABC-তে একটি বহিঃকোণ ∠ACD = 120° এবং অভ্যন্তরীণ দূ দুটি বিপরীত কোণ ∠A = 40° ও ∠B = 80° বলা হয়েছে। এই তথ্য কি সঠিক?',
+        en: 'In △ABC, an exterior angle ∠ACD is said to be 120°, and the two remote interior angles are ∠A = 40° and ∠B = 80°. Is this information consistent?',
+        options: [
+          { key: 'a', bn: 'ক) হ্যাঁ, কারণ 40° + 80° = 120°', en: 'a) Yes, because 40° + 80° = 120°', correct: true },
+          { key: 'b', bn: 'খ) না, কারণ 40° + 80° ≠ 120°', en: 'b) No, because 40° + 80° ≠ 120°', correct: false },
+          { key: 'c', bn: 'গ) না, বহিঃকোণ সবসময় 180° হয়', en: 'c) No, an exterior angle is always 180°', correct: false },
+          { key: 'd', bn: 'ঘ) নির্ণয় করা যায় না', en: 'd) Cannot be determined', correct: false },
+        ]
+      },
+      {
+        id: 9,
+        type: 'E',
+        bn: 'একটি construction-এ ∆ABC গঠিত হয়েছে যেখানে AB ও AC স্থির রেখে ∠A পরিবর্তন করা হচ্ছে। কোন মানে ∆ABC-এর ক্ষেত্রফল সর্বাধিক হবে?',
+        en: 'In a construction, △ABC is formed with fixed AB and AC while ∠A is varied. For which value of ∠A is the area of △ABC maximized?',
+        options: [
+          { key: 'a', bn: 'ক) যখন ∠A খুব ছোট', en: 'a) When ∠A is very small', correct: false },
+          { key: 'b', bn: 'খ) যখন ∠A = 60°', en: 'b) When ∠A = 60°', correct: false },
+          { key: 'c', bn: 'গ) যখন ∠A = 90°', en: 'c) When ∠A = 90°', correct: true },
+          { key: 'd', bn: 'ঘ) যখন ∠A খুব বড় (প্রায় 180°)', en: 'd) When ∠A is very large (near 180°)', correct: false },
+        ]
+      },
+      {
+        id: 10,
+        type: 'E',
+        bn: 'দাবি করা হলো: “একই বৃত্তে বা সমান বৃত্তে সমান জ্যা বিপরীত কোণ সবসময় সমান হবে।” এই বক্তব্য—',
+        en: 'It is claimed: “In the same circle or in equal circles, equal chords always subtend equal angles at the centre.” This statement is—',
+        options: [
+          { key: 'a', bn: 'ক) সত্য', en: 'a) True', correct: true },
+          { key: 'b', bn: 'খ) মিথ্যা', en: 'b) False', correct: false },
+          { key: 'c', bn: 'গ) কিছু ক্ষেত্রে সত্য', en: 'c) True only for diameters', correct: false },
+          { key: 'd', bn: 'ঘ) নির্ণয় করা যায় না', en: 'd) Cannot be determined', correct: false },
+        ]
+      },
+      {
+        id: 11,
+        type: 'E',
+        bn: '∆ABC একটি সমকোণী ত্রিভুজ যেখানে ∠C = 90°। যদি নির্মাণে দেখা যায় AC = BC হয়, তবে কোন সিদ্ধান্ত সঠিক?',
+        en: '△ABC is a right triangle with ∠C = 90°. If in the construction we observe AC = BC, which conclusion is correct?',
+        options: [
+          { key: 'a', bn: 'ক) ∠A = ∠B = 45°', en: 'a) ∠A = ∠B = 45°', correct: true },
+          { key: 'b', bn: 'খ) ∠A = 30°, ∠B = 60°', en: 'b) ∠A = 30°, ∠B = 60°', correct: false },
+          { key: 'c', bn: 'গ) ∠A = 60°, ∠B = 30°', en: 'c) ∠A = 60°, ∠B = 30°', correct: false },
+          { key: 'd', bn: 'ঘ) কোন নির্ণয় সম্ভব নয়', en: 'd) No conclusion possible', correct: false },
+        ]
+      },
+      {
+        id: 12,
+        type: 'E',
+        bn: 'দুইটি বৃত্তের কেন্দ্রদ্বয়ের দূরত্ব 10 cm এবং ব্যাসার্ধ 7 cm ও 3 cm। এই দুই বৃত্তের অবস্থান সম্পর্কে সঠিক মন্তব্য কোনটি?',
+        en: 'Two circles have centre distance 10 cm and radii 7 cm and 3 cm. Which statement about their position is correct?',
+        options: [
+          { key: 'a', bn: 'ক) তারা বাহ্যিকভাবে স্পর্শী', en: 'a) They are externally tangent', correct: true },
+          { key: 'b', bn: 'খ) তারা অভ্যন্তরীণভাবে স্পর্শী', en: 'b) They are internally tangent', correct: false },
+          { key: 'c', bn: 'গ) তারা একে অপরকে ছেদ করে না', en: 'c) They do not touch at all', correct: false },
+          { key: 'd', bn: 'ঘ) নির্ণয় করা যায় না', en: 'd) Cannot be decided', correct: false },
+        ]
+      },
+      {
+        id: 13,
+        type: 'E',
+        bn: '∆ABC-তে, median, altitude ও angle bisector–এর দৈর্ঘ্যের তুলনা নিয়ে বলা হলো: “যদি ত্রিভুজটি সমবাহু হয়, তবে এই তিনটি রেখাখণ্ড সমান।” এই বক্তব্য—',
+        en: 'For △ABC, it is stated: “If the triangle is equilateral, the median, altitude and angle bisector from the same vertex are equal.” This statement is—',
+        options: [
+          { key: 'a', bn: 'ক) সত্য', en: 'a) True', correct: true },
+          { key: 'b', bn: 'খ) মিথ্যা', en: 'b) False', correct: false },
+          { key: 'c', bn: 'গ) শুধু সমকোণী ত্রিভুজের জন্য সত্য', en: 'c) True only for right triangles', correct: false },
+          { key: 'd', bn: 'ঘ) শুধু স্থূলকোণী ত্রিভুজের জন্য সত্য', en: 'd) True only for obtuse triangles', correct: false },
+        ]
+      },
+      {
+        id: 14,
+        type: 'E',
+        bn: 'Cosine সূত্র অনুযায়ী বলা হলো: “যদি ∆ABC-তে c² = a² + b² – 2ab cos C হয় এবং cos C &lt; 0 হয়, তবে ∠C একটি স্থূলকোণ।” মূল্যায়ন করো।',
+        en: 'Using the cosine rule: “If in △ABC we have c² = a² + b² – 2ab cos C and cos C &lt; 0, then ∠C is an obtuse angle.” Evaluate this statement.',
+        options: [
+            { key: 'a', bn: 'ক) বিবৃতিটি সত্য', en: 'a) The statement is true', correct: true },
+            { key: 'b', bn: 'খ) বিবৃতিটি মিথ্যা', en: 'b) The statement is false', correct: false },
+            { key: 'c', bn: 'গ) এটি শুধুমাত্র সমবাহু ত্রিভুজের জন্য সত্য', en: 'c) True only for isosceles triangles', correct: false },
+            { key: 'd', bn: 'ঘ) নির্ণয় করা যায় না', en: 'd) Cannot be determined', correct: false },
+        ]
+      }
+    ];
+
+    // ====== RENDER QUESTIONS ======
+    const container = document.getElementById('questions-container');
+
+    function renderQuestions() {
+      container.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.dataset.qid = q.id;
+        qDiv.dataset.type = q.type === 'A' ? 'Applicational' : 'Evaluating';
+        qDiv.dataset.correctKey = q.options.find(o => o.correct).key;
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+        header.innerHTML = `<span>Q${idx + 1} · ${q.type === 'A' ? 'Most Complicated Applicational' : 'Most Complicated Evaluating'}</span>`;
+        qDiv.appendChild(header);
+
+        const qText = document.createElement('div');
+        qText.className = 'q-text';
+        qText.innerHTML = `<span class="lang-bn">${q.bn}</span><br><span class="lang-en">${q.en}</span>`;
+        qDiv.appendChild(qText);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'options';
+
+        q.options.forEach(opt => {
+          const id = `q${q.id}_${opt.key}`;
+          const label = document.createElement('label');
+          label.setAttribute('for', id);
+          label.dataset.optKey = opt.key;
+          label.innerHTML = `
+            <input type="radio" id="${id}" name="q${q.id}" value="${opt.key}">
+            <span class="lang-bn">${opt.bn}</span>
+            <span class="lang-en">${opt.en}</span>
+          `;
+          optsDiv.appendChild(label);
+        });
+
+        qDiv.appendChild(optsDiv);
+        container.appendChild(qDiv);
+      });
+      updateLanguage();
+      updateStats();
+    }
+
+    // ====== LANGUAGE TOGGLE ======
+    const langSelect = document.getElementById('lang-select');
+    function updateLanguage() {
+      const mode = langSelect.value;
+      const root = document.getElementById('quiz-card');
+      root.classList.remove('only-bn', 'only-en');
+      if (mode === 'bn') root.classList.add('only-bn');
+      else if (mode === 'en') root.classList.add('only-en');
+    }
+    langSelect.addEventListener('change', () => {
+      updateLanguage();
+      saveState();
+    });
+
+    // ====== TIMER & AUTOSAVE ======
+    let timerSeconds = 0;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById('timer-display');
+    const timerCaption = document.getElementById('timer-caption');
+    const timerSelect = document.getElementById('timer-select');
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      const minutes = parseInt(timerSelect.value, 10);
+      if (minutes <= 0) {
+        timerSeconds = 0;
+        timerDisplay.textContent = '∞';
+        timerCaption.textContent = 'No timer mode. You can still submit and score.';
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+        saveState();
+        return;
+      }
+      timerSeconds = minutes * 60;
+      timerDisplay.textContent = formatTime(timerSeconds);
+      timerCaption.textContent = 'Timer running...';
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          timerDisplay.textContent = formatTime(timerSeconds);
+          saveState();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerCaption.textContent = 'Time over! You can still review your answers.';
+        }
+      }, 1000);
+      saveState();
+    }
+
+    // ====== SCORING ======
+    const statTotal = document.getElementById('stat-total');
+    const statAttempted = document.getElementById('stat-attempted');
+    const statCorrect = document.getElementById('stat-correct');
+    const statScore = document.getElementById('stat-score');
+    const statStatus = document.getElementById('stat-status');
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      let attempted = 0;
+      QUESTIONS.forEach(q => {
+        const checked = document.querySelector(`input[name="q${q.id}"]:checked`);
+        if (checked) attempted++;
+      });
+      statTotal.textContent = total;
+      statAttempted.textContent = attempted;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.options label').forEach(label => {
+        label.classList.remove('correct', 'incorrect-selection', 'missed');
+      });
+    }
+
+    function gradeQuiz() {
+      clearHighlights();
+      let correctCount = 0;
+      let attempted = 0;
+
+      QUESTIONS.forEach(q => {
+        const correctKey = q.options.find(o => o.correct).key;
+        const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+        const labels = document.querySelectorAll(`.question[data-qid="${q.id}"] .options label`);
+
+        if (selected) attempted++;
+
+        labels.forEach(label => {
+          const key = label.dataset.optKey;
+          if (key === correctKey) {
+            label.classList.add('correct');
+          }
+        });
+
+        if (!selected) {
+          labels.forEach(label => {
+            if (label.dataset.optKey === correctKey) {
+              label.classList.add('missed');
+            }
+          });
+        } else if (selected.value === correctKey) {
+          correctCount++;
+        } else {
+          const wrongLabel = document.querySelector(`label[for="${selected.id}"]`);
+          if (wrongLabel) wrongLabel.classList.add('incorrect-selection');
+        }
+      });
+
+      const total = QUESTIONS.length;
+      const scorePercent = total ? Math.round((correctCount / total) * 100) : 0;
+
+      statTotal.textContent = total;
+      statAttempted.textContent = attempted;
+      statCorrect.textContent = correctCount;
+      statScore.textContent = scorePercent + '%';
+      statStatus.textContent = 'Checked';
+
+      saveState();
+    }
+
+    // ====== SELF-TEST & DEV TOOLS ======
+    const btnSelfTest = document.getElementById('btn-selftest');
+    const btnFillCorrect = document.getElementById('btn-fill-correct');
+    const btnFillWrong = document.getElementById('btn-fill-wrong');
+    const btnClear = document.getElementById('btn-clear');
+
+    btnSelfTest.addEventListener('click', () => {
+      let issues = [];
+      QUESTIONS.forEach(q => {
+        const correct = q.options.filter(o => o.correct);
+        if (correct.length !== 1) {
+          issues.push(`Q${q.id}: expected exactly 1 correct option, found ${correct.length}`);
+        }
+        if (!q.bn || !q.en) {
+          issues.push(`Q${q.id}: missing bilingual text`);
+        }
+      });
+      if (issues.length === 0) {
+        alert('Self‑Test OK: All questions are valid and bilingual.');
+      } else {
+        alert('Self‑Test Issues:\\n' + issues.join('\\n'));
+      }
+    });
+
+    btnFillCorrect.addEventListener('click', () => {
+      QUESTIONS.forEach(q => {
+        const correctKey = q.options.find(o => o.correct).key;
+        const input = document.querySelector(`input[name="q${q.id}"][value="${correctKey}"]`);
+        if (input) input.checked = true;
+      });
+      updateStats();
+      saveState();
+    });
+
+    btnFillWrong.addEventListener('click', () => {
+      QUESTIONS.forEach(q => {
+        const incorrect = q.options.find(o => !o.correct);
+        if (incorrect) {
+          const input = document.querySelector(`input[name="q${q.id}"][value="${incorrect.key}"]`);
+          if (input) input.checked = true;
+        }
+      });
+      updateStats();
+      saveState();
+    });
+
+    btnClear.addEventListener('click', () => {
+      document.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; });
+      clearHighlights();
+      statAttempted.textContent = '0';
+      statCorrect.textContent = '0';
+      statScore.textContent = '0';
+      statStatus.textContent = 'Idle';
+      saveState(true);
+    });
+
+    // ====== BUTTONS ======
+    document.getElementById('start-btn').addEventListener('click', () => {
+      startTimer();
+      statStatus.textContent = 'In progress';
+    });
+
+    document.getElementById('submit-btn').addEventListener('click', () => {
+      gradeQuiz();
+    });
+
+    document.addEventListener('change', (ev) => {
+      if (ev.target && ev.target.matches('input[type="radio"]')) {
+        updateStats();
+        saveState();
+      }
+    });
+
+    // ====== AUTOSAVE WITH LOCALSTORAGE ======
+    const STORAGE_KEY = 'shahjahan_ali_geometric_quiz_v1';
+
+    function saveState(clearAll = false) {
+      if (clearAll) {
+        localStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      const state = {
+        answers: {},
+        lang: langSelect.value,
+        timerPreset: timerSelect.value,
+        timerSeconds: timerSeconds,
+        stats: {
+          attempted: statAttempted.textContent,
+          correct: statCorrect.textContent,
+          score: statScore.textContent,
+          status: statStatus.textContent
+        }
+      };
+      QUESTIONS.forEach(q => {
+        const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+        if (selected) state.answers[q.id] = selected.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function restoreState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const state = JSON.parse(raw);
+        if (state.lang) langSelect.value = state.lang;
+        if (state.timerPreset) timerSelect.value = state.timerPreset;
+        if (typeof state.timerSeconds === 'number') {
+          timerSeconds = state.timerSeconds;
+          if (parseInt(timerSelect.value, 10) > 0 && timerSeconds > 0) {
+            timerDisplay.textContent = formatTime(timerSeconds);
+            timerCaption.textContent = 'Timer paused (restored). Press Start to resume.';
+          } else if (parseInt(timerSelect.value, 10) === 0) {
+            timerDisplay.textContent = '∞';
+            timerCaption.textContent = 'No timer mode (restored).';
+          }
+        }
+        if (state.answers) {
+          Object.keys(state.answers).forEach(id => {
+            const key = state.answers[id];
+            const input = document.querySelector(`input[name="q${id}"][value="${key}"]`);
+            if (input) input.checked = true;
+          });
+        }
+        if (state.stats) {
+          statAttempted.textContent = state.stats.attempted || '0';
+          statCorrect.textContent = state.stats.correct || '0';
+          statScore.textContent = state.stats.score || '0';
+          statStatus.textContent = state.stats.status || 'Idle';
+        }
+        updateLanguage();
+      } catch (e) {
+        console.warn('Failed to restore quiz state:', e);
+      }
+    }
+
+    // ====== INIT ======
+    renderQuestions();
+    restoreState();
+  </script>
+</body>
+</html>

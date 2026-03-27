@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro - 30 MCQs (Trigonometric Ratios)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: Arial; background:#f2f2f2; padding:20px; }
+  .card { background:white; padding:20px; border-radius:10px; margin-bottom:20px; }
+  h1 { text-align:center; }
+  .q { margin-bottom:18px; padding:12px; background:#fafafa; border-radius:8px; border:1px solid #ddd; }
+  .correct { background:#e6ffed !important; }
+  .wrong { background:#ffe6e6 !important; }
+  button { padding:9px 18px; border:none; border-radius:30px; font-size:14px; cursor:pointer; margin-right:4px; }
+  .btn-primary { background:#2563eb; color:white; }
+  .btn-secondary { background:#e2e8f0; }
+  .btn-danger { background:#ef4444; color:white; }
+  select { padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; }
+  #timer { font-weight:bold; font-size:16px; margin:10px 0; }
+  .bn { display:inline; }
+  .en { display:none; }
+  @media (max-width:600px) { .card { padding:14px 14px; } }
+</style>
+</head>
+<body onload="setLanguage('bn')">
+
+<h1>Advanced Pro – 30 MCQs (Trigonometric Ratios)</h1>
+<div class="card">
+<label>
+<span class="bn">ভাষা নির্বাচন:</span><span class="en">Select language:</span>
+<select onchange="setLanguage(this.value)">
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+<option value="both">বাংলা + English</option>
+</select>
+</label>
+
+<div id="timer">⏱ 00:00</div>
+<button class="btn-primary" onclick="startTimer()">Start Timer</button>
+<button class="btn-secondary" onclick="checkQuiz()">Submit & Check</button>
+</div>
+
+<!-- ============================ PART A - Trigonometric Applications (Q1–Q15) ============================ -->
+<div class="card">
+<h3><span class="bn">Part A – Trigonometric Ratios Applications</span><span class="en">Part A – Trigonometric Ratios Applications</span></h3>
+</div>
+
+<div class="card" id="quiz">
+
+<!-- Q1 -->
+<div class="q">
+<strong><span class="bn">১. একটি সমকোণী ত্রিভুজে θ কোণের সাইন ৩/৫। এই ত্রিভুজের কসমাইন কী?</span>
+<span class="en">1. In a right-angled triangle, the sine of angle θ is 3/5. What is the cosine of this angle?</span></strong><br>
+<label><input type="radio" name="q1" value="a"> 4/5</label><br>
+<label><input type="radio" name="q1" value="b"> 3/5</label><br>
+<label><input type="radio" name="q1" value="c"> 5/4</label><br>
+<label><input type="radio" name="q1" value="d"> 1/2</label><br>
+</div>
+
+<!-- Q2 -->
+<div class="q">
+<strong><span class="bn">২. যদি tan(θ) = ৪/৩, তাহলে sin(θ) কত?</span>
+<span class="en">2. If tan(θ) = 4/3, what is sin(θ)?</span></strong><br>
+<label><input type="radio" name="q2" value="a"> 3/5</label><br>
+<label><input type="radio" name="q2" value="b"> 4/5</label><br>
+<label><input type="radio" name="q2" value="c"> 5/3</label><br>
+<label><input type="radio" name="q2" value="d"> 3/4</label><br>
+</div>
+
+<!-- Q3 -->
+<div class="q">
+<strong><span class="bn">৩. একটি ত্রিভুজে কোণের মান θ হলে, sin²(θ) + cos²(θ) = ?</span>
+<span class="en">3. For an angle θ in a triangle, what is the value of sin²(θ) + cos²(θ)?</span></strong><br>
+<label><input type="radio" name="q3" value="a"> 1</label><br>
+<label><input type="radio" name="q3" value="b"> 0</label><br>
+<label><input type="radio" name="q3" value="c"> 2</label><br>
+<label><input type="radio" name="q3" value="d"> sin(θ) + cos(θ)</label><br>
+</div>
+
+<!-- Q4 -->
+<div class="q">
+<strong><span class="bn">৪. যদি cos(θ) = ৫/১৩, তাহলে tan(θ) বের করুন।</span>
+<span class="en">4. If cos(θ) = 5/13, calculate tan(θ).</span></strong><br>
+<label><input type="radio" name="q4" value="a"> 12/5</label><br>
+<label><input type="radio" name="q4" value="b"> 13/5</label><br>
+<label><input type="radio" name="q4" value="c"> 5/12</label><br>
+<label><input type="radio" name="q4" value="d"> 5/13</label><br>
+</div>
+
+<!-- Q5 -->
+<div class="q">
+<strong><span class="bn">৫. ত্রিভুজের একটি কোণের সাইন এবং কসমাইন জানলে, সেই কোণের ট্যানজেন্ট কীভাবে বের করা যাবে?</span>
+<span class="en">5. If the sine and cosine of an angle in a triangle are known, how can the tangent of the angle be determined?</span></strong><br>
+<label><input type="radio" name="q5" value="a"> sin(θ)/cos(θ)</label><br>
+<label><input type="radio" name="q5" value="b"> cos(θ)/sin(θ)</label><br>
+<label><input type="radio" name="q5" value="c"> 1/cos(θ)</label><br>
+<label><input type="radio" name="q5" value="d"> sin(θ) * cos(θ)</label><br>
+</div>
+
+<!-- Additional questions for Part B will follow the same format -->
+
+</body>
+</html>

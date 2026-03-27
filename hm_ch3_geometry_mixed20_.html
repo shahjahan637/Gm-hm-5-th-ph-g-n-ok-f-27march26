@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro Geometry MCQ – Mixed 20 (Real Olympiad)</title>
+<style>
+body{font-family:Arial, sans-serif; padding:20px;}
+.question{margin-bottom:20px;}
+</style>
+<script>
+function grade(){
+ let score=0;
+ document.querySelectorAll('input[type=radio]:checked').forEach(r=>{
+   if(r.value==="c") score++;
+ });
+ document.getElementById('out').innerText="Score: "+score+"/20";
+}
+</script>
+</head>
+<body>
+
+<h2>Advanced Pro Geometry MCQ – 20 Mixed Olympiad Problems</h2>
+<p>Bangla + English Combined.</p>
+
+<ol>
+<li class='question'>
+In △ABC, the foot of perpendicular from A to BC is D. If BD = a, DC = b, AC = c, AB = d, then AD equals?<br>
+<label><input type='radio' name='q1' value='x'> √(cd − ab)</label><br>
+<label><input type='radio' name='q1' value='y'> √(ab + cd)</label><br>
+<label><input type='radio' name='q1' value='c'> √(c² − b²) = √(d² − a²)</label><br>
+<label><input type='radio' name='q1' value='z'> a+b</label>
+</li>
+
+<li class='question'>
+Using Apollonius theorem in △ABC, if M is midpoint of BC, then AB² + AC² equals?<br>
+<label><input type='radio' name='q2' value='c'> 2(AM² + BM²)</label><br>
+<label><input type='radio' name='q2' value='x'> 2(AM² − BM²)</label><br>
+<label><input type='radio' name='q2' value='y'> AM·BM</label><br>
+<label><input type='radio' name='q2' value='z'> AC·AB</label>
+</li>
+
+<li class='question'>
+If △ABC is acute and H is orthocenter, then AH·HD equals?<br>
+<label><input type='radio' name='q3' value='x'> R²</label><br>
+<label><input type='radio' name='q3' value='c'> 2R·r</label><br>
+<label><input type='radio' name='q3' value='y'> r²</label><br>
+<label><input type='radio' name='q3' value='z'> R+r</label>
+</li>
+
+<li class='question'>
+In obtuse triangle, the circumcenter lies?<br>
+<label><input type='radio' name='q4' value='x'> On the triangle</label><br>
+<label><input type='radio' name='q4' value='c'> Outside the triangle</label><br>
+<label><input type='radio' name='q4' value='y'> Inside only</label><br>
+<label><input type='radio' name='q4' value='z'> Always at centroid</label>
+</li>
+
+<li class='question'>
+If O is circumcenter, G centroid, H orthocenter, then OG:GH equals?<br>
+<label><input type='radio' name='q5' value='x'> 1:1</label><br>
+<label><input type='radio' name='q5' value='c'> 1:2</label><br>
+<label><input type='radio' name='q5' value='y'> 2:1</label><br>
+<label><input type='radio' name='q5' value='z'> 3:2</label>
+</li>
+
+<li class='question'>
+For a cyclic quadrilateral, Brahmagupta formula for area is?<br>
+<label><input type='radio' name='q6' value='c'> √((s−a)(s−b)(s−c)(s−d))</label><br>
+<label><input type='radio' name='q6' value='x'> √(abcd)</label><br>
+<label><input type='radio' name='q6' value='y'> (a+b+c+d)/2</label><br>
+<label><input type='radio' name='q6' value='z'> ab+cd</label>
+</li>
+
+<li class='question'>
+Ptolemy theorem states for cyclic quadrilateral ABCD:<br>
+<label><input type='radio' name='q7' value='c'> AC·BD = AB·CD + BC·AD</label><br>
+<label><input type='radio' name='q7' value='x'> AC+BD = AB+CD</label><br>
+<label><input type='radio' name='q7' value='y'> AC·BD = AB·CD</label><br>
+<label><input type='radio' name='q7' value='z'> AC = BD</label>
+</li>
+
+<li class='question'>
+In triangle, inradius r =?<br>
+<label><input type='radio' name='q8' value='x'> a+b+c</label><br>
+<label><input type='radio' name='q8' value='y'> 2R</label><br>
+<label><input type='radio' name='q8' value='c'> Δ/s</label><br>
+<label><input type='radio' name='q8' value='z'> s/Δ</label>
+</li>
+
+<li class='question'>
+Circumradius formula?<br>
+<label><input type='radio' name='q9' value='c'> R = abc/(4Δ)</label><br>
+<label><input type='radio' name='q9' value='x'> R = (a+b+c)/2</label><br>
+<label><input type='radio' name='q9' value='y'> R = s/Δ</label><br>
+<label><input type='radio' name='q9' value='z'> R = √(ab+bc+ca)</label>
+</li>
+
+<li class='question'>
+Nine-point center N lies where?<br>
+<label><input type='radio' name='q10' value='c'> Midpoint of OG</label><br>
+<label><input type='radio' name='q10' value='x'> Midpoint of AH</label><br>
+<label><input type='radio' name='q10' value='y'> On circumcircle</label><br>
+<label><input type='radio' name='q10' value='z'> Always at incenter</label>
+</li>
+
+<li class='question'>
+Angle subtended by same chord on the circle is?<br>
+<label><input type='radio' name='q11' value='x'> Twice central angle</label><br>
+<label><input type='radio' name='q11' value='c'> Constant</label><br>
+<label><input type='radio' name='q11' value='y'> Always 90°</label><br>
+<label><input type='radio' name='q11' value='z'> Depends on arc length</label>
+</li>
+
+<li class='question'>
+Central angle vs inscribed angle?<br>
+<label><input type='radio' name='q12' value='c'> Central = 2 × Inscribed</label><br>
+<label><input type='radio' name='q12' value='x'> Equal</label><br>
+<label><input type='radio' name='q12' value='y'> Inscribed = 3×central</label><br>
+<label><input type='radio' name='q12' value='z'> None</label>
+</li>
+
+<li class='question'>
+Projection rule: if AD is projection of AC on AB:<br>
+<label><input type='radio' name='q13' value='x'> AD = AB·sinC</label><br>
+<label><input type='radio' name='q13' value='c'> AD = AC·cosB</label><br>
+<label><input type='radio' name='q13' value='y'> AD = AC·sinB</label><br>
+<label><input type='radio' name='q13' value='z'> AD = BC·cosA</label>
+</li>
+
+<li class='question'>
+If triangle is right-angled at A, then circumradius is?<br>
+<label><input type='radio' name='q14' value='c'> R = BC/2</label><br>
+<label><input type='radio' name='q14' value='x'> R = AB+AC</label><br>
+<label><input type='radio' name='q14' value='y'> R = AB·AC</label><br>
+<label><input type='radio' name='q14' value='z'> R = (AB+BC+CA)/2</label>
+</li>
+
+<li class='question'>
+Exradius opposite A is?<br>
+<label><input type='radio' name='q15' value='c'> r_a = Δ/(s−a)</label><br>
+<label><input type='radio' name='q15' value='x'> r_a = s/Δ</label><br>
+<label><input type='radio' name='q15' value='y'> r_a = a+b+c</label><br>
+<label><input type='radio' name='q15' value='z'> r_a = (s−a)/2</label>
+</li>
+
+<li class='question'>
+If chord makes angle θ at center, the same chord makes angle?<br>
+<label><input type='radio' name='q16' value='c'> θ/2 on circle</label><br>
+<label><input type='radio' name='q16' value='x'> θ</label><br>
+<label><input type='radio' name='q16' value='y'> 2θ</label><br>
+<label><input type='radio' name='q16' value='z'> 90°</label>
+</li>
+
+<li class='question'>
+Euler line passes through?<br>
+<label><input type='radio' name='q17' value='c'> O, G, H</label><br>
+<label><input type='radio' name='q17' value='x'> A, B, C</label><br>
+<label><input type='radio' name='q17' value='y'> Incenter only</label><br>
+<label><input type='radio' name='q17' value='z'> Nine-point circle center only</label>
+</li>
+
+<li class='question'>
+Area in terms of circumradius?<br>
+<label><input type='radio' name='q18' value='x'> Δ = a+b+c</label><br>
+<label><input type='radio' name='q18' value='y'> Δ = abc</label><br>
+<label><input type='radio' name='q18' value='c'> Δ = abc/(4R)</label><br>
+<label><input type='radio' name='q18' value='z'> Δ = R²</label>
+</li>
+
+<li class='question'>
+If triangle is obtuse at A, then altitude from A is?<br>
+<label><input type='radio' name='q19' value='c'> Outside BC</label><br>
+<label><input type='radio' name='q19' value='x'> Inside</label><br>
+<label><input type='radio' name='q19' value='y'> Midpoint</label><br>
+<label><input type='radio' name='q19' value='z'> Zero</label>
+</li>
+
+<li class='question'>
+Nine-point circle radius equals?<br>
+<label><input type='radio' name='q20' value='c'> R/2</label><br>
+<label><input type='radio' name='q20' value='x'> R</label><br>
+<label><input type='radio' name='q20' value='y'> 2R</label><br>
+<label><input type='radio' name='q20' value='z'> r</label>
+</li>
+
+</ol>
+
+<button onclick='grade()'>Submit</button>
+<p id='out'></p>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>Apollonius Theorem – 20 Olympiad MCQ</title>
+<style>body{font-family:Arial;padding:20px;}</style>
+<script>
+function grade(){
+ let s=0;
+ document.querySelectorAll("input[type=radio]:checked").forEach(r=>{if(r.value==="c") s++;});
+ document.getElementById('s').innerText="Score: "+s+"/20";
+}
+</script>
+</head>
+<body>
+<h2>Advanced Pro Geometry – Apollonius Theorem (20 Olympiad MCQ)</h2>
+<ol>
+<li><b>Q1.</b> 
+Apollonius theorem for median m_a states: AB² + AC² = ?
+<br><label><input type='radio' name='q1' value='x'> 2(AM² + BM²)</label><br><label><input type='radio' name='q1' value='x'> 2(m_a² + BC²/2)</label><br><label><input type='radio' name='q1' value='c'> 2m_a² + (1/2)BC²</label><br><label><input type='radio' name='q1' value='x'> 4m_a² - BC²</label><br></li><li><b>Q2.</b> 
+For triangle ABC, median m_a satisfies: m_a² = ?
+<br><label><input type='radio' name='q2' value='c'> (2b² + 2c² − a²)/4</label><br><label><input type='radio' name='q2' value='x'> (b² + c² − a²)/2</label><br><label><input type='radio' name='q2' value='x'> (a² + b² − c²)/4</label><br><label><input type='radio' name='q2' value='x'> (b² − c² + a²)/2</label><br></li><li><b>Q3.</b> 
+If m_a = m_b = m_c, triangle is?
+<br><label><input type='radio' name='q3' value='x'> Isosceles</label><br><label><input type='radio' name='q3' value='c'> Equilateral</label><br><label><input type='radio' name='q3' value='x'> Right</label><br><label><input type='radio' name='q3' value='x'> Obtuse</label><br></li><li><b>Q4.</b> 
+In Apollonius theorem, if m_a is median, midpoint M lies on?
+<br><label><input type='radio' name='q4' value='x'> Angle bisector</label><br><label><input type='radio' name='q4' value='x'> Altitude</label><br><label><input type='radio' name='q4' value='x'> Circumcircle</label><br><label><input type='radio' name='q4' value='c'> Segment BC</label><br></li><li><b>Q5.</b> 
+If AB = c, AC = b, BC = a, median m_a equals?
+<br><label><input type='radio' name='q5' value='c'> ½√(2b² + 2c² − a²)</label><br><label><input type='radio' name='q5' value='x'> √(b² + c² − a²)</label><br><label><input type='radio' name='q5' value='x'> √(2a² − b² − c²)</label><br><label><input type='radio' name='q5' value='x'> ½(b + c − a)</label><br></li><li><b>Q6.</b> 
+Apollonius theorem can be derived from?
+<br><label><input type='radio' name='q6' value='x'> Sine law</label><br><label><input type='radio' name='q6' value='c'> Cosine law</label><br><label><input type='radio' name='q6' value='x'> Area formula</label><br><label><input type='radio' name='q6' value='x'> Euler line relation</label><br></li><li><b>Q7.</b> 
+Median divides triangle area into?
+<br><label><input type='radio' name='q7' value='c'> 1:1</label><br><label><input type='radio' name='q7' value='x'> 1:2</label><br><label><input type='radio' name='q7' value='x'> 2:1</label><br><label><input type='radio' name='q7' value='x'> 3:1</label><br></li><li><b>Q8.</b> 
+If m_a² = (b² + c²)/2, triangle must be?
+<br><label><input type='radio' name='q8' value='c'> Right-angled at A</label><br><label><input type='radio' name='q8' value='x'> Isosceles at A</label><br><label><input type='radio' name='q8' value='x'> Obtuse</label><br><label><input type='radio' name='q8' value='x'> Acute</label><br></li><li><b>Q9.</b> 
+If median m_a equals side BC, triangle is?
+<br><label><input type='radio' name='q9' value='x'> Isosceles</label><br><label><input type='radio' name='q9' value='x'> Right</label><br><label><input type='radio' name='q9' value='x'> Obtuse</label><br><label><input type='radio' name='q9' value='c'> Impossible</label><br></li><li><b>Q10.</b> 
+If m_a = a/2, then?
+<br><label><input type='radio' name='q10' value='x'> Triangle equilateral</label><br><label><input type='radio' name='q10' value='x'> A is right angle</label><br><label><input type='radio' name='q10' value='c'> Median matches perpendicular bisector</label><br><label><input type='radio' name='q10' value='x'> Triangle degenerate</label><br></li><li><b>Q11.</b> 
+Apollonius helps compute?
+<br><label><input type='radio' name='q11' value='x'> Perimeter</label><br><label><input type='radio' name='q11' value='x'> Altitude</label><br><label><input type='radio' name='q11' value='c'> Median length</label><br><label><input type='radio' name='q11' value='x'> Inradius</label><br></li><li><b>Q12.</b> 
+In coordinate geometry, median length uses?
+<br><label><input type='radio' name='q12' value='x'> Slope formula</label><br><label><input type='radio' name='q12' value='c'> Distance formula</label><br><label><input type='radio' name='q12' value='x'> Heron formula</label><br><label><input type='radio' name='q12' value='x'> Vector dot product</label><br></li><li><b>Q13.</b> 
+If m_a² > (b² + c²)/2, triangle is?
+<br><label><input type='radio' name='q13' value='x'> Acute</label><br><label><input type='radio' name='q13' value='c'> Obtuse at A</label><br><label><input type='radio' name='q13' value='x'> Right</label><br><label><input type='radio' name='q13' value='x'> Isosceles</label><br></li><li><b>Q14.</b> 
+If m_a² = (2b² + 2c² − a²)/4, then a² equals?
+<br><label><input type='radio' name='q14' value='x'> b² + c²</label><br><label><input type='radio' name='q14' value='c'> 2(b² + c²) − 4m_a²</label><br><label><input type='radio' name='q14' value='x'> 4m_a² − 2b² − 2c²</label><br><label><input type='radio' name='q14' value='x'> m_a² + bc</label><br></li><li><b>Q15.</b> 
+If AB = AC and M midpoint BC, then m_a equals?
+<br><label><input type='radio' name='q15' value='x'> Altitude</label><br><label><input type='radio' name='q15' value='x'> Angle bisector</label><br><label><input type='radio' name='q15' value='c'> Median = altitude = bisector</label><br><label><input type='radio' name='q15' value='x'> Circumradius</label><br></li><li><b>Q16.</b> 
+Apollonius theorem fails for?
+<br><label><input type='radio' name='q16' value='x'> Any triangle</label><br><label><input type='radio' name='q16' value='x'> Only obtuse</label><br><label><input type='radio' name='q16' value='x'> Only cyclic</label><br><label><input type='radio' name='q16' value='c'> Never fails</label><br></li><li><b>Q17.</b> 
+If m_a = b, then?
+<br><label><input type='radio' name='q17' value='x'> Right triangle</label><br><label><input type='radio' name='q17' value='x'> Obtuse triangle</label><br><label><input type='radio' name='q17' value='c'> Impossible unless special</label><br><label><input type='radio' name='q17' value='x'> Always acute</label><br></li><li><b>Q18.</b> 
+If m_a² = bc, then triangle is?
+<br><label><input type='radio' name='q18' value='x'> Equilateral</label><br><label><input type='radio' name='q18' value='x'> Isosceles</label><br><label><input type='radio' name='q18' value='x'> Right</label><br><label><input type='radio' name='q18' value='c'> Cannot be determined</label><br></li><li><b>Q19.</b> 
+Median length smallest when angle A is?
+<br><label><input type='radio' name='q19' value='x'> Acute</label><br><label><input type='radio' name='q19' value='x'> Right</label><br><label><input type='radio' name='q19' value='c'> Obtuse</label><br><label><input type='radio' name='q19' value='x'> Zero</label><br></li><li><b>Q20.</b> 
+If m_a = √3 / 2 * a, then triangle is?
+<br><label><input type='radio' name='q20' value='c'> Equilateral</label><br><label><input type='radio' name='q20' value='x'> Right</label><br><label><input type='radio' name='q20' value='x'> Obtuse at A</label><br><label><input type='radio' name='q20' value='x'> Isosceles at B</label><br></li>
+</ol>
+<button onclick='grade()'>Submit</button>
+<p id='s'></p>
+</body>
+</html>

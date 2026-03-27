@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro Geometry – 40 Analytical & Evaluating Olympiad MCQ</title>
+<style>
+body{font-family:Arial, sans-serif; padding:20px; max-width:900px; margin:auto;}
+h1,h2{text-align:center;}
+.question-block{margin-bottom:18px;}
+#timer{font-weight:bold; margin-bottom:10px; text-align:right;}
+.correct{background:#e0ffe0;}
+.incorrect{background:#ffe0e0;}
+</style>
+<script>
+let totalSeconds = 3600; // 60 minutes
+function startTimer(){
+  const t = document.getElementById('timer');
+  function update(){
+    let s = totalSeconds;
+    const h = Math.floor(s/3600); s%=3600;
+    const m = Math.floor(s/60); s%=60;
+    t.textContent = "Time Left: " + (h>0?(h+":":"")) + (m<10?"0"+m:m) + ":" + (s<10?"0"+s:s);
+    if(totalSeconds>0){ totalSeconds--; setTimeout(update,1000);}
+  }
+  update();
+}
+
+function grade(){
+  let score = 0;
+  const qs = document.querySelectorAll('li');
+  qs.forEach(li=>{ li.classList.remove('correct','incorrect'); });
+  document.querySelectorAll("input[type=radio]:checked").forEach(r=>{
+    const li = r.closest('li');
+    if(r.value === "c"){ score++; li.classList.add('correct'); }
+    else{ li.classList.add('incorrect'); }
+  });
+  document.getElementById('score').textContent = "Score: " + score + "/40";
+}
+</script>
+</head>
+<body onload="startTimer()">
+
+<h1>Advanced Pro Geometry</h1>
+<h2>40 Most Complicated Analytical & Evaluating Olympiad MCQs</h2>
+<div id="timer"></div>
+
+<ol>
+<li><b>Q1.</b> 
+In △ABC, AC & BC are fixed but ∠C varies. Using projection and cosine law reasoning, which statement is true about the length AB as ∠C increases from 0° to 180° (excluding degenerate cases)?
+<br><label><input type='radio' name='q1' value='x'> AB decreases then increases</label><br><label><input type='radio' name='q1' value='c'> AB increases strictly</label><br><label><input type='radio' name='q1' value='x'> AB constant</label><br><label><input type='radio' name='q1' value='x'> AB first increases then decreases</label><br></li><li><b>Q2.</b> 
+For acute △ABC, altitudes intersect at H. Using vector or projection arguments, which condition is equivalent to the triangle being right-angled at A?
+<br><label><input type='radio' name='q2' value='x'> AH = 2R and BH = CH</label><br><label><input type='radio' name='q2' value='x'> BH·CH = AH²</label><br><label><input type='radio' name='q2' value='x'> ∠BHC = 90°</label><br><label><input type='radio' name='q2' value='c'> ∠BHC = 180° − A</label><br></li><li><b>Q3.</b> 
+In a cyclic quadrilateral ABCD, Ptolemy’s theorem and Brahmagupta’s formula together imply the area is maximized when:
+<br><label><input type='radio' name='q3' value='x'> AB = BC = CD = DA</label><br><label><input type='radio' name='q3' value='x'> ∠A and ∠C are right angles</label><br><label><input type='radio' name='q3' value='x'> Diagonals are equal and perpendicular</label><br><label><input type='radio' name='q3' value='c'> All sides fixed and quadrilateral is cyclic</label><br></li><li><b>Q4.</b> 
+For triangle ABC with fixed side lengths, which of the following always decreases if the triangle becomes more obtuse at A?
+<br><label><input type='radio' name='q4' value='c'> Inradius r</label><br><label><input type='radio' name='q4' value='x'> Circumradius R</label><br><label><input type='radio' name='q4' value='x'> Semiperimeter s</label><br><label><input type='radio' name='q4' value='x'> Area Δ</label><br></li><li><b>Q5.</b> 
+Using Apollonius theorem, which condition is necessary and sufficient for median m_a to be longest among all medians?
+<br><label><input type='radio' name='q5' value='x'> a is smallest side</label><br><label><input type='radio' name='q5' value='c'> a is largest side</label><br><label><input type='radio' name='q5' value='x'> b = c</label><br><label><input type='radio' name='q5' value='x'> a² < b² + c²</label><br></li><li><b>Q6.</b> 
+For an acute triangle, nine-point circle radius r₉ = R/2. Using Euler line relations, which inequality must always hold?
+<br><label><input type='radio' name='q6' value='x'> R ≥ 2r</label><br><label><input type='radio' name='q6' value='c'> R ≥ r₉</label><br><label><input type='radio' name='q6' value='x'> r ≥ r₉</label><br><label><input type='radio' name='q6' value='x'> R ≤ 2r₉</label><br></li><li><b>Q7.</b> 
+If in △ABC, the foots of altitudes form the orthic triangle A'B'C'. Which configuration ensures A'B'C' is similar to ABC?
+<br><label><input type='radio' name='q7' value='x'> Triangle is right</label><br><label><input type='radio' name='q7' value='x'> Triangle is obtuse</label><br><label><input type='radio' name='q7' value='c'> Triangle is equilateral</label><br><label><input type='radio' name='q7' value='x'> Triangle is isosceles</label><br></li><li><b>Q8.</b> 
+In △ABC, if the projection of BC on BA equals the projection of BC on CA, what can be concluded about ∠B?
+<br><label><input type='radio' name='q8' value='c'> ∠B = 60°</label><br><label><input type='radio' name='q8' value='x'> ∠B = 90°</label><br><label><input type='radio' name='q8' value='x'> ∠B is acute but not right</label><br><label><input type='radio' name='q8' value='x'> ∠B is obtuse</label><br></li><li><b>Q9.</b> 
+Using circle theorems: if two equal chords AB and AC lie on a circle with center O, which is correct regarding △ABC?
+<br><label><input type='radio' name='q9' value='c'> △ABC is isosceles at A</label><br><label><input type='radio' name='q9' value='x'> ∠A is right</label><br><label><input type='radio' name='q9' value='x'> ∠BAC = ∠BOC</label><br><label><input type='radio' name='q9' value='x'> BC is a diameter</label><br></li><li><b>Q10.</b> 
+In a cyclic quadrilateral ABCD, if diagonals are equal, which best describes the quadrilateral?
+<br><label><input type='radio' name='q10' value='x'> Always rectangle</label><br><label><input type='radio' name='q10' value='x'> Always isosceles trapezoid</label><br><label><input type='radio' name='q10' value='c'> Can be rectangle or isosceles trapezoid</label><br><label><input type='radio' name='q10' value='x'> Must be square</label><br></li><li><b>Q11.</b> 
+In triangle ABC, circumradius R and inradius r satisfy R = 2r. Which triangle configuration is forced?
+<br><label><input type='radio' name='q11' value='x'> Right</label><br><label><input type='radio' name='q11' value='x'> Acute scalene</label><br><label><input type='radio' name='q11' value='c'> Equilateral</label><br><label><input type='radio' name='q11' value='x'> Obtuse</label><br></li><li><b>Q12.</b> 
+For △ABC with sides a,b,c, if a² + b² = 2c², then with respect to angle C the triangle is:
+<br><label><input type='radio' name='q12' value='x'> Right-angled at C</label><br><label><input type='radio' name='q12' value='x'> Acute at C</label><br><label><input type='radio' name='q12' value='c'> Obtuse at C</label><br><label><input type='radio' name='q12' value='x'> Impossible</label><br></li><li><b>Q13.</b> 
+In a right triangle with hypotenuse c and legs a,b, the distance from circumcenter to incenter is minimized when:
+<br><label><input type='radio' name='q13' value='c'> a = b</label><br><label><input type='radio' name='q13' value='x'> a = 2b</label><br><label><input type='radio' name='q13' value='x'> b = 2a</label><br><label><input type='radio' name='q13' value='x'> Any ratio</label><br></li><li><b>Q14.</b> 
+In △ABC, if centroid G lies on the incircle, which configuration is most likely?
+<br><label><input type='radio' name='q14' value='x'> Very obtuse triangle</label><br><label><input type='radio' name='q14' value='c'> Equilateral or near-equilateral</label><br><label><input type='radio' name='q14' value='x'> Very skinny triangle</label><br><label><input type='radio' name='q14' value='x'> Right isosceles</label><br></li><li><b>Q15.</b> 
+For a fixed acute triangle, reflect orthocenter H across each side to get H_a,H_b,H_c. These three points lie on:
+<br><label><input type='radio' name='q15' value='x'> Incircle</label><br><label><input type='radio' name='q15' value='c'> Circumcircle</label><br><label><input type='radio' name='q15' value='x'> Nine-point circle</label><br><label><input type='radio' name='q15' value='x'> External circle</label><br></li><li><b>Q16.</b> 
+If △ABC is such that its nine-point circle coincides with its incircle, then triangle must be:
+<br><label><input type='radio' name='q16' value='x'> Right</label><br><label><input type='radio' name='q16' value='x'> Isosceles</label><br><label><input type='radio' name='q16' value='c'> Equilateral</label><br><label><input type='radio' name='q16' value='x'> Obtuse</label><br></li><li><b>Q17.</b> 
+For cyclic quadrilateral with fixed sides, Ptolemy implies which diagonal configuration maximizes area?
+<br><label><input type='radio' name='q17' value='x'> Diagonals equal</label><br><label><input type='radio' name='q17' value='c'> Diagonals perpendicular</label><br><label><input type='radio' name='q17' value='x'> One diagonal maximal</label><br><label><input type='radio' name='q17' value='x'> One diagonal minimal</label><br></li><li><b>Q18.</b> 
+If the projection of side a on side b equals zero, then angle between them is:
+<br><label><input type='radio' name='q18' value='x'> Acute</label><br><label><input type='radio' name='q18' value='x'> Obtuse</label><br><label><input type='radio' name='q18' value='c'> Right</label><br><label><input type='radio' name='q18' value='x'> Indeterminate</label><br></li><li><b>Q19.</b> 
+Using law of cosines, if a² + b² − c² = 2ab, then ∠C equals:
+<br><label><input type='radio' name='q19' value='x'> 30°</label><br><label><input type='radio' name='q19' value='x'> 45°</label><br><label><input type='radio' name='q19' value='c'> 60°</label><br><label><input type='radio' name='q19' value='x'> 120°</label><br></li><li><b>Q20.</b> 
+For △ABC, if R = a/2 where a is largest side, triangle must be:
+<br><label><input type='radio' name='q20' value='x'> Acute</label><br><label><input type='radio' name='q20' value='c'> Right-angled opposite a</label><br><label><input type='radio' name='q20' value='x'> Obtuse opposite a</label><br><label><input type='radio' name='q20' value='x'> Equilateral</label><br></li><li><b>Q21.</b> 
+Consider statement S₁: “In any triangle, centroid is always closer to circumcenter than to orthocenter.” Which is correct?
+<br><label><input type='radio' name='q21' value='x'> S₁ always true</label><br><label><input type='radio' name='q21' value='x'> S₁ true only for acute triangles</label><br><label><input type='radio' name='q21' value='x'> S₁ true only for equilateral triangles</label><br><label><input type='radio' name='q21' value='c'> S₁ false</label><br></li><li><b>Q22.</b> 
+Statement S₂: “For any triangle, incenter always lies inside nine-point circle.” Evaluate.
+<br><label><input type='radio' name='q22' value='x'> Always true</label><br><label><input type='radio' name='q22' value='x'> True only for acute</label><br><label><input type='radio' name='q22' value='x'> True only for obtuse</label><br><label><input type='radio' name='q22' value='c'> False in general</label><br></li><li><b>Q23.</b> 
+Statement S₃: “If a triangle is obtuse, then its orthocenter lies outside but circumcenter lies inside.”
+<br><label><input type='radio' name='q23' value='x'> Always true</label><br><label><input type='radio' name='q23' value='c'> Always false</label><br><label><input type='radio' name='q23' value='x'> Sometimes true</label><br><label><input type='radio' name='q23' value='x'> True only for isosceles obtuse</label><br></li><li><b>Q24.</b> 
+Which configuration guarantees that the medial triangle (joining side midpoints) is similar to the orthic triangle?
+<br><label><input type='radio' name='q24' value='x'> Any acute triangle</label><br><label><input type='radio' name='q24' value='x'> Any right triangle</label><br><label><input type='radio' name='q24' value='c'> Any equilateral triangle</label><br><label><input type='radio' name='q24' value='x'> No non-degenerate triangle</label><br></li><li><b>Q25.</b> 
+Evaluate: In any non-equilateral triangle, nine-point center lies strictly between circumcenter and centroid on Euler line.
+<br><label><input type='radio' name='q25' value='c'> True</label><br><label><input type='radio' name='q25' value='x'> False: it may leave Euler line</label><br><label><input type='radio' name='q25' value='x'> False: it may coincide with centroid</label><br><label><input type='radio' name='q25' value='x'> False: it may coincide with circumcenter</label><br></li><li><b>Q26.</b> 
+In an obtuse triangle, which of the following centers may lie outside the triangle?
+<br><label><input type='radio' name='q26' value='x'> Centroid only</label><br><label><input type='radio' name='q26' value='c'> Circumcenter and orthocenter</label><br><label><input type='radio' name='q26' value='x'> Incenter only</label><br><label><input type='radio' name='q26' value='x'> All four notable centers</label><br></li><li><b>Q27.</b> 
+Judging from circle angle theorems: if an inscribed angle is acute, the corresponding central angle is:
+<br><label><input type='radio' name='q27' value='x'> Always obtuse</label><br><label><input type='radio' name='q27' value='x'> Always right</label><br><label><input type='radio' name='q27' value='c'> Always twice and acute/obtuse depending</label><br><label><input type='radio' name='q27' value='x'> Always reflex</label><br></li><li><b>Q28.</b> 
+For fixed perimeter, which triangle maximizes area and inradius simultaneously?
+<br><label><input type='radio' name='q28' value='x'> Right angled</label><br><label><input type='radio' name='q28' value='x'> Isosceles</label><br><label><input type='radio' name='q28' value='c'> Equilateral</label><br><label><input type='radio' name='q28' value='x'> Any acute</label><br></li><li><b>Q29.</b> 
+“Every triangle has exactly three excircles and one incircle” — in the context of constructing external tangents via angle bisectors, this statement is:
+<br><label><input type='radio' name='q29' value='c'> Always true</label><br><label><input type='radio' name='q29' value='x'> True only if acute</label><br><label><input type='radio' name='q29' value='x'> True only if scalene</label><br><label><input type='radio' name='q29' value='x'> False</label><br></li><li><b>Q30.</b> 
+If a triangle has R = 2r and ∠A = ∠B, then the triangle is:
+<br><label><input type='radio' name='q30' value='x'> Isosceles but not equilateral</label><br><label><input type='radio' name='q30' value='x'> Right isosceles</label><br><label><input type='radio' name='q30' value='x'> Scalene</label><br><label><input type='radio' name='q30' value='c'> Equilateral</label><br></li><li><b>Q31.</b> 
+In a triangle, if the orthocenter, incenter and circumcenter are collinear, then:
+<br><label><input type='radio' name='q31' value='x'> Triangle is right</label><br><label><input type='radio' name='q31' value='x'> Triangle is isosceles</label><br><label><input type='radio' name='q31' value='x'> Triangle is equilateral</label><br><label><input type='radio' name='q31' value='c'> Impossible for non-degenerate triangle</label><br></li><li><b>Q32.</b> 
+Suppose in △ABC, the circumcenter lies on one of its altitudes but not at a vertex. Then △ABC must be:
+<br><label><input type='radio' name='q32' value='c'> Right</label><br><label><input type='radio' name='q32' value='x'> Isosceles right</label><br><label><input type='radio' name='q32' value='x'> Obtuse</label><br><label><input type='radio' name='q32' value='x'> Acute scalene</label><br></li><li><b>Q33.</b> 
+If in a triangle, one altitude is also a median, what can be concluded?
+<br><label><input type='radio' name='q33' value='x'> Triangle is equilateral</label><br><label><input type='radio' name='q33' value='c'> Triangle is isosceles</label><br><label><input type='radio' name='q33' value='x'> Triangle is right and isosceles at the vertex</label><br><label><input type='radio' name='q33' value='x'> Triangle is scalene</label><br></li><li><b>Q34.</b> 
+In a cyclic quadrilateral, if one angle is 90°, which is necessarily true?
+<br><label><input type='radio' name='q34' value='x'> Opposite side is diameter</label><br><label><input type='radio' name='q34' value='x'> Sum of adjacent sides equals sum of opposite sides</label><br><label><input type='radio' name='q34' value='x'> Product of diagonals equals product of sides</label><br><label><input type='radio' name='q34' value='c'> Opposite angle is 90°</label><br></li><li><b>Q35.</b> 
+For triangle ABC, if ∠A = 2∠B and triangle is acute, then relative location of orthocenter is:
+<br><label><input type='radio' name='q35' value='c'> Closer to A than to B</label><br><label><input type='radio' name='q35' value='x'> Closer to B than to A</label><br><label><input type='radio' name='q35' value='x'> At same distance from A and B</label><br><label><input type='radio' name='q35' value='x'> Outside triangle</label><br></li><li><b>Q36.</b> 
+Compare: For a fixed base BC and fixed area, the locus of vertex A is:
+<br><label><input type='radio' name='q36' value='x'> Line segment</label><br><label><input type='radio' name='q36' value='x'> Ray</label><br><label><input type='radio' name='q36' value='c'> Circle arc</label><br><label><input type='radio' name='q36' value='x'> Parallel line to BC</label><br></li><li><b>Q37.</b> 
+Using inradius formula r = Δ/s, which transformation (keeping side ratios same) scales r and R in same factor?
+<br><label><input type='radio' name='q37' value='c'> Uniform scaling of triangle</label><br><label><input type='radio' name='q37' value='x'> Only increasing one side</label><br><label><input type='radio' name='q37' value='x'> Changing only one angle</label><br><label><input type='radio' name='q37' value='x'> Reflecting across altitude</label><br></li><li><b>Q38.</b> 
+If a triangle has two altitudes equal, then it must be:
+<br><label><input type='radio' name='q38' value='x'> Right</label><br><label><input type='radio' name='q38' value='x'> Equilateral</label><br><label><input type='radio' name='q38' value='c'> Isosceles</label><br><label><input type='radio' name='q38' value='x'> Obtuse</label><br></li><li><b>Q39.</b> 
+The Feuerbach point is point of tangency of:
+<br><label><input type='radio' name='q39' value='x'> Incircle with circumcircle</label><br><label><input type='radio' name='q39' value='c'> Nine-point circle with incircle</label><br><label><input type='radio' name='q39' value='x'> Nine-point circle with circumcircle</label><br><label><input type='radio' name='q39' value='x'> Incircle with an excircle</label><br></li><li><b>Q40.</b> 
+If in a triangle the nine-point circle is tangent to all three excircles and the incircle, triangle is:
+<br><label><input type='radio' name='q40' value='x'> Acute but not equilateral</label><br><label><input type='radio' name='q40' value='x'> Right</label><br><label><input type='radio' name='q40' value='x'> Degenerate</label><br><label><input type='radio' name='q40' value='c'> Equilateral</label><br></li>
+</ol>
+
+<button onclick="grade()">Submit & Highlight</button>
+<p id="score"></p>
+
+</body>
+</html>

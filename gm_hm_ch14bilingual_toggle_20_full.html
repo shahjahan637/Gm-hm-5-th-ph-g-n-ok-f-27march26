@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bilingual Toggle – Advanced Pro 20 MCQs</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0;padding:0;}
+.container{max-width:900px;margin:30px auto;background:#fff;padding:25px;border-radius:10px;
+box-shadow:0 0 12px rgba(0,0,0,0.2);}
+h1{text-align:center;margin-bottom:5px;}
+.lang-toggle{text-align:center;margin:15px;}
+.btn{padding:8px 18px;margin:5px;border:none;border-radius:5px;cursor:pointer;background:#0077cc;color:white;}
+.question{background:#f7fbff;padding:15px;border-left:5px solid #0077cc;margin-bottom:18px;border-radius:5px;}
+label{display:block;background:white;padding:10px;border-radius:5px;border:1px solid #ccd;margin:6px 0;cursor:pointer;}
+.correct{background:#d4ffe0 !important;border-color:#2ecc71 !important;}
+.incorrect{background:#ffd6d6 !important;border-color:#e74c3c !important;}
+.timer{text-align:center;padding:12px;background:#222;color:#fff;border-radius:5px;margin-bottom:20px;font-size:20px;}
+.tools{margin-top:20px;background:#fff5dd;padding:15px;border-left:5px solid #ff9900;border-radius:5px;}
+#result{text-align:center;font-size:22px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Bilingual (Bangla + English) – Advanced Pro Full 20-MCQ Quiz</h1>
+
+<div class="lang-toggle">
+<button class="btn" onclick="setLang('bn')">বাংলা</button>
+<button class="btn" onclick="setLang('en')">English</button>
+</div>
+
+<div class="timer" id="timer">Time Left: <span id='time'>10:00</span></div>
+
+<form id="quizForm"></form>
+
+<button class="btn" onclick="submitQuiz()">Submit Quiz</button>
+
+<div class="tools">
+<h3>🔧 Self-Test Tools</h3>
+<button class="btn" onclick="fillCorrect()">Fill Correct</button>
+<button class="btn" onclick="fillWrong()">Fill Wrong</button>
+<button class="btn" onclick="clearAll()">Clear</button>
+<button class="btn" onclick="location.reload()">Restart</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const qData = []
+qData.push({'bn':'ΔABC তে AD সমদ্বিখন্ডক। BD = 6, DC = 9, AB = 10 হলে AC কত?','en':'In ΔABC, AD is angle bisector. If BD=6, DC=9, AB=10, find AC.','o_bn':['১২', '১৫', '২০', '৬.৬৬'],'o_en':['12', '15', '20', '6.66'],'a':1});
+qData.push({'bn':'ΔABC তে DE ∥ BC। AB = 12, AC = 18, AD = 4 হলে AE কত?','en':'In ΔABC, DE ∥ BC. If AB=12, AC=18, AD=4, find AE.','o_bn':['৪', '৬', '৮', '১২'],'o_en':['4', '6', '8', '12'],'a':1});
+qData.push({'bn':'ΔABC ও ΔPQR সদৃশ হলে ক্ষেত্রফলের অনুপাত 9:49। বাহুর অনুপাত কত?','en':'ΔABC ∼ ΔPQR with area ratio 9:49. Side ratio = ?','o_bn':['৩/৭', '৯/৪৯', '৭/৩', '১/৩'],'o_en':['3/7', '9/49', '7/3', '1/3'],'a':0});
+qData.push({'bn':'একটি সমকোণী ত্রিভুজে উচ্চতা অতিভুজকে 4 ও 25 ভাগে বিভক্ত করে। অতিভুজ কত?','en':'Right triangle altitude splits hypotenuse into 4 & 25. Hypotenuse = ?','o_bn':['২৯', '৯', '২০', '৭'],'o_en':['29', '9', '20', '7'],'a':0});
+qData.push({'bn':'ΔABC তে EF ∥ BC। EF=5, BC=20 হলে AE/AB কত?','en':'EF ∥ BC. If EF=5, BC=20, AE/AB = ?','o_bn':['১/৪', '১/২', '১/৩', '৩/৪'],'o_en':['1/4', '1/2', '1/3', '3/4'],'a':0});
+qData.push({'bn':'ΔABC তে AB=9, AC=15 এবং AD সমদ্বিখন্ডক। BD=6 হলে DC কত?','en':'AB=9, AC=15, AD angle bisector, BD=6. Find DC.','o_bn':['১০', '৪', '৬', '৫'],'o_en':['10', '4', '6', '5'],'a':3});
+qData.push({'bn':'দুটি সদৃশ ত্রিভুজের পরিসীমা 30 ও 45। বাহুর অনুপাত কত?','en':'Similar triangles perimeters 30 & 45. Side ratio = ?','o_bn':['২/৩', '৩/২', '৪/৫', '৫/৪'],'o_en':['2/3', '3/2', '4/5', '5/4'],'a':0});
+qData.push({'bn':'১২-সংখ্যক ঘূর্ণন-সমমিতি বিশিষ্ট বহুভুজের বহিঃকোণ কত?','en':'Polygon with rotational order 12. Exterior angle = ?','o_bn':['১৫°', '২০°', '২৫°', '৩০°'],'o_en':['15°', '20°', '25°', '30°'],'a':3});
+qData.push({'bn':'ক্ষেত্রফল অনুপাত 16:81। ছোট বাহু=12। বড় বাহু কত?','en':'Area ratio 16:81. Small side=12. Larger side?','o_bn':['২০.২৫', '২৭', '২৪', '১৮'],'o_en':['20.25', '27', '24', '18'],'a':2});
+qData.push({'bn':'AD মধ্যমা। AB=10, AC=6, BD=12। CD কত?','en':'AD median. AB=10, AC=6, BD=12. Find CD.','o_bn':['১২', '৬', '১৮', '৪'],'o_en':['12', '6', '18', '4'],'a':0});
+qData.push({'bn':'একটি সমান্তর-চতুর্ভুজে কর্ণদ্বয় ছেদে AP/PC=3/5 হলে BP/PD কত?','en':'In trapezium, AP/PC=3/5. Then BP/PD = ?','o_bn':['৫/৩', '৩/৫', '৮/৩', '১'],'o_en':['5/3', '3/5', '8/3', '1'],'a':1});
+qData.push({'bn':'ΔABC এ AD লম্ব। AB=10, AC=26, AD=24। BC কত?','en':'In ΔABC, AD perpendicular. AB=10, AC=26, AD=24. BC = ?','o_bn':['১০', '২৪', '২৮', '৩০'],'o_en':['10', '24', '28', '30'],'a':2});
+qData.push({'bn':'ΔABC ∼ ΔDEF। AB=x, DE=x−4; BC=3x, EF=3x−12। x কত?','en':'ΔABC ∼ ΔDEF. AB=x, DE=x−4; BC=3x, EF=3x−12. Find x.','o_bn':['৪', '৬', '৮', 'অসম্ভব'],'o_en':['4', '6', '8', 'Impossible'],'a':2});
+qData.push({'bn':'একটি বহুভুজের অন্তঃকোণ 165°। বাহুর সংখ্যা কত?','en':'Interior angle =165°. Number of sides?','o_bn':['১২', '২৪', '৩৬', '১৫'],'o_en':['12', '24', '36', '15'],'a':2});
+qData.push({'bn':'ΔABC তে AB=5, AC=15, BC=12। AD সমদ্বিখন্ডক। BD কত?','en':'AB=5, AC=15, BC=12, AD bisects ∠A. BD = ?','o_bn':['৩', '৪', '২', '৬'],'o_en':['3', '4', '2', '6'],'a':0});
+qData.push({'bn':'ত্রিভুজের প্রতিলিপির দীর্ঘতম বাহু 14 এবং মূল ত্রিভুজের দীর্ঘতম বাহু 7। অনুপাত?','en':'Scaled triangle long side=14, original=7. Ratio?','o_bn':['১:২', '২:১', '১৪:৭', '৭:১৪'],'o_en':['1:2', '2:1', '14:7', '7:14'],'a':1});
+qData.push({'bn':'কেন্দ্রীয় কোণ = 24°। বহুভুজের বাহু কত?','en':'Central angle 24°. Number of sides?','o_bn':['১২', '১৫', '১৮', '২৪'],'o_en':['12', '15', '18', '24'],'a':3});
+qData.push({'bn':'মধ্যকেন্দ্র G তে ক্ষেত্রফল অনুপাত: ΔBEG : ΔABC = ?','en':'Centroid G. Area ratio ΔBEG : ΔABC = ?','o_bn':['১:৬', '১:৩', '১:৯', '১:২'],'o_en':['1:6', '1:3', '1:9', '1:2'],'a':1});
+qData.push({'bn':'ΔABC তে AD=3, DB=6 এবং DE ∥ BC। AE/EC = ?','en':'In ΔABC, AD=3, DB=6, DE ∥ BC. AE/EC = ?','o_bn':['১/২', '১/৩', '২/১', '৩/১'],'o_en':['1/2', '1/3', '2/1', '3/1'],'a':1});
+qData.push({'bn':'ঘূর্ণন-সমমিতি কোণ 40° হলে সমমিতির মাত্রা কত?','en':'Rotational symmetry angle=40°. Order?','o_bn':['৮', '৯', '১০', '১২'],'o_en':['8', '9', '10', '12'],'a':2});
+
+function render(lang){
+ let html="";
+ qData.forEach((q,i)=>{
+   html+=`<div class='question'>
+     <b>${i+1}. ${q[lang]}</b><br><br>`;
+   q["o_"+lang].forEach((opt,j)=>{
+     html+=`<label><input type='radio' name='q${i}' value='${j}'> ${opt}</label>`;
+   });
+   html+="</div>";
+ });
+ document.getElementById("quizForm").innerHTML=html;
+}
+
+let currentLang="bn";
+render("bn");
+
+function setLang(lang){
+ currentLang=lang;
+ render(lang);
+}
+
+let timeLeft=600;
+let timer=setInterval(()=>{
+ timeLeft--;
+ let m=Math.floor(timeLeft/60), s=timeLeft%60;
+ document.getElementById("time").innerText=`${m}:${s<10?'0'+s:s}`;
+ if(timeLeft<=0){ clearInterval(timer); submitQuiz(); }
+},1000);
+
+function submitQuiz(){
+ clearInterval(timer);
+ let score=0;
+ qData.forEach((q,i)=>{
+   let sel=document.querySelector(`input[name='q${i}']:checked`);
+   let correct=q.a;
+   document.querySelectorAll(`input[name='q${i}']`).forEach((opt,j)=>{
+     if(j===correct) opt.parentElement.classList.add("correct");
+     if(sel && Number(sel.value)===j && j!==correct) opt.parentElement.classList.add("incorrect");
+   });
+   if(sel && Number(sel.value)===correct) score++;
+ });
+ document.getElementById("result").innerHTML=`Score: ${score} / ${qData.length}`;
+}
+
+function fillCorrect(){
+ qData.forEach((q,i)=>{
+   let el=document.querySelector(`input[name='q${i}'][value='${q.a}']`);
+   if(el) el.checked=true;
+ });
+}
+
+function fillWrong(){
+ qData.forEach((q,i)=>{
+   let wrong=(q.a+1)%4;
+   let el=document.querySelector(`input[name='q${i}'][value='${wrong}']`);
+   if(el) el.checked=true;
+ });
+}
+
+function clearAll(){
+ document.querySelectorAll("input[type=radio]").forEach(x=>x.checked=false);
+}
+</script>
+
+</body>
+</html>

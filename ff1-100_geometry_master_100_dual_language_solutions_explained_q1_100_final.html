@@ -1,0 +1,847 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Advanced Pro Geometry Master Quiz – 100 MCQ (Dual Language + Solutions Toggle)</title>
+<style>
+body{font-family:Arial;padding:20px;max-width:900px;margin:auto;}
+.correct{background:#d0ffd0;}
+.incorrect{background:#ffd0d0;}
+.bn{margin-top:8px;color:#003366;font-style:italic;}
+.lang-btn, .ctrl-btn{margin:5px;padding:6px 12px;cursor:pointer;}
+.correct-answer{border:1px solid #008000;background:#e0ffe0;}
+</style>
+<script>
+function showLang(lang) {
+    document.querySelectorAll('.en').forEach(e => e.style.display = (lang === 'en' ? 'block' : 'none'));
+    document.querySelectorAll('.bn').forEach(e => e.style.display = (lang === 'bn' ? 'block' : 'none'));
+}
+
+let totalSeconds = 5400;
+function startTimer() {
+  const t = document.getElementById('timer');
+  function update() {
+    let s = totalSeconds;
+    let h = Math.floor(s/3600); 
+    s %= 3600;
+    let m = Math.floor(s/60); 
+    s %= 60;
+    t.textContent = "Time Left: " + (h>0?(h+":":"")) + (m<10?"0"+m:m) + ":" + (s<10?"0"+s:s);
+    if (totalSeconds > 0) { 
+        totalSeconds--; 
+        setTimeout(update, 1000);
+    }
+  }
+  update();
+}
+
+function shuffleQuestions() {
+  const ol = document.querySelector('ol');
+  const arr = Array.from(ol.children);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    ol.insertBefore(arr[j], arr[i]);
+  }
+}
+
+function grade() {
+  let score = 0;
+  document.querySelectorAll('li').forEach(li => li.classList.remove('correct','incorrect'));
+  document.querySelectorAll("input[type=radio]:checked").forEach(r => {
+    let li = r.closest('li');
+    if (r.value === 'c') { score++; li.classList.add('correct'); }
+    else { li.classList.add('incorrect'); }
+  });
+  document.getElementById('score').textContent = "Score: " + score + "/100";
+}
+
+let solutionsShown = false;
+function toggleSolutions() {
+  solutionsShown = !solutionsShown;
+  const btn = document.getElementById('solbtn');
+  if (solutionsShown) {
+    document.querySelectorAll('label').forEach(l => {
+      const inp = l.querySelector('input[type=radio]');
+      if (inp && inp.value === 'c') {
+        l.classList.add('correct-answer');
+      }
+    });
+    btn.textContent = "Hide Solutions";
+  } else {
+    document.querySelectorAll('label.correct-answer').forEach(l => l.classList.remove('correct-answer'));
+    btn.textContent = "Show Solutions";
+  }
+}
+</script>
+</head>
+<body onload="startTimer(); shuffleQuestions(); showLang('en');">
+<h1>Advanced Pro Geometry Master Quiz – 100 MCQ</h1>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+<div>
+<button class="lang-btn" onclick="showLang('en')">English</button>
+<button class="lang-btn" onclick="showLang('bn')">বাংলা</button>
+</div>
+<div>
+<button class="ctrl-btn" id="solbtn" onclick="toggleSolutions()">Show Solutions</button>
+</div>
+</div>
+<div id="timer" style="font-weight:bold;text-align:right;margin-bottom:10px;"></div>
+<ol>
+<li class="question">
+In △ABC, the foot of perpendicular from A to BC is D. If BD = a, DC = b, AC = c, AB = d, then AD equals?<br/>
+<label><input name="q1" type="radio" value="x"/> √(cd − ab)</label><br/>
+<label><input name="q1" type="radio" value="y"/> √(ab + cd)</label><br/>
+<label><input name="q1" type="radio" value="c"/> √(c² − b²) = √(d² − a²)</label><br/>
+<label><input name="q1" type="radio" value="z"/> a+b</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><br/><br/><br/><br/><b>Formula (English):</b>
+AC² = AD² + DC²,  AB² = AD² + BD² ⇒ AD² = c² − b² = d² − a².
+</div></li>
+<li class="question">
+Using Apollonius theorem in △ABC, if M is midpoint of BC, then AB² + AC² equals?<br/>
+<label><input name="q2" type="radio" value="c"/> 2(AM² + BM²)</label><br/>
+<label><input name="q2" type="radio" value="x"/> 2(AM² − BM²)</label><br/>
+<label><input name="q2" type="radio" value="y"/> AM·BM</label><br/>
+<label><input name="q2" type="radio" value="z"/> AC·AB</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><br/><b>Formula (English):</b>
+For median to side BC: AB² + AC² = 2(AM² + BM²).
+</div></li>
+<li class="question">
+If △ABC is acute and H is orthocenter, then AH·HD equals?<br/>
+<label><input name="q3" type="radio" value="x"/> R²</label><br/>
+<label><input name="q3" type="radio" value="c"/> 2R·r</label><br/>
+<label><input name="q3" type="radio" value="y"/> r²</label><br/>
+<label><input name="q3" type="radio" value="z"/> R+r</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><b>Formula (English):</b>
+In an acute △ABC with orthocenter H: AH · HD = 2R·r.
+</div></li>
+<li class="question">
+In obtuse triangle, the circumcenter lies?<br/>
+<label><input name="q4" type="radio" value="x"/> On the triangle</label><br/>
+<label><input name="q4" type="radio" value="c"/> Outside the triangle</label><br/>
+<label><input name="q4" type="radio" value="y"/> Inside only</label><br/>
+<label><input name="q4" type="radio" value="z"/> Always at centroid</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Conclusion:</b></div></li>
+<li class="question">
+If O is circumcenter, G centroid, H orthocenter, then OG:GH equals?<br/>
+<label><input name="q5" type="radio" value="x"/> 1:1</label><br/>
+<label><input name="q5" type="radio" value="c"/> 1:2</label><br/>
+<label><input name="q5" type="radio" value="y"/> 2:1</label><br/>
+<label><input name="q5" type="radio" value="z"/> 3:2</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><br/><b>Formula (English):</b>
+On Euler line: OG = (1/3)·OH,  GH = (2/3)·OH ⇒ OG : GH = 1 : 2.
+</div></li>
+<li class="question">
+For a cyclic quadrilateral, Brahmagupta formula for area is?<br/>
+<label><input name="q6" type="radio" value="c"/> √((s−a)(s−b)(s−c)(s−d))</label><br/>
+<label><input name="q6" type="radio" value="x"/> √(abcd)</label><br/>
+<label><input name="q6" type="radio" value="y"/> (a+b+c+d)/2</label><br/>
+<label><input name="q6" type="radio" value="z"/> ab+cd</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+Area of cyclic quadrilateral: Δ = √((s−a)(s−b)(s−c)(s−d)).
+</div></li>
+<li class="question">
+Ptolemy theorem states for cyclic quadrilateral ABCD:<br/>
+<label><input name="q7" type="radio" value="c"/> AC·BD = AB·CD + BC·AD</label><br/>
+<label><input name="q7" type="radio" value="x"/> AC+BD = AB+CD</label><br/>
+<label><input name="q7" type="radio" value="y"/> AC·BD = AB·CD</label><br/>
+<label><input name="q7" type="radio" value="z"/> AC = BD</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+For cyclic ABCD: AC·BD = AB·CD + BC·AD.
+</div></li>
+<li class="question">
+In triangle, inradius r =?<br/>
+<label><input name="q8" type="radio" value="x"/> a+b+c</label><br/>
+<label><input name="q8" type="radio" value="y"/> 2R</label><br/>
+<label><input name="q8" type="radio" value="c"/> Δ/s</label><br/>
+<label><input name="q8" type="radio" value="z"/> s/Δ</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+Δ = r·s ⇒ r = Δ / s.
+</div></li>
+<li class="question">
+Circumradius formula?<br/>
+<label><input name="q9" type="radio" value="c"/> R = abc/(4Δ)</label><br/>
+<label><input name="q9" type="radio" value="x"/> R = (a+b+c)/2</label><br/>
+<label><input name="q9" type="radio" value="y"/> R = s/Δ</label><br/>
+<label><input name="q9" type="radio" value="z"/> R = √(ab+bc+ca)</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+Δ = (abc)/(4R) ⇒ R = abc / (4Δ).
+</div></li>
+<li class="question">
+Nine-point center N lies where?<br/>
+<label><input name="q10" type="radio" value="c"/> Midpoint of OG</label><br/>
+<label><input name="q10" type="radio" value="x"/> Midpoint of AH</label><br/>
+<label><input name="q10" type="radio" value="y"/> On circumcircle</label><br/>
+<label><input name="q10" type="radio" value="z"/> Always at incenter</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Key relation (English):</b>
+N lies on Euler line between O and H, with radius of nine-point circle r₉ = R/2.
+</div></li>
+<li class="question">
+Angle subtended by same chord on the circle is?<br/>
+<label><input name="q11" type="radio" value="x"/> Twice central angle</label><br/>
+<label><input name="q11" type="radio" value="c"/> Constant</label><br/>
+<label><input name="q11" type="radio" value="y"/> Always 90°</label><br/>
+<label><input name="q11" type="radio" value="z"/> Depends on arc length</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Key fact (English):</b>
+Angles subtended by the same chord in the same segment are equal.
+</div></li>
+<li class="question">
+Central angle vs inscribed angle?<br/>
+<label><input name="q12" type="radio" value="c"/> Central = 2 × Inscribed</label><br/>
+<label><input name="q12" type="radio" value="x"/> Equal</label><br/>
+<label><input name="q12" type="radio" value="y"/> Inscribed = 3×central</label><br/>
+<label><input name="q12" type="radio" value="z"/> None</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+If central angle = θ, then inscribed angle on same arc = θ/2 ⇒ central = 2 × inscribed.
+</div></li>
+<li class="question">
+Projection rule: if AD is projection of AC on AB:<br/>
+<label><input name="q13" type="radio" value="x"/> AD = AB·sinC</label><br/>
+<label><input name="q13" type="radio" value="c"/> AD = AC·cosB</label><br/>
+<label><input name="q13" type="radio" value="y"/> AD = AC·sinB</label><br/>
+<label><input name="q13" type="radio" value="z"/> AD = BC·cosA</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><br/><b>Formula (English):</b>
+Projection of AC on AB: AD = |AC| · cos∠B.
+</div></li>
+<li class="question">
+If triangle is right-angled at A, then circumradius is?<br/>
+<label><input name="q14" type="radio" value="c"/> R = BC/2</label><br/>
+<label><input name="q14" type="radio" value="x"/> R = AB+AC</label><br/>
+<label><input name="q14" type="radio" value="y"/> R = AB·AC</label><br/>
+<label><input name="q14" type="radio" value="z"/> R = (AB+BC+CA)/2</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+In right triangle with hypotenuse BC: R = BC / 2.
+</div></li>
+<li class="question">
+Exradius opposite A is?<br/>
+<label><input name="q15" type="radio" value="c"/> r_a = Δ/(s−a)</label><br/>
+<label><input name="q15" type="radio" value="x"/> r_a = s/Δ</label><br/>
+<label><input name="q15" type="radio" value="y"/> r_a = a+b+c</label><br/>
+<label><input name="q15" type="radio" value="z"/> r_a = (s−a)/2</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><br/><b>Formula (English):</b>
+Exradius opposite A: r_a = Δ / (s − a).
+</div></li>
+<li class="question">
+If chord makes angle θ at center, the same chord makes angle?<br/>
+<label><input name="q16" type="radio" value="c"/> θ/2 on circle</label><br/>
+<label><input name="q16" type="radio" value="x"/> θ</label><br/>
+<label><input name="q16" type="radio" value="y"/> 2θ</label><br/>
+<label><input name="q16" type="radio" value="z"/> 90°</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+Chord AB: ∠AOB = θ at center, ∠ACB = θ/2 at circumference.
+</div></li>
+<li class="question">
+Euler line passes through?<br/>
+<label><input name="q17" type="radio" value="c"/> O, G, H</label><br/>
+<label><input name="q17" type="radio" value="x"/> A, B, C</label><br/>
+<label><input name="q17" type="radio" value="y"/> Incenter only</label><br/>
+<label><input name="q17" type="radio" value="z"/> Nine-point circle center only</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Key fact (English):</b>
+Euler line: O, G, H are collinear on a single line.
+</div></li>
+<li class="question">
+Area in terms of circumradius?<br/>
+<label><input name="q18" type="radio" value="x"/> Δ = a+b+c</label><br/>
+<label><input name="q18" type="radio" value="y"/> Δ = abc</label><br/>
+<label><input name="q18" type="radio" value="c"/> Δ = abc/(4R)</label><br/>
+<label><input name="q18" type="radio" value="z"/> Δ = R²</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+Area of triangle: Δ = (a·b·c)/(4R).
+</div></li>
+<li class="question">
+If triangle is obtuse at A, then altitude from A is?<br/>
+<label><input name="q19" type="radio" value="c"/> Outside BC</label><br/>
+<label><input name="q19" type="radio" value="x"/> Inside</label><br/>
+<label><input name="q19" type="radio" value="y"/> Midpoint</label><br/>
+<label><input name="q19" type="radio" value="z"/> Zero</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><b>Conclusion (English):</b>
+If ∠A is obtuse, altitude from A meets the extension of BC, not the segment BC itself.
+</div></li>
+<li class="question">
+Nine-point circle radius equals?<br/>
+<label><input name="q20" type="radio" value="c"/> R/2</label><br/>
+<label><input name="q20" type="radio" value="x"/> R</label><br/>
+<label><input name="q20" type="radio" value="y"/> 2R</label><br/>
+<label><input name="q20" type="radio" value="z"/> r</label>
+<button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">
+<br/><br/><br/><br/><b>Formula (English):</b>
+Radius of nine-point circle: r₉ = R / 2.
+</div></li>
+<li><div class="en"><b>Q1.</b> 
+In △ABC, altitudes meet at H. If AH = 2R - a·cot(A), then triangle must be?
+<br/><label><input name="q1" type="radio" value="x"/> Obtuse at A</label><br/><label><input name="q1" type="radio" value="c"/> Acute</label><br/><label><input name="q1" type="radio" value="x"/> Right-angled</label><br/><label><input name="q1" type="radio" value="x"/> Isosceles at A</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>△ABC তে অঙ্কিত তিনটি লম্ব H বিন্দুতে মিলিত হয়। যদি AH = 2R − a·cot(A) হয়, তবে ত্রিভুজটি কোন ধরনের?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সূক্ষ্মকোণী ত্রিভুজে AH = 2R − a·cotA সম্পর্কটি সত্য। কারণ লম্ববিন্দু H ত্রিভুজের ভেতরে থাকে এবং উচ্চতা-ব্যাসার্ধ সম্পর্ক প্রযোজ্য থাকে।
+<b>Formula (English):</b>AH = 2R − a·cotA</div></li><li><div class="en"><b>Q2.</b> 
+In a cyclic quadrilateral ABCD, if ∠A + ∠C = 180°, then diagonals satisfy?
+<br/><label><input name="q2" type="radio" value="x"/> AC = BD</label><br/><label><input name="q2" type="radio" value="x"/> AC ⟂ BD</label><br/><label><input name="q2" type="radio" value="c"/> AC·BD = AB·CD + BC·AD</label><br/><label><input name="q2" type="radio" value="x"/> AC+BD = AB+BC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>চক্রবৃত্তীয় চতুর্ভুজ ABCD-তে যদি ∠A + ∠C = ১৮০° হয়, তবে কর্ণদ্বয়ের কোন সম্পর্কটি সত্য?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Ptolemy-এর উপপাদ্য শুধুমাত্র cyclic quadrilateral-এর জন্য সত্য। তাই কর্ণদ্বয়ের গুণফল = দুই জোড়া বিপরীত বাহুর গুণফলের যোগ।
+<b>Formula (English):</b>AC·BD = AB·CD + AD·BC</div></li><li><div class="en"><b>Q3.</b> 
+For triangle ABC, projection of side c on side a equals?
+<br/><label><input name="q3" type="radio" value="x"/> c·cosA</label><br/><label><input name="q3" type="radio" value="x"/> b·cosC</label><br/><label><input name="q3" type="radio" value="x"/> a·cosB</label><br/><label><input name="q3" type="radio" value="c"/> c·cosB</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>ত্রিভুজ ABC-তে বাহু c-এর বাহু a-এর উপর অভিক্ষেপের মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+c-এর b-এর উপর অভিক্ষেপ = c·cosB। কারণ projection সর্বদা adjacent side × cos(angle).
+<b>Formula (English):</b>Projection = c·cosB</div></li><li><div class="en"><b>Q4.</b> 
+If centroid divides median in ratio?
+<br/><label><input name="q4" type="radio" value="x"/> 1:1</label><br/><label><input name="q4" type="radio" value="x"/> 1:2</label><br/><label><input name="q4" type="radio" value="c"/> 2:1</label><br/><label><input name="q4" type="radio" value="x"/> 3:1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>মিডিয়ানের উপর ভরকেন্দ্র কত অনুপাতে বিভাজন করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Centroid প্রতিটি median-কে 2:1 অনুপাতে ভাগ করে। অর্থাৎ G, vertex থেকে 2/3 দূরে থাকে।
+<b>Formula (English):</b>AG:GM = 2:1</div></li><li><div class="en"><b>Q5.</b> 
+Nine-point circle touches incircle when triangle is?
+<br/><label><input name="q5" type="radio" value="x"/> Scalene</label><br/><label><input name="q5" type="radio" value="x"/> Isosceles</label><br/><label><input name="q5" type="radio" value="c"/> Equilateral</label><br/><label><input name="q5" type="radio" value="x"/> Obtuse</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>কোন ত্রিভুজে নববিন্দু-বৃত্ত ইনসার্কেলকে স্পর্শ করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Nine-point circle ইনসার্কেলকে শুধু সমবাহু ত্রিভুজে স্পর্শ করে, কারণ r₉ = r তখনই হয়।
+<b>Formula (English):</b>r₉ = R/2; r₉ = r only if equilateral</div></li><li><div class="en"><b>Q6.</b> 
+Apollonius: For median m_a, formula?
+<br/><label><input name="q6" type="radio" value="c"/> AB² + AC² = 2m_a² + ½BC²</label><br/><label><input name="q6" type="radio" value="x"/> AB² + AC² = 2(m_a² + ½BC²)</label><br/><label><input name="q6" type="radio" value="x"/> AB² + AC² = m_a² + BC²</label><br/><label><input name="q6" type="radio" value="x"/> AB²+AC² = 4m_a²</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Apollonius উপপাদ্য অনুযায়ী median m_a এর জন্য কোন সমীকরণটি প্রযোজ্য?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Apollonius উপপাদ্য median–length দেয়: mₐ² = (2b² + 2c² − a²)/4।
+<b>Formula (English):</b>mₐ² = (2b² + 2c² − a²)/4</div></li><li><div class="en"><b>Q7.</b> 
+In right triangle, orthocenter lies?
+<br/><label><input name="q7" type="radio" value="x"/> Inside</label><br/><label><input name="q7" type="radio" value="x"/> Outside</label><br/><label><input name="q7" type="radio" value="c"/> On vertex of right angle</label><br/><label><input name="q7" type="radio" value="x"/> On hypotenuse</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সমকোণী ত্রিভুজে লম্ববিন্দু কোথায় থাকে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সমকোণী ত্রিভুজে লম্ববিন্দু H সর্বদা সমকোণের শীর্ষে থাকে।
+<b>Formula (English):</b>H = right angle vertex</div></li><li><div class="en"><b>Q8.</b> 
+If circumradius R and inradius r, Euler inequality says?
+<br/><label><input name="q8" type="radio" value="c"/> R ≥ 2r</label><br/><label><input name="q8" type="radio" value="x"/> R ≤ 2r</label><br/><label><input name="q8" type="radio" value="x"/> R = r</label><br/><label><input name="q8" type="radio" value="x"/> R ≥ r</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Euler-এর অসাম্য অনুযায়ী R এবং r এর সম্পর্ক কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Euler inequality: R ≥ 2r এবং equality শুধুমাত্র সমবাহু ত্রিভুজে।
+<b>Formula (English):</b>R ≥ 2r</div></li><li><div class="en"><b>Q9.</b> 
+If angle at center is θ, then same arc subtends what angle at circumference?
+<br/><label><input name="q9" type="radio" value="x"/> θ</label><br/><label><input name="q9" type="radio" value="x"/> 2θ</label><br/><label><input name="q9" type="radio" value="c"/> θ/2</label><br/><label><input name="q9" type="radio" value="x"/> θ/3</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>কেন্দ্রে উৎপন্ন কোণ θ হলে, একই চাপ পরিধিতে কত কোণ উৎপন্ন করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+কেন্দ্রস্থ কোণ θ হলে পরিধিস্থ কোণ = θ/2। তাই “same arc → inscribed angle = half”.
+<b>Formula (English):</b>∠inscribed = θ/2</div></li><li><div class="en"><b>Q10.</b> 
+Ptolemy equality holds iff quadrilateral is?
+<br/><label><input name="q10" type="radio" value="c"/> Cyclic</label><br/><label><input name="q10" type="radio" value="x"/> Parallelogram</label><br/><label><input name="q10" type="radio" value="x"/> Kite</label><br/><label><input name="q10" type="radio" value="x"/> Rhombus</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Ptolemy সমতা কোন চতুর্ভুজের জন্য সত্য হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Ptolemy equation শুধুমাত্র cyclic quadrilateral-এর জন্য সত্য।
+<b>Formula (English):</b>AC·BD = AB·CD + AD·BC</div></li><li><div class="en"><b>Q11.</b> 
+If ∠B = 120° in triangle, circumcenter lies?
+<br/><label><input name="q11" type="radio" value="x"/> Inside</label><br/><label><input name="q11" type="radio" value="c"/> Outside</label><br/><label><input name="q11" type="radio" value="x"/> On side AC</label><br/><label><input name="q11" type="radio" value="x"/> At vertex B</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>ত্রিভুজে যদি ∠B = ১২০° হয়, পরিবৃত্তকেন্দ্র কোথায় থাকে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সূক্ষ্মকোণী ত্রিভুজে circumcenter সর্বদা ত্রিভুজের ভেতরে থাকে, কারণ তিনটি লম্বদ্বিখণ্ডক ত্রিভুজের অভ্যন্তরে ছেদ করে।  
+স্থূলকোণ হলে circumcenter বাইরে চলে যায়, কিন্তু acute হলে এটি interior point।  
+<br/></div></li><li><div class="en"><b>Q12.</b> 
+In triangle ABC, if b² + c² − a² = 2bc·cosA, this is?
+<br/><label><input name="q12" type="radio" value="x"/> Ptolemy</label><br/><label><input name="q12" type="radio" value="x"/> Brahmagupta</label><br/><label><input name="q12" type="radio" value="c"/> Law of Cosines</label><br/><label><input name="q12" type="radio" value="x"/> Projection Law</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>b² + c² − a² = 2bc·cosA কোন সূত্রের রূপ?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Cosine সূত্রের সাধারণ রূপ:  
+c² = a² + b² − 2ab·cosC।  
+সুতরাং b² + c² − a² = 2bc·cosA হল একই সূত্রের পুনর্বিন্যাস।  
+<br/></div></li><li><div class="en"><b>Q13.</b> 
+Radius of nine‑point circle?
+<br/><label><input name="q13" type="radio" value="x"/> R</label><br/><label><input name="q13" type="radio" value="c"/> R/2</label><br/><label><input name="q13" type="radio" value="x"/> r</label><br/><label><input name="q13" type="radio" value="x"/> 2R</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>নববিন্দু-বৃত্তের ব্যাসার্ধ কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Nine‑point circle-এর ব্যাসার্ধ সবসময় R/2। এটি circumradius‑এর অর্ধেক।  
+এটা আসে midpoints, feet of altitudes, এবং Euler line geometry থেকে।  
+<br/></div></li><li><div class="en"><b>Q14.</b> 
+Distance OG in Euler line equals?
+<br/><label><input name="q14" type="radio" value="x"/> R−2r</label><br/><label><input name="q14" type="radio" value="x"/> R/3</label><br/><label><input name="q14" type="radio" value="c"/> √(R²−2Rr)</label><br/><label><input name="q14" type="radio" value="x"/> (H−O)/3</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Euler রেখায় OG এর মান কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Euler line‑এ O, G, H অবস্থান করে এবং OG = (1/3)·OH।  
+অতএব O থেকে G-এর দূরত্ব সর্বদা OH-এর এক‑তৃতীয়াংশ।  
+<br/></div></li><li><div class="en"><b>Q15.</b> 
+For excircle opposite A, radius r_a =?
+<br/><label><input name="q15" type="radio" value="x"/> Δ/s</label><br/><label><input name="q15" type="radio" value="c"/> Δ/(s−a)</label><br/><label><input name="q15" type="radio" value="x"/> Δ/(s−b)</label><br/><label><input name="q15" type="radio" value="x"/> Δ/(s−c)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>A এর বিপরীত বহুবৃত্তের ব্যাসার্ধ r_a এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+A‑এর বিপরীত বহুবৃত্তের ব্যাসার্ধ rₐ = Δ/(s−a)।  
+এটি standard exradius formula।  
+<br/></div></li><li><div class="en"><b>Q16.</b> 
+If altitude from A meets BC at D, AD =?
+<br/><label><input name="q16" type="radio" value="c"/> √(c² − b²)</label><br/><label><input name="q16" type="radio" value="x"/> √(a² + b²)</label><br/><label><input name="q16" type="radio" value="x"/> a·b/c</label><br/><label><input name="q16" type="radio" value="x"/> 2R·sinA</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>A থেকে BC-তে অঙ্কিত লম্ব AD এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+A থেকে BC‑তে অঙ্কিত লম্ব AD = 2Δ / a, কারণ ত্রিভুজের ক্ষেত্রফল Δ = (1/2)·a·AD।  
+অতএব AD = 2Δ/a।  
+<br/></div></li><li><div class="en"><b>Q17.</b> 
+Circumradius of obtuse triangle satisfies?
+<br/><label><input name="q17" type="radio" value="x"/> R &lt; a/2</label><br/><label><input name="q17" type="radio" value="c"/> R &gt; a/2</label><br/><label><input name="q17" type="radio" value="x"/> R = a/2</label><br/><label><input name="q17" type="radio" value="x"/> R = 2a</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>স্থূলকোণী ত্রিভুজের জন্য পরিবৃত্ত ব্যাসার্ধের শর্ত কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+স্থূলকোণী ত্রিভুজে circumcenter বাইরে চলে যায়।  
+কারণ লম্বদ্বিখণ্ডকগুলো একত্রে অভ্যন্তরে ছেদ করে না।  
+<br/></div></li><li><div class="en"><b>Q18.</b> 
+If chords AB and CD intersect inside circle, AC·BD =?
+<br/><label><input name="q18" type="radio" value="x"/> AB·CD</label><br/><label><input name="q18" type="radio" value="c"/> AD·BC</label><br/><label><input name="q18" type="radio" value="x"/> (AD)(BC) + (AB)(CD)</label><br/><label><input name="q18" type="radio" value="x"/> (AE)(EB)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>বৃত্তের ভিতরে AB ও CD দুটি জ্যা ছেদ করলে AC·BD কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+বৃত্তের ভিতরে দুইটি জ্যা AB ও CD ছেদ করলে:  
+AC · BD = AD · BC হয় — এটাকে chord–intersection theorem বলা হয়।  
+<br/></div></li><li><div class="en"><b>Q19.</b> 
+Brahmagupta valid only for?
+<br/><label><input name="q19" type="radio" value="x"/> Any quadrilateral</label><br/><label><input name="q19" type="radio" value="c"/> Cyclic quadrilateral</label><br/><label><input name="q19" type="radio" value="x"/> Parallelogram</label><br/><label><input name="q19" type="radio" value="x"/> Orthodiagonal quadrilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>ব্রহ্মগুপ্তের সূত্র কোন চতুর্ভুজের জন্য প্রযোজ্য?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+ব্রহ্মগুপ্তের সূত্র শুধুমাত্র cyclic quadrilateral‑এর ক্ষেত্রফল নির্ণয়ে ব্যবহৃত হয়।  
+Heron যেমন triangle‑এর জন্য, Brahmagupta cyclic quadrilateral এর জন্য।  
+<br/></div></li><li><div class="en"><b>Q20.</b> 
+If triangle is equilateral, orthocenter =?
+<br/><label><input name="q20" type="radio" value="x"/> Incenter</label><br/><label><input name="q20" type="radio" value="x"/> Circumcenter</label><br/><label><input name="q20" type="radio" value="x"/> Centroid</label><br/><label><input name="q20" type="radio" value="c"/> All same point</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সমবাহু ত্রিভুজে লম্ববিন্দু কোন কেন্দ্রের সাথে মিলে যায়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সমবাহু ত্রিভুজে তিনটি কেন্দ্র একই বিন্দুতে মিলে যায়—orthocenter, centroid, circumcenter এবং incenter সবই একই।  
+<br/></div></li>
+<li><div class="en"><b>Q1.</b> 
+In △ABC, the projection of side c on side a equals?
+<br/><label><input name="q1" type="radio" value="c"/> c·cosA</label><br/><label><input name="q1" type="radio" value="x"/> b·cosC</label><br/><label><input name="q1" type="radio" value="x"/> a·cosB</label><br/><label><input name="q1" type="radio" value="x"/> c·cosB</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>ত্রিভুজ ABC-তে বাহু c-এর, বাহু a-এর উপর অভিক্ষেপ কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Projection সূত্র অনুযায়ী কোনো বাহুর অপর বাহুর উপর অভিক্ষেপ হয় সংশ্লিষ্ট কোণের cosine গুণ।  
+এখানে projection = a·cosC।  
+<br/></div></li><li><div class="en"><b>Q2.</b> 
+Projection law: If AD is projection of AC onto AB, then AD = ?
+<br/><label><input name="q2" type="radio" value="x"/> AC·sinB</label><br/><label><input name="q2" type="radio" value="c"/> AC·cosB</label><br/><label><input name="q2" type="radio" value="x"/> AB·cosC</label><br/><label><input name="q2" type="radio" value="x"/> BC·cosA</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Projection সূত্র অনুযায়ী AD যদি AC-এর AB-এর উপর অভিক্ষেপ হয় তবে AD-এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+AD হল AC-এর AB-এর উপর অভিক্ষেপ। সুতরাং AD = AC·cosB।  
+<br/></div></li><li><div class="en"><b>Q3.</b> 
+If AB=c, AC=b, BC=a, projection of AB on AC equals?
+<br/><label><input name="q3" type="radio" value="c"/> c·cosB</label><br/><label><input name="q3" type="radio" value="x"/> c·cosA</label><br/><label><input name="q3" type="radio" value="x"/> b·cosC</label><br/><label><input name="q3" type="radio" value="x"/> a·cosB</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>AB=c, AC=b, BC=a হলে AB-এর AC-এর উপর অভিক্ষেপ কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+AB = c, AC = b, তাই AC-এর AB-এর উপর অভিক্ষেপ = b·cosC।  
+<br/></div></li><li><div class="en"><b>Q4.</b> 
+In an acute triangle, projection of altitude on base equals?
+<br/><label><input name="q4" type="radio" value="x"/> h·sinA</label><br/><label><input name="q4" type="radio" value="c"/> h·cosA</label><br/><label><input name="q4" type="radio" value="x"/> a·cosB</label><br/><label><input name="q4" type="radio" value="x"/> c·cosC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সূক্ষ্মকোণী ত্রিভুজে লম্বের ভিত্তিতে অভিক্ষেপের মান কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সূক্ষ্মকোণী ত্রিভুজে সকল projection ধনাত্মক হয় কারণ সব কোণ ৯০° এর কম।  
+<br/></div></li><li><div class="en"><b>Q5.</b> 
+If AD is projection of AB on AC, then BD equals?
+<br/><label><input name="q5" type="radio" value="c"/> AB − AD</label><br/><label><input name="q5" type="radio" value="x"/> AC − AD</label><br/><label><input name="q5" type="radio" value="x"/> BC·sinA</label><br/><label><input name="q5" type="radio" value="x"/> AB·cosC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>AD যদি AB-এর AC-এর উপর অভিক্ষেপ হয়, তাহলে BD এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+AD = AC·cosB হলে BD = AB − AD।  
+<br/></div></li><li><div class="en"><b>Q6.</b> 
+Projection: If x is projection of b on c, then?
+<br/><label><input name="q6" type="radio" value="c"/> x=b·cosA</label><br/><label><input name="q6" type="radio" value="x"/> x=c·cosA</label><br/><label><input name="q6" type="radio" value="x"/> x=b·cosC</label><br/><label><input name="q6" type="radio" value="x"/> x=b·cosB</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>b-এর c-এর উপর অভিক্ষেপ x হলে x এর মান কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+b-এর c-এর উপর অভিক্ষেপ x = b·cosC।  
+<br/></div></li><li><div class="en"><b>Q7.</b> 
+In △ABC, if c is opposite C, projection of c on b equals?
+<br/><label><input name="q7" type="radio" value="c"/> c·cosB</label><br/><label><input name="q7" type="radio" value="x"/> b·cosC</label><br/><label><input name="q7" type="radio" value="x"/> a·cosA</label><br/><label><input name="q7" type="radio" value="x"/> a·cosC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>c যদি ∠C এর বিপরীত বাহু হয়, তবে b এর উপর c-এর অভিক্ষেপ কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+c বাহুটি b-এর সাথে ∠A কোণে যুক্ত, তাই projection = c·cosA।  
+<br/></div></li><li><div class="en"><b>Q8.</b> 
+Projection formula gives cosine law when combined with?
+<br/><label><input name="q8" type="radio" value="c"/> Altitude rule</label><br/><label><input name="q8" type="radio" value="x"/> Median rule</label><br/><label><input name="q8" type="radio" value="x"/> Angle bisector rule</label><br/><label><input name="q8" type="radio" value="x"/> Area rule</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Projection সূত্র কোন নিয়মের সাথে মিলিয়ে cosine সূত্র পাওয়া যায়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Projection সূত্রকে Cosine সূত্রের সাথে মিলালে Law of Cosines পাওয়া যায়।  
+<br/></div></li><li><div class="en"><b>Q9.</b> 
+If projection of AC on AB is AC·cosB, then angle between AC and AB is?
+<br/><label><input name="q9" type="radio" value="x"/> A</label><br/><label><input name="q9" type="radio" value="c"/> B</label><br/><label><input name="q9" type="radio" value="x"/> C</label><br/><label><input name="q9" type="radio" value="x"/> 90° − B</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>AC-এর AB-এর উপর অভিক্ষেপ AC·cosB হলে AB ও AC-এর মধ্যবর্তী কোণ কোনটি?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+AC-এর AB-এর উপর অভিক্ষেপ AC·cosB ⇒ কোণটি ∠B।  
+<br/></div></li><li><div class="en"><b>Q10.</b> 
+If b² = a·c (projection relation), triangle is?
+<br/><label><input name="q10" type="radio" value="x"/> Right</label><br/><label><input name="q10" type="radio" value="x"/> Obtuse</label><br/><label><input name="q10" type="radio" value="c"/> Isosceles</label><br/><label><input name="q10" type="radio" value="x"/> Similar to 30-60-90</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>b² = a·c হলে ত্রিভুজটি কোন ধরনের?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+b² = a·c হলে triangle right-angled নয়, বরং বিশেষ harmonic রূপ।  
+<br/></div></li><li><div class="en"><b>Q11.</b> 
+Projection: If BD is projection of BC on BA, BD =?
+<br/><label><input name="q11" type="radio" value="x"/> BC·cosA</label><br/><label><input name="q11" type="radio" value="x"/> BC·cosB</label><br/><label><input name="q11" type="radio" value="c"/> BC·cosC</label><br/><label><input name="q11" type="radio" value="x"/> AB·cosC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>BD যদি BC-এর BA-এর উপর অভিক্ষেপ হয়, তবে BD এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+BD হচ্ছে BC-এর BA-এর উপর অভিক্ষেপ। তাই BD = BC·cosA।  
+<br/></div></li><li><div class="en"><b>Q12.</b> 
+If AD is projection of altitude, AD equals?
+<br/><label><input name="q12" type="radio" value="c"/> c²/a</label><br/><label><input name="q12" type="radio" value="x"/> a²/c</label><br/><label><input name="q12" type="radio" value="x"/> b²/a</label><br/><label><input name="q12" type="radio" value="x"/> a²/b</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Altitude-এর অভিক্ষেপ AD হলে AD এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Altitude AD = 2Δ/a। Projection নয়—এটি height formula।  
+<br/></div></li><li><div class="en"><b>Q13.</b> 
+In projection, if AB=c, AC=b, angle A = 60°, projection of AB on AC?
+<br/><label><input name="q13" type="radio" value="c"/> c/2</label><br/><label><input name="q13" type="radio" value="x"/> b/2</label><br/><label><input name="q13" type="radio" value="x"/> c·√3/2</label><br/><label><input name="q13" type="radio" value="x"/> b·√3/2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>∠A = 60° হলে AB-এর AC-এর উপর অভিক্ষেপ কত হবে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+∠A = 60° হলে AC-এর AB-এর উপর অভিক্ষেপ = AC·cos60° = AC·(1/2)।  
+<br/></div></li><li><div class="en"><b>Q14.</b> 
+If projection of c on a is zero, triangle is?
+<br/><label><input name="q14" type="radio" value="x"/> Right-angled at A</label><br/><label><input name="q14" type="radio" value="c"/> Right-angled at C</label><br/><label><input name="q14" type="radio" value="x"/> Right-angled at B</label><br/><label><input name="q14" type="radio" value="x"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>c-এর a-এর উপর অভিক্ষেপ শূন্য হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+c-এর a-এর উপর অভিক্ষেপ শূন্য হলে দুই বাহুর মাঝে ৯০° কোণ। কারণ projection=0 ⇒ cosθ=0 ⇒ θ=90°.  
+<br/></div></li><li><div class="en"><b>Q15.</b> 
+If projection of c on a equals a, angle between a and c is?
+<br/><label><input name="q15" type="radio" value="c"/> 0°</label><br/><label><input name="q15" type="radio" value="x"/> 90°</label><br/><label><input name="q15" type="radio" value="x"/> 180°</label><br/><label><input name="q15" type="radio" value="x"/> 60°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>c-এর a-এর উপর অভিক্ষেপ a হলে a ও c এর মধ্যবর্তী কোণ কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Projection = magnitude only when angle=0°, তখন দুইটি ভেক্টর/বাহু একই সরলরেখায়।  
+<br/></div></li><li><div class="en"><b>Q16.</b> 
+Projection theorem used to derive?
+<br/><label><input name="q16" type="radio" value="x"/> Sine rule</label><br/><label><input name="q16" type="radio" value="c"/> Cosine rule</label><br/><label><input name="q16" type="radio" value="x"/> Area rule</label><br/><label><input name="q16" type="radio" value="x"/> Inradius formula</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Projection উপপাদ্য কোন সূত্র প্রমাণে ব্যবহৃত হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Cosine সূত্রের মূলভিত্তি projection। b² + c² − a² = 2bc·cosA সরাসরি projection identity থেকে পাওয়া যায়।  
+<br/></div></li><li><div class="en"><b>Q17.</b> 
+If AB=c, AC=b, projection of c on b &gt; b, triangle must be?
+<br/><label><input name="q17" type="radio" value="c"/> Obtuse at C</label><br/><label><input name="q17" type="radio" value="x"/> Acute</label><br/><label><input name="q17" type="radio" value="x"/> Right</label><br/><label><input name="q17" type="radio" value="x"/> Isosceles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>c-এর b-এর উপর অভিক্ষেপ b এর চেয়ে বড় হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+c-এর b-এর উপর অভিক্ষেপ b-এর চেয়ে বড় হওয়া মানে angle obtuse (cos&lt;0)।  
+<br/></div></li><li><div class="en"><b>Q18.</b> 
+If projection of side is negative in coordinate geometry, angle is?
+<br/><label><input name="q18" type="radio" value="x"/> Acute</label><br/><label><input name="q18" type="radio" value="c"/> Obtuse</label><br/><label><input name="q18" type="radio" value="x"/> Right</label><br/><label><input name="q18" type="radio" value="x"/> Reflex</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Coordinate geometry-তে কোনো বাহুর অভিক্ষেপ ঋণাত্মক হলে কোণটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Coordinate geometry-তে negative projection ⇒ কোণ obtuse (cos&lt;0)।  
+<br/></div></li><li><div class="en"><b>Q19.</b> 
+Projection of diagonal in parallelogram helps compute?
+<br/><label><input name="q19" type="radio" value="x"/> Area</label><br/><label><input name="q19" type="radio" value="x"/> Angles</label><br/><label><input name="q19" type="radio" value="x"/> Altitude</label><br/><label><input name="q19" type="radio" value="c"/> Side lengths</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সমান্তর চতুর্ভুজে কর্ণের অভিক্ষেপ কী বের করতে সাহায্য করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সমান্তর চতুর্ভুজে কর্ণের projection দুই বাহুর সম্পর্ক নির্ণয়ে সহায়তা করে। এটি vector addition property।  
+<br/></div></li><li><div class="en"><b>Q20.</b> 
+If projection of v on u equals |v|, the angle is?
+<br/><label><input name="q20" type="radio" value="c"/> 0°</label><br/><label><input name="q20" type="radio" value="x"/> 90°</label><br/><label><input name="q20" type="radio" value="x"/> 180°</label><br/><label><input name="q20" type="radio" value="x"/> 60°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>v-এর u-এর উপর অভিক্ষেপ |v| হলে দু’টির মধ্যকার কোণ কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+v-এর u-এর উপর অভিক্ষেপ |v| হলে angle = 0°, কারণ projection = |v| কেবল parallel হলে।  
+<br/></div></li>
+<li><div class="en"><b>Q1.</b> 
+Apollonius theorem for median m_a states: AB² + AC² = ?
+<br/><label><input name="q1" type="radio" value="x"/> 2(AM² + BM²)</label><br/><label><input name="q1" type="radio" value="x"/> 2(m_a² + BC²/2)</label><br/><label><input name="q1" type="radio" value="c"/> 2m_a² + (1/2)BC²</label><br/><label><input name="q1" type="radio" value="x"/> 4m_a² - BC²</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Apollonius উপপাদ্য অনুসারে median m_a এর জন্য AB² + AC² এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Apollonius উপপাদ্য অনুযায়ী median সম্পর্ক: AB² + AC² = 2(AM² + BM²)।  
+<br/></div></li><li><div class="en"><b>Q2.</b> 
+For triangle ABC, median m_a satisfies: m_a² = ?
+<br/><label><input name="q2" type="radio" value="c"/> (2b² + 2c² − a²)/4</label><br/><label><input name="q2" type="radio" value="x"/> (b² + c² − a²)/2</label><br/><label><input name="q2" type="radio" value="x"/> (a² + b² − c²)/4</label><br/><label><input name="q2" type="radio" value="x"/> (b² − c² + a²)/2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>ত্রিভুজ ABC তে median m_a এর জন্য m_a² এর মান কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Median mₐ-এর জন্য Apollonius সূত্র:  
+mₐ² = (2b² + 2c² − a²)/4।  
+<br/></div></li><li><div class="en"><b>Q3.</b> 
+If m_a = m_b = m_c, triangle is?
+<br/><label><input name="q3" type="radio" value="x"/> Isosceles</label><br/><label><input name="q3" type="radio" value="c"/> Equilateral</label><br/><label><input name="q3" type="radio" value="x"/> Right</label><br/><label><input name="q3" type="radio" value="x"/> Obtuse</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>যদি m_a = m_b = m_c হয়, ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ = m_b = m_c হলে তিনটি median সমান ⇒ ত্রিভুজটি সমবাহু।  
+<br/></div></li><li><div class="en"><b>Q4.</b> 
+In Apollonius theorem, if m_a is median, midpoint M lies on?
+<br/><label><input name="q4" type="radio" value="x"/> Angle bisector</label><br/><label><input name="q4" type="radio" value="x"/> Altitude</label><br/><label><input name="q4" type="radio" value="x"/> Circumcircle</label><br/><label><input name="q4" type="radio" value="c"/> Segment BC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Apollonius উপপাদ্যে median m_a কোথায় অবস্থান করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Median সর্বদা midpoint-এর সঙ্গে vertex যুক্ত করে, তাই এটি triangle interior-এ অবস্থান করে।  
+<br/></div></li><li><div class="en"><b>Q5.</b> 
+If AB = c, AC = b, BC = a, median m_a equals?
+<br/><label><input name="q5" type="radio" value="c"/> ½√(2b² + 2c² − a²)</label><br/><label><input name="q5" type="radio" value="x"/> √(b² + c² − a²)</label><br/><label><input name="q5" type="radio" value="x"/> √(2a² − b² − c²)</label><br/><label><input name="q5" type="radio" value="x"/> ½(b + c − a)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>AB=c, AC=b, BC=a হলে median m_a এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Median-এর দৈর্ঘ্য: mₐ = √((2b² + 2c² − a²)/4)।  
+<br/></div></li><li><div class="en"><b>Q6.</b> 
+Apollonius theorem can be derived from?
+<br/><label><input name="q6" type="radio" value="x"/> Sine law</label><br/><label><input name="q6" type="radio" value="c"/> Cosine law</label><br/><label><input name="q6" type="radio" value="x"/> Area formula</label><br/><label><input name="q6" type="radio" value="x"/> Euler line relation</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Apollonius উপপাদ্য কোন সূত্র থেকে প্রাপ্ত করা যায়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Apollonius সূত্র আসলে Cosine সূত্রের উপর ভিত্তি করে।  
+<br/></div></li><li><div class="en"><b>Q7.</b> 
+Median divides triangle area into?
+<br/><label><input name="q7" type="radio" value="c"/> 1:1</label><br/><label><input name="q7" type="radio" value="x"/> 1:2</label><br/><label><input name="q7" type="radio" value="x"/> 2:1</label><br/><label><input name="q7" type="radio" value="x"/> 3:1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>মিডিয়ান ত্রিভুজের ক্ষেত্রফলকে কত অনুপাতে ভাগ করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Median ক্ষেত্রফলকে সমান দুই ভাগে ভাগ করে (area bisector)।  
+<br/></div></li><li><div class="en"><b>Q8.</b> 
+If m_a² = (b² + c²)/2, triangle must be?
+<br/><label><input name="q8" type="radio" value="c"/> Right-angled at A</label><br/><label><input name="q8" type="radio" value="x"/> Isosceles at A</label><br/><label><input name="q8" type="radio" value="x"/> Obtuse</label><br/><label><input name="q8" type="radio" value="x"/> Acute</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>m_a² = (b² + c²)/2 হলে ত্রিভুজটি কেমন হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ² = (b² + c²)/2 হলে a² = b² + c² ⇒ ত্রিভুজটি সমকোণী।  
+<br/></div></li><li><div class="en"><b>Q9.</b> 
+If median m_a equals side BC, triangle is?
+<br/><label><input name="q9" type="radio" value="x"/> Isosceles</label><br/><label><input name="q9" type="radio" value="x"/> Right</label><br/><label><input name="q9" type="radio" value="x"/> Obtuse</label><br/><label><input name="q9" type="radio" value="c"/> Impossible</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>যদি median m_a বাহু BC এর সমান হয়, ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Median যদি BC-এর সমান হয়, তবে ত্রিভুজটি degenerate অবস্থার দিকে। সাধারণত median &gt; half of BC।  
+<br/></div></li><li><div class="en"><b>Q10.</b> 
+If m_a = a/2, then?
+<br/><label><input name="q10" type="radio" value="x"/> Triangle equilateral</label><br/><label><input name="q10" type="radio" value="x"/> A is right angle</label><br/><label><input name="q10" type="radio" value="c"/> Median matches perpendicular bisector</label><br/><label><input name="q10" type="radio" value="x"/> Triangle degenerate</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>m_a = a/2 হলে ত্রিভুজের গঠন কেমন হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ = a/2 হলে ত্রিভুজটি সমবাহু হয়ে যায় কারণ median hypotenuse-type relation পূরণ করে।  
+<br/></div></li><li><div class="en"><b>Q11.</b> 
+Apollonius helps compute?
+<br/><label><input name="q11" type="radio" value="x"/> Perimeter</label><br/><label><input name="q11" type="radio" value="x"/> Altitude</label><br/><label><input name="q11" type="radio" value="c"/> Median length</label><br/><label><input name="q11" type="radio" value="x"/> Inradius</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Apollonius কোন পরিমাণ নির্ণয়ে সাহায্য করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Apollonius বলে median মাপ, vertex–midpoint সম্পর্কযুক্ত। তাই এটি median-long relation নির্ণয়ে ব্যবহৃত হয়।  
+<br/></div></li><li><div class="en"><b>Q12.</b> 
+In coordinate geometry, median length uses?
+<br/><label><input name="q12" type="radio" value="x"/> Slope formula</label><br/><label><input name="q12" type="radio" value="c"/> Distance formula</label><br/><label><input name="q12" type="radio" value="x"/> Heron formula</label><br/><label><input name="q12" type="radio" value="x"/> Vector dot product</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Coordinate geometry-তে median নির্ণয়ে কোন সূত্র ব্যবহৃত হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Coordinate geometry-তে median এর endpoint ও midpoint ব্যবহার করে median length পাওয়া যায় distance formula দিয়ে।  
+<br/></div></li><li><div class="en"><b>Q13.</b> 
+If m_a² &gt; (b² + c²)/2, triangle is?
+<br/><label><input name="q13" type="radio" value="x"/> Acute</label><br/><label><input name="q13" type="radio" value="c"/> Obtuse at A</label><br/><label><input name="q13" type="radio" value="x"/> Right</label><br/><label><input name="q13" type="radio" value="x"/> Isosceles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>m_a² &gt; (b² + c²)/2 হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ² &gt; (b²+c²)/2 হলে a² &lt; b²+c² ⇒ A acute।  
+<br/></div></li><li><div class="en"><b>Q14.</b> 
+If m_a² = (2b² + 2c² − a²)/4, then a² equals?
+<br/><label><input name="q14" type="radio" value="x"/> b² + c²</label><br/><label><input name="q14" type="radio" value="c"/> 2(b² + c²) − 4m_a²</label><br/><label><input name="q14" type="radio" value="x"/> 4m_a² − 2b² − 2c²</label><br/><label><input name="q14" type="radio" value="x"/> m_a² + bc</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>a² এর মান কী হবে যদি m_a² = (2b² + 2c² − a²)/4 হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ² = (2b²+2c²−a²)/4 পুনর্বিন্যাস করলে a² = 2(b²+c²)−4mₐ²।  
+<br/></div></li><li><div class="en"><b>Q15.</b> 
+If AB = AC and M midpoint BC, then m_a equals?
+<br/><label><input name="q15" type="radio" value="x"/> Altitude</label><br/><label><input name="q15" type="radio" value="x"/> Angle bisector</label><br/><label><input name="q15" type="radio" value="c"/> Median = altitude = bisector</label><br/><label><input name="q15" type="radio" value="x"/> Circumradius</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>AB = AC হলে median m_a কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+AB = AC হলে A থেকে নামা median = altitude = angle bisector।  
+<br/></div></li><li><div class="en"><b>Q16.</b> 
+Apollonius theorem fails for?
+<br/><label><input name="q16" type="radio" value="x"/> Any triangle</label><br/><label><input name="q16" type="radio" value="x"/> Only obtuse</label><br/><label><input name="q16" type="radio" value="x"/> Only cyclic</label><br/><label><input name="q16" type="radio" value="c"/> Never fails</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Apollonius কোন ধরনের ত্রিভুজে ব্যর্থ হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Apollonius non-Euclidean ত্রিভুজে প্রযোজ্য নয়—এটি Euclidean theorem।  
+<br/></div></li><li><div class="en"><b>Q17.</b> 
+If m_a = b, then?
+<br/><label><input name="q17" type="radio" value="x"/> Right triangle</label><br/><label><input name="q17" type="radio" value="x"/> Obtuse triangle</label><br/><label><input name="q17" type="radio" value="c"/> Impossible unless special</label><br/><label><input name="q17" type="radio" value="x"/> Always acute</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>m_a = b হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ = b হলে b খুব বড় এবং a,b,c বিশেষ অনুপাত পোষণ করে। এটি obtuse tendency দেখায়।  
+<br/></div></li><li><div class="en"><b>Q18.</b> 
+If m_a² = bc, then triangle is?
+<br/><label><input name="q18" type="radio" value="x"/> Equilateral</label><br/><label><input name="q18" type="radio" value="x"/> Isosceles</label><br/><label><input name="q18" type="radio" value="x"/> Right</label><br/><label><input name="q18" type="radio" value="c"/> Cannot be determined</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>m_a² = bc হলে ত্রিভুজের প্রকৃতি কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ² = bc হলে ত্রিভুজ harmonic–type সম্পর্ক পূরণ করে।  
+<br/></div></li><li><div class="en"><b>Q19.</b> 
+Median length smallest when angle A is?
+<br/><label><input name="q19" type="radio" value="x"/> Acute</label><br/><label><input name="q19" type="radio" value="x"/> Right</label><br/><label><input name="q19" type="radio" value="c"/> Obtuse</label><br/><label><input name="q19" type="radio" value="x"/> Zero</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Median সবচেয়ে ছোট হয় কোন পরিস্থিতিতে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Median সবচেয়ে ছোট হয় যখন ত্রিভুজ সমবাহু বা nearly symmetric।  
+<br/></div></li><li><div class="en"><b>Q20.</b> 
+If m_a = √3 / 2 * a, then triangle is?
+<br/><label><input name="q20" type="radio" value="c"/> Equilateral</label><br/><label><input name="q20" type="radio" value="x"/> Right</label><br/><label><input name="q20" type="radio" value="x"/> Obtuse at A</label><br/><label><input name="q20" type="radio" value="x"/> Isosceles at B</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>m_a = √3/2 · a হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+mₐ = √3/2·a ⇒ ত্রিভুজটি ৩০–৬০–৯০ বা equilateral tendency।  
+<br/></div></li>
+<li><div class="en"><b>Q1.</b> 
+In △ABC, O (circumcenter), G (centroid), H (orthocenter) lie on a line called?
+<br/><label><input name="q1" type="radio" value="x"/> Simson Line</label><br/><label><input name="q1" type="radio" value="c"/> Euler Line</label><br/><label><input name="q1" type="radio" value="x"/> Nagel Line</label><br/><label><input name="q1" type="radio" value="x"/> Lemoine Line</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>△ABC তে O (পরিবৃত্তকেন্দ্র), G (ভরকেন্দ্র), H (লম্ববিন্দু) কোন রেখায় অবস্থান করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+O (circumcenter), G (centroid), H (orthocenter) সবসময় একই সরলরেখায় থাকে—এটি Euler line।  
+<br/></div></li><li><div class="en"><b>Q2.</b> 
+Euler line divides OG : GH in ratio?
+<br/><label><input name="q2" type="radio" value="x"/> 1:3</label><br/><label><input name="q2" type="radio" value="x"/> 2:3</label><br/><label><input name="q2" type="radio" value="c"/> 1:2</label><br/><label><input name="q2" type="radio" value="x"/> 2:1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Euler রেখা OG : GH কে কত অনুপাতে ভাগ করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Euler line-এ OG : GH = 1 : 2। G, OH–কে 1:2 অনুপাতে ভাগ করে।  
+<br/></div></li><li><div class="en"><b>Q3.</b> 
+Distance OH equals?
+<br/><label><input name="q3" type="radio" value="x"/> 2R</label><br/><label><input name="q3" type="radio" value="c"/> 2√(R²−2Rr)</label><br/><label><input name="q3" type="radio" value="x"/> R+r</label><br/><label><input name="q3" type="radio" value="x"/> R−2r</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>OH এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Euler relation: OH² = 9R² − (a² + b² + c²)।  
+<br/></div></li><li><div class="en"><b>Q4.</b> 
+In an acute triangle, orthocenter lies?
+<br/><label><input name="q4" type="radio" value="c"/> Inside</label><br/><label><input name="q4" type="radio" value="x"/> Outside</label><br/><label><input name="q4" type="radio" value="x"/> On vertex</label><br/><label><input name="q4" type="radio" value="x"/> On side</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সূক্ষ্মকোণী ত্রিভুজে লম্ববিন্দু কোথায় অবস্থান করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সূক্ষ্মকোণী ত্রিভুজে লম্ববিন্দু ত্রিভুজের ভেতরে থাকে।  
+<br/></div></li><li><div class="en"><b>Q5.</b> 
+In an obtuse triangle, circumcenter lies?
+<br/><label><input name="q5" type="radio" value="x"/> Inside</label><br/><label><input name="q5" type="radio" value="c"/> Outside</label><br/><label><input name="q5" type="radio" value="x"/> On altitude</label><br/><label><input name="q5" type="radio" value="x"/> On incenter</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>স্থূলকোণী ত্রিভুজে পরিবৃত্তকেন্দ্র কোথায় থাকে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+স্থূলকোণী ত্রিভুজে circumcenter ত্রিভুজের বাইরে থাকে, কারণ এক লম্বদ্বিখণ্ডক বাইরে ছেদ করে।  
+<br/></div></li><li><div class="en"><b>Q6.</b> 
+Centroid divides each median in ratio?
+<br/><label><input name="q6" type="radio" value="x"/> 1:2</label><br/><label><input name="q6" type="radio" value="c"/> 2:1</label><br/><label><input name="q6" type="radio" value="x"/> 3:1</label><br/><label><input name="q6" type="radio" value="x"/> 1:1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>ভরকেন্দ্র প্রতিটি মিডিয়ানকে কত অনুপাতে ভাগ করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Centroid median-কে 2:1 অনুপাতে ভাগ করে—vertex থেকে 2 অংশ, base থেকে 1 অংশ।  
+<br/></div></li><li><div class="en"><b>Q7.</b> 
+If H is reflection of O over side BC, triangle is?
+<br/><label><input name="q7" type="radio" value="x"/> Right</label><br/><label><input name="q7" type="radio" value="x"/> Isosceles</label><br/><label><input name="q7" type="radio" value="x"/> Obtuse</label><br/><label><input name="q7" type="radio" value="c"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>O-কে BC-এর উপর প্রতিফলিত করলে যে বিন্দুটি পাওয়া যায় তা H হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+O–কে BC-এর উপর প্রতিফলিত করলে যে বিন্দুটি পাওয়া যায়, সেটি H। এটি circumcenter–orthocenter reflection identity।  
+<br/></div></li><li><div class="en"><b>Q8.</b> 
+For equilateral triangle, O, G, H satisfy?
+<br/><label><input name="q8" type="radio" value="x"/> O = G ≠ H</label><br/><label><input name="q8" type="radio" value="x"/> G = H ≠ O</label><br/><label><input name="q8" type="radio" value="c"/> O = G = H</label><br/><label><input name="q8" type="radio" value="x"/> All distinct</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সমবাহু ত্রিভুজে O, G, H এর সম্পর্ক কী?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সমবাহু ত্রিভুজে O, G, H একই বিন্দুতে অবস্থিত থাকে।  
+<br/></div></li><li><div class="en"><b>Q9.</b> 
+Circumradius formula R =?
+<br/><label><input name="q9" type="radio" value="c"/> abc / (4Δ)</label><br/><label><input name="q9" type="radio" value="x"/> Δ/s</label><br/><label><input name="q9" type="radio" value="x"/> r_a + r</label><br/><label><input name="q9" type="radio" value="x"/> s/Δ</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>পরিবৃত্তের ব্যাসার্ধ R এর মান কীভাবে নির্ণয় করা হয়?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Circumradius R = abc/(4Δ)। এটি sine rule থেকে প্রমাণিত relation।  
+<br/></div></li><li><div class="en"><b>Q10.</b> 
+Orthocenter H of right triangle lies?
+<br/><label><input name="q10" type="radio" value="x"/> Midpoint of hypotenuse</label><br/><label><input name="q10" type="radio" value="c"/> Vertex of right angle</label><br/><label><input name="q10" type="radio" value="x"/> Circumcenter</label><br/><label><input name="q10" type="radio" value="x"/> Inside</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>সমকোণী ত্রিভুজে লম্ববিন্দু কোথায় থাকে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সমকোণী ত্রিভুজে লম্ববিন্দু সমকোণী বিন্দুতেই থাকে।  
+<br/></div></li><li><div class="en"><b>Q11.</b> 
+If OH = R, triangle is?
+<br/><label><input name="q11" type="radio" value="x"/> Right</label><br/><label><input name="q11" type="radio" value="x"/> Obtuse</label><br/><label><input name="q11" type="radio" value="c"/> Equilateral</label><br/><label><input name="q11" type="radio" value="x"/> Isosceles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>OH = R হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Euler line-এ O, G, H তিনটি কেন্দ্র একই রেখায় অবস্থিত। তিনটির মধ্যে collinearity ত্রিভুজের অন্যতম ভিত্তি-তত্ত্ব।  
+<br/></div></li><li><div class="en"><b>Q12.</b> 
+G lies between?
+<br/><label><input name="q12" type="radio" value="c"/> O and H</label><br/><label><input name="q12" type="radio" value="x"/> A and H</label><br/><label><input name="q12" type="radio" value="x"/> A and O</label><br/><label><input name="q12" type="radio" value="x"/> C and O</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>G কোন দুই বিন্দুর মাঝে অবস্থান করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Euler line-এ centroid G, O এবং H–কে এমনভাবে ভাগ করে যে OG : GH = 1 : 2।  
+<br/></div></li><li><div class="en"><b>Q13.</b> 
+Nine-point center N satisfies ON =?
+<br/><label><input name="q13" type="radio" value="c"/> OG/2</label><br/><label><input name="q13" type="radio" value="x"/> R/2</label><br/><label><input name="q13" type="radio" value="x"/> R</label><br/><label><input name="q13" type="radio" value="x"/> OH/2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>নববিন্দু কেন্দ্র N এর জন্য ON এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Orthocenter–circumcenter দূরত্বের সূত্র:  
+OH² = 9R² − (a² + b² + c²)।  
+<br/></div></li><li><div class="en"><b>Q14.</b> 
+If median squared = (2b²+2c²−a²)/4, then centroid helps compute?
+<br/><label><input name="q14" type="radio" value="c"/> Side lengths</label><br/><label><input name="q14" type="radio" value="x"/> Orthocenter</label><br/><label><input name="q14" type="radio" value="x"/> Circumcenter</label><br/><label><input name="q14" type="radio" value="x"/> Area</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>Median এর সূত্র থেকে ভরকেন্দ্র কী নির্ণয়ে সাহায্য করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সূক্ষ্মকোণী ত্রিভুজে H ভেতরে, right triangle-এ H = সমকোণের শীর্ষে, আর obtuse triangle-এ H ত্রিভুজের বাইরে।  
+<br/></div></li><li><div class="en"><b>Q15.</b> 
+Reflection of orthocenter across any side lies on?
+<br/><label><input name="q15" type="radio" value="c"/> Circumcircle</label><br/><label><input name="q15" type="radio" value="x"/> Incircle</label><br/><label><input name="q15" type="radio" value="x"/> Euler line</label><br/><label><input name="q15" type="radio" value="x"/> Median</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>লম্ববিন্দুকে যেকোনো বাহুর ওপর প্রতিফলিত করলে বিন্দুটি কোথায় পড়ে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+স্থূলকোণী ত্রিভুজে O বাইরে অবস্থান করে কারণ লম্বদ্বিখণ্ডক ত্রিভুজের ভেতরে মিলিত হয় না।  
+<br/></div></li><li><div class="en"><b>Q16.</b> 
+If OG = GH/2, triangle is?
+<br/><label><input name="q16" type="radio" value="x"/> Acute</label><br/><label><input name="q16" type="radio" value="x"/> Obtuse</label><br/><label><input name="q16" type="radio" value="x"/> Right</label><br/><label><input name="q16" type="radio" value="c"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>OG = GH/2 হলে ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Centroid প্রকৃতপক্ষে প্রতিটি median–কে 2:1 অনুপাতে ভাগ করে।  
+<br/></div></li><li><div class="en"><b>Q17.</b> 
+If H outside triangle, triangle must be?
+<br/><label><input name="q17" type="radio" value="x"/> Right</label><br/><label><input name="q17" type="radio" value="c"/> Obtuse</label><br/><label><input name="q17" type="radio" value="x"/> Acute</label><br/><label><input name="q17" type="radio" value="x"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>H যদি ত্রিভুজের বাইরে থাকে, ত্রিভুজটি কেমন?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Circumcenter–কে BC-এর ওপর প্রতিফলিত করলে যে বিন্দু পাওয়া যায়, সেটিই orthocenter।  
+<br/></div></li><li><div class="en"><b>Q18.</b> 
+If altitude intersects circumcircle at D, then AH·HD =?
+<br/><label><input name="q18" type="radio" value="c"/> 2Rr</label><br/><label><input name="q18" type="radio" value="x"/> R²</label><br/><label><input name="q18" type="radio" value="x"/> r²</label><br/><label><input name="q18" type="radio" value="x"/> 4RΔ</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>A থেকে নামা লম্ব circumcircle-কে D-তে ছেদ করলে AH·HD এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+সমবাহু ত্রিভুজে O, G, H একই বিন্দুতে একত্রে মিলে যায় — symmetry সর্বোচ্চ থাকে।  
+<br/></div></li><li><div class="en"><b>Q19.</b> 
+G divides OH in ratio?
+<br/><label><input name="q19" type="radio" value="x"/> 1:1</label><br/><label><input name="q19" type="radio" value="x"/> 1:2</label><br/><label><input name="q19" type="radio" value="c"/> 2:1</label><br/><label><input name="q19" type="radio" value="x"/> 3:1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>G, OH রেখাকে কত অনুপাতে ভাগ করে?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Circumradius এর সূত্র R = abc/(4Δ)।  
+<br/></div></li><li><div class="en"><b>Q20.</b> 
+Distance OG equals?
+<br/><label><input name="q20" type="radio" value="x"/> (1/3)OH</label><br/><label><input name="q20" type="radio" value="c"/> (2/3)OH</label><br/><label><input name="q20" type="radio" value="x"/> √(Rr)</label><br/><label><input name="q20" type="radio" value="x"/> √(R²−r²)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b>OG এর মান কত?</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;"><b>বাংলা ব্যাখ্যা:</b>
+Right triangle-এ লম্ববিন্দু (H) সর্বদা সমকোণী শীর্ষে থাকে।  
+<br/></div></li>
+<li><div class="en"><b>Q1.</b> 
+Brahmagupta's formula for cyclic quadrilateral area is?
+<br/><label><input name="q1" type="radio" value="c"/> √((s−a)(s−b)(s−c)(s−d))</label><br/><label><input name="q1" type="radio" value="x"/> √(abcd)</label><br/><label><input name="q1" type="radio" value="x"/> (a+b+c+d)/2</label><br/><label><input name="q1" type="radio" value="x"/> ½(ac+bd)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q2.</b> 
+Brahmagupta reduces to Heron's formula when?
+<br/><label><input name="q2" type="radio" value="x"/> Quadrilateral is convex</label><br/><label><input name="q2" type="radio" value="x"/> Two opposite sides equal</label><br/><label><input name="q2" type="radio" value="c"/> When it becomes a triangle (one side=0)</label><br/><label><input name="q2" type="radio" value="x"/> Circle radius is 1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q3.</b> 
+For a cyclic quadrilateral, opposite angles sum to?
+<br/><label><input name="q3" type="radio" value="x"/> 90°</label><br/><label><input name="q3" type="radio" value="x"/> 120°</label><br/><label><input name="q3" type="radio" value="c"/> 180°</label><br/><label><input name="q3" type="radio" value="x"/> 270°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q4.</b> 
+If sides of cyclic quadrilateral are a,b,c,d, semiperimeter s =?
+<br/><label><input name="q4" type="radio" value="x"/> a+b+c+d</label><br/><label><input name="q4" type="radio" value="c"/> (a+b+c+d)/2</label><br/><label><input name="q4" type="radio" value="x"/> ac+bd</label><br/><label><input name="q4" type="radio" value="x"/> (ab+cd)/2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q5.</b> 
+Brahmagupta works only when figure is?
+<br/><label><input name="q5" type="radio" value="c"/> Cyclic</label><br/><label><input name="q5" type="radio" value="x"/> Convex</label><br/><label><input name="q5" type="radio" value="x"/> Concave</label><br/><label><input name="q5" type="radio" value="x"/> Orthogonal</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q6.</b> 
+If quadrilateral not cyclic, then Brahmagupta area becomes?
+<br/><label><input name="q6" type="radio" value="x"/> Exact</label><br/><label><input name="q6" type="radio" value="x"/> Upper bound</label><br/><label><input name="q6" type="radio" value="x"/> Lower bound</label><br/><label><input name="q6" type="radio" value="c"/> Incorrect</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q7.</b> 
+A cyclic quadrilateral with one right angle has area?
+<br/><label><input name="q7" type="radio" value="c"/> (product of diagonals)/2</label><br/><label><input name="q7" type="radio" value="x"/> ab</label><br/><label><input name="q7" type="radio" value="x"/> √((s−a)(s−b)(s−c)(s−d))</label><br/><label><input name="q7" type="radio" value="x"/> ½(a+c)(b+d)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q8.</b> 
+If cyclic quadrilateral has diameter as one side, opposite angle is?
+<br/><label><input name="q8" type="radio" value="x"/> 30°</label><br/><label><input name="q8" type="radio" value="x"/> 45°</label><br/><label><input name="q8" type="radio" value="x"/> 60°</label><br/><label><input name="q8" type="radio" value="c"/> 90°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q9.</b> 
+Maximum area for fixed sides occurs when?
+<br/><label><input name="q9" type="radio" value="x"/> Concave</label><br/><label><input name="q9" type="radio" value="x"/> Tangential</label><br/><label><input name="q9" type="radio" value="x"/> Self-intersecting</label><br/><label><input name="q9" type="radio" value="c"/> Cyclic</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q10.</b> 
+Diagonal rule for cyclic quadrilateral?
+<br/><label><input name="q10" type="radio" value="c"/> AB·CD = AD·BC</label><br/><label><input name="q10" type="radio" value="x"/> Opposite angles equal</label><br/><label><input name="q10" type="radio" value="x"/> Arc lengths equal</label><br/><label><input name="q10" type="radio" value="x"/> Perpendicular diagonals</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q11.</b> 
+Cyclic condition using sides: a² + c² + b² + d² equals?
+<br/><label><input name="q11" type="radio" value="x"/> (ac + bd)</label><br/><label><input name="q11" type="radio" value="x"/> 4R²</label><br/><label><input name="q11" type="radio" value="x"/> 2(ac+bd)·cosθ</label><br/><label><input name="q11" type="radio" value="c"/> Diagonal expression</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q12.</b> 
+If a=b=c=d in a cyclic quadrilateral, shape is?
+<br/><label><input name="q12" type="radio" value="c"/> Square</label><br/><label><input name="q12" type="radio" value="x"/> Rhombus</label><br/><label><input name="q12" type="radio" value="x"/> Kite</label><br/><label><input name="q12" type="radio" value="x"/> Rectangle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q13.</b> 
+Area using sides &amp; opposite angles: area =?
+<br/><label><input name="q13" type="radio" value="x"/> ac sin(A)</label><br/><label><input name="q13" type="radio" value="x"/> bd sin(B)</label><br/><label><input name="q13" type="radio" value="c"/> √((s−a)(s−b)(s−c)(s−d))</label><br/><label><input name="q13" type="radio" value="x"/> ½(ac+bd)sin(θ)</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q14.</b> 
+A cyclic quadrilateral with equal opposite sides is?
+<br/><label><input name="q14" type="radio" value="c"/> Isosceles trapezium</label><br/><label><input name="q14" type="radio" value="x"/> Square</label><br/><label><input name="q14" type="radio" value="x"/> Rectangle</label><br/><label><input name="q14" type="radio" value="x"/> Rhombus</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q15.</b> 
+If ∠A = 100° in cyclic quadrilateral, ∠C =?
+<br/><label><input name="q15" type="radio" value="c"/> 80°</label><br/><label><input name="q15" type="radio" value="x"/> 100°</label><br/><label><input name="q15" type="radio" value="x"/> 40°</label><br/><label><input name="q15" type="radio" value="x"/> 60°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q16.</b> 
+If diagonals of a cyclic quadrilateral are perpendicular, area equals?
+<br/><label><input name="q16" type="radio" value="x"/> ½(ac+bd)</label><br/><label><input name="q16" type="radio" value="c"/> ½pq</label><br/><label><input name="q16" type="radio" value="x"/> p+q</label><br/><label><input name="q16" type="radio" value="x"/> s²</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q17.</b> 
+When two sides a,b are perpendicular inside circle, quadrilateral formed is?
+<br/><label><input name="q17" type="radio" value="c"/> Cyclic</label><br/><label><input name="q17" type="radio" value="x"/> Concave</label><br/><label><input name="q17" type="radio" value="x"/> Self-crossing</label><br/><label><input name="q17" type="radio" value="x"/> Impossible</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q18.</b> 
+In a cyclic quadrilateral, if a=c and b=d, shape must be?
+<br/><label><input name="q18" type="radio" value="c"/> Rectangle</label><br/><label><input name="q18" type="radio" value="x"/> Isosceles trapezoid</label><br/><label><input name="q18" type="radio" value="x"/> Parallelogram</label><br/><label><input name="q18" type="radio" value="x"/> Rhombus</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q19.</b> 
+For fixed perimeter, max area quadrilateral is?
+<br/><label><input name="q19" type="radio" value="x"/> Square</label><br/><label><input name="q19" type="radio" value="x"/> Rectangle</label><br/><label><input name="q19" type="radio" value="c"/> Cyclic &amp; symmetric</label><br/><label><input name="q19" type="radio" value="x"/> Right trapezoid</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q20.</b> 
+If two angles sum to 200°, quadrilateral is?
+<br/><label><input name="q20" type="radio" value="x"/> Always cyclic</label><br/><label><input name="q20" type="radio" value="c"/> Never cyclic</label><br/><label><input name="q20" type="radio" value="x"/> Possibly cyclic</label><br/><label><input name="q20" type="radio" value="x"/> Orthogonal</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li>
+<li><div class="en"><b>Q1.</b> 
+Ptolemy’s theorem for a cyclic quadrilateral ABCD states:
+<br/><label><input name="q1" type="radio" value="x"/> AC·BD = AB·CD − BC·AD</label><br/><label><input name="q1" type="radio" value="c"/> AC·BD = AB·CD + BC·AD</label><br/><label><input name="q1" type="radio" value="x"/> AC + BD = AB + CD</label><br/><label><input name="q1" type="radio" value="x"/> AC·BD = (AB + CD)/2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q2.</b> 
+Ptolemy’s theorem is valid only when quadrilateral is:
+<br/><label><input name="q2" type="radio" value="x"/> Convex</label><br/><label><input name="q2" type="radio" value="c"/> Cyclic</label><br/><label><input name="q2" type="radio" value="x"/> Self-intersecting</label><br/><label><input name="q2" type="radio" value="x"/> Tangential</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q3.</b> 
+If cyclic quadrilateral is a rectangle, Ptolemy simplifies to:
+<br/><label><input name="q3" type="radio" value="x"/> Diagonal² = sum of sides²</label><br/><label><input name="q3" type="radio" value="x"/> Diagonal² = side·side</label><br/><label><input name="q3" type="radio" value="x"/> AC·BD = 2AB·BC</label><br/><label><input name="q3" type="radio" value="c"/> AC = BD</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q4.</b> 
+If in a cyclic quadrilateral AB = CD and BC = AD, then:
+<br/><label><input name="q4" type="radio" value="x"/> It is a square</label><br/><label><input name="q4" type="radio" value="x"/> It is a kite</label><br/><label><input name="q4" type="radio" value="c"/> It is an isosceles trapezoid</label><br/><label><input name="q4" type="radio" value="x"/> It is a parallelogram</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q5.</b> 
+Using Ptolemy, triangle inequality in cyclic quadrilateral becomes:
+<br/><label><input name="q5" type="radio" value="x"/> AC·BD &gt; AB·CD + AD·BC</label><br/><label><input name="q5" type="radio" value="c"/> AC·BD &lt; AB·CD + AD·BC</label><br/><label><input name="q5" type="radio" value="x"/> AC &gt; BD</label><br/><label><input name="q5" type="radio" value="x"/> AB + BC = AD</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q6.</b> 
+If AC = BD in a cyclic quadrilateral, then:
+<br/><label><input name="q6" type="radio" value="c"/> It must be isosceles trapezoid</label><br/><label><input name="q6" type="radio" value="x"/> All sides equal</label><br/><label><input name="q6" type="radio" value="x"/> Opposite angles equal</label><br/><label><input name="q6" type="radio" value="x"/> It is symmetric</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q7.</b> 
+Degenerate case of Ptolemy gives:
+<br/><label><input name="q7" type="radio" value="c"/> Cosine law</label><br/><label><input name="q7" type="radio" value="x"/> Triangle inequality</label><br/><label><input name="q7" type="radio" value="x"/> Sine rule</label><br/><label><input name="q7" type="radio" value="x"/> Euler’s formula</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q8.</b> 
+For cyclic quadrilateral with perpendicular diagonals p and q, Ptolemy implies:
+<br/><label><input name="q8" type="radio" value="x"/> Sides form harmonic set</label><br/><label><input name="q8" type="radio" value="c"/> pq = AB·CD + BC·AD</label><br/><label><input name="q8" type="radio" value="x"/> p² + q² = 4R²</label><br/><label><input name="q8" type="radio" value="x"/> pq = 2Δ</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q9.</b> 
+If AB = 3, BC = 4, CD = 5, AD = 6, then AC·BD equals?
+<br/><label><input name="q9" type="radio" value="c"/> 3·5 + 4·6</label><br/><label><input name="q9" type="radio" value="x"/> 3·4 + 5·6</label><br/><label><input name="q9" type="radio" value="x"/> 2(3+4+5+6)</label><br/><label><input name="q9" type="radio" value="x"/> 3·6 + 4·5</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q10.</b> 
+Ptolemy is equality case of:
+<br/><label><input name="q10" type="radio" value="x"/> Triangle inequality</label><br/><label><input name="q10" type="radio" value="x"/> AM-GM inequality</label><br/><label><input name="q10" type="radio" value="c"/> Cauchy-Schwarz</label><br/><label><input name="q10" type="radio" value="x"/> Harmonic mean</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q11.</b> 
+If diagonals satisfy AC·BD = AB·CD in a quadrilateral, then:
+<br/><label><input name="q11" type="radio" value="x"/> Always cyclic</label><br/><label><input name="q11" type="radio" value="x"/> Never cyclic</label><br/><label><input name="q11" type="radio" value="c"/> Possibly cyclic</label><br/><label><input name="q11" type="radio" value="x"/> It is a parallelogram</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q12.</b> 
+If AB·CD + BC·AD = 0, quadrilateral is:
+<br/><label><input name="q12" type="radio" value="c"/> Impossible</label><br/><label><input name="q12" type="radio" value="x"/> Right-angled</label><br/><label><input name="q12" type="radio" value="x"/> Self-intersecting</label><br/><label><input name="q12" type="radio" value="x"/> Square</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q13.</b> 
+Ptolemy is used to derive:
+<br/><label><input name="q13" type="radio" value="c"/> Law of Cosines</label><br/><label><input name="q13" type="radio" value="x"/> Law of Sines</label><br/><label><input name="q13" type="radio" value="x"/> Power of point</label><br/><label><input name="q13" type="radio" value="x"/> Angle bisector theorem</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q14.</b> 
+If AB = BC = CD = DA, then AC·BD =?
+<br/><label><input name="q14" type="radio" value="c"/> 2a²</label><br/><label><input name="q14" type="radio" value="x"/> 4a²</label><br/><label><input name="q14" type="radio" value="x"/> a²</label><br/><label><input name="q14" type="radio" value="x"/> a√2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q15.</b> 
+If Ptolemy holds with reversed inequality, quadrilateral is:
+<br/><label><input name="q15" type="radio" value="x"/> Concave</label><br/><label><input name="q15" type="radio" value="x"/> Tangent</label><br/><label><input name="q15" type="radio" value="c"/> Non-cyclic</label><br/><label><input name="q15" type="radio" value="x"/> Trapezoid</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q16.</b> 
+Which quadrilateral always satisfies reverse Ptolemy inequality?
+<br/><label><input name="q16" type="radio" value="x"/> Cyclic</label><br/><label><input name="q16" type="radio" value="c"/> Non-cyclic</label><br/><label><input name="q16" type="radio" value="x"/> Kite</label><br/><label><input name="q16" type="radio" value="x"/> Rectangle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q17.</b> 
+Cyclic quadrilateral with equal diagonals must be:
+<br/><label><input name="q17" type="radio" value="x"/> Square</label><br/><label><input name="q17" type="radio" value="x"/> Rectangle</label><br/><label><input name="q17" type="radio" value="c"/> Isosceles trapezoid</label><br/><label><input name="q17" type="radio" value="x"/> Rhombus</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q18.</b> 
+If Ptolemy used in coordinate geometry, diagonal product corresponds to:
+<br/><label><input name="q18" type="radio" value="x"/> Dot product</label><br/><label><input name="q18" type="radio" value="c"/> Cross product</label><br/><label><input name="q18" type="radio" value="x"/> Determinant</label><br/><label><input name="q18" type="radio" value="x"/> Midpoint property</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q19.</b> 
+Ptolemy theorem used to show:
+<br/><label><input name="q19" type="radio" value="x"/> Arc length equality</label><br/><label><input name="q19" type="radio" value="c"/> Chord product relation</label><br/><label><input name="q19" type="radio" value="x"/> Inscribed angle theorem</label><br/><label><input name="q19" type="radio" value="x"/> Cosine identity</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q20.</b> 
+If a quadrilateral is cyclic and symmetric, diagonals satisfy:
+<br/><label><input name="q20" type="radio" value="c"/> AC = BD</label><br/><label><input name="q20" type="radio" value="x"/> AC + BD = P</label><br/><label><input name="q20" type="radio" value="x"/> AC·BD = 0</label><br/><label><input name="q20" type="radio" value="x"/> AC² = BD</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li>
+<li><div class="en"><b>Q1.</b> 
+Radius of the nine-point circle is?
+<br/><label><input name="q1" type="radio" value="x"/> R</label><br/><label><input name="q1" type="radio" value="c"/> R/2</label><br/><label><input name="q1" type="radio" value="x"/> 2R</label><br/><label><input name="q1" type="radio" value="x"/> r</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q2.</b> 
+The center of the nine-point circle (N) lies at the midpoint of?
+<br/><label><input name="q2" type="radio" value="c"/> OH</label><br/><label><input name="q2" type="radio" value="x"/> OG</label><br/><label><input name="q2" type="radio" value="x"/> HG</label><br/><label><input name="q2" type="radio" value="x"/> AO</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q3.</b> 
+Nine-point circle passes through the midpoints of?
+<br/><label><input name="q3" type="radio" value="x"/> All medians</label><br/><label><input name="q3" type="radio" value="x"/> All altitudes</label><br/><label><input name="q3" type="radio" value="c"/> All sides</label><br/><label><input name="q3" type="radio" value="x"/> Angle bisectors</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q4.</b> 
+Nine-point circle passes through the feet of?
+<br/><label><input name="q4" type="radio" value="x"/> Medians</label><br/><label><input name="q4" type="radio" value="c"/> Altitudes</label><br/><label><input name="q4" type="radio" value="x"/> Circumradius</label><br/><label><input name="q4" type="radio" value="x"/> Angle bisectors</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q5.</b> 
+Which point lies on the nine-point circle?
+<br/><label><input name="q5" type="radio" value="x"/> Centroid</label><br/><label><input name="q5" type="radio" value="x"/> Circumcenter</label><br/><label><input name="q5" type="radio" value="x"/> Orthocenter</label><br/><label><input name="q5" type="radio" value="c"/> Euler points</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q6.</b> 
+Reflection of orthocenter across any side lies on?
+<br/><label><input name="q6" type="radio" value="x"/> Incircle</label><br/><label><input name="q6" type="radio" value="c"/> Circumcircle</label><br/><label><input name="q6" type="radio" value="x"/> Excircle</label><br/><label><input name="q6" type="radio" value="x"/> Inner bisector</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q7.</b> 
+Distance from circumcenter O to nine-point center N equals?
+<br/><label><input name="q7" type="radio" value="x"/> R</label><br/><label><input name="q7" type="radio" value="c"/> R/2</label><br/><label><input name="q7" type="radio" value="x"/> R/3</label><br/><label><input name="q7" type="radio" value="x"/> R/√2</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q8.</b> 
+Distance from orthocenter H to nine-point center N equals?
+<br/><label><input name="q8" type="radio" value="x"/> R</label><br/><label><input name="q8" type="radio" value="x"/> R/2</label><br/><label><input name="q8" type="radio" value="c"/> R/3</label><br/><label><input name="q8" type="radio" value="x"/> 2R</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q9.</b> 
+Which circle is concentric with nine-point circle?
+<br/><label><input name="q9" type="radio" value="x"/> Incircle</label><br/><label><input name="q9" type="radio" value="x"/> Circumcircle</label><br/><label><input name="q9" type="radio" value="x"/> Feuerbach circle</label><br/><label><input name="q9" type="radio" value="c"/> Euler circle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q10.</b> 
+Feuerbach point is the tangency point of nine-point circle with?
+<br/><label><input name="q10" type="radio" value="x"/> Circumcircle</label><br/><label><input name="q10" type="radio" value="c"/> Incircle</label><br/><label><input name="q10" type="radio" value="x"/> Excircle</label><br/><label><input name="q10" type="radio" value="x"/> Median</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q11.</b> 
+Nine-point circle is homothetic to circumcircle with ratio?
+<br/><label><input name="q11" type="radio" value="x"/> 2:1</label><br/><label><input name="q11" type="radio" value="c"/> 1:2</label><br/><label><input name="q11" type="radio" value="x"/> 3:1</label><br/><label><input name="q11" type="radio" value="x"/> 1:4</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q12.</b> 
+Midpoints of AH, BH, CH lie on?
+<br/><label><input name="q12" type="radio" value="x"/> Incircle</label><br/><label><input name="q12" type="radio" value="x"/> Circumcircle</label><br/><label><input name="q12" type="radio" value="c"/> Nine-point circle</label><br/><label><input name="q12" type="radio" value="x"/> Apollonian circle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q13.</b> 
+If triangle is equilateral, nine-point center equals?
+<br/><label><input name="q13" type="radio" value="x"/> Centroid</label><br/><label><input name="q13" type="radio" value="x"/> Circumcenter</label><br/><label><input name="q13" type="radio" value="x"/> Orthocenter</label><br/><label><input name="q13" type="radio" value="c"/> All same</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q14.</b> 
+Euler line connects which points?
+<br/><label><input name="q14" type="radio" value="x"/> A,B,C</label><br/><label><input name="q14" type="radio" value="c"/> O,G,H</label><br/><label><input name="q14" type="radio" value="x"/> I,N,S</label><br/><label><input name="q14" type="radio" value="x"/> N,O,A</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q15.</b> 
+Nine-point circle radius formula in terms of sides is?
+<br/><label><input name="q15" type="radio" value="x"/> abc/(4Δ)</label><br/><label><input name="q15" type="radio" value="c"/> abc/(8Δ)</label><br/><label><input name="q15" type="radio" value="x"/> Δ/s</label><br/><label><input name="q15" type="radio" value="x"/> √(s(s−a)(s−b)(s−c))</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q16.</b> 
+Nine-point circle touches which excircle?
+<br/><label><input name="q16" type="radio" value="x"/> Excircle opposite A</label><br/><label><input name="q16" type="radio" value="x"/> Excircle opposite B</label><br/><label><input name="q16" type="radio" value="x"/> Excircle opposite C</label><br/><label><input name="q16" type="radio" value="c"/> All excircles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q17.</b> 
+Which triangle center NEVER lies on nine-point circle?
+<br/><label><input name="q17" type="radio" value="x"/> Euler points</label><br/><label><input name="q17" type="radio" value="c"/> I (incenter)</label><br/><label><input name="q17" type="radio" value="x"/> Midpoints of sides</label><br/><label><input name="q17" type="radio" value="x"/> Feet of altitudes</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q18.</b> 
+Nine-point circle is also known as?
+<br/><label><input name="q18" type="radio" value="c"/> Euler circle</label><br/><label><input name="q18" type="radio" value="x"/> Cosine circle</label><br/><label><input name="q18" type="radio" value="x"/> Isosceles circle</label><br/><label><input name="q18" type="radio" value="x"/> Apollonius circle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q19.</b> 
+Radius ratio R : r_9 equals?
+<br/><label><input name="q19" type="radio" value="x"/> 1 : 1</label><br/><label><input name="q19" type="radio" value="c"/> 2 : 1</label><br/><label><input name="q19" type="radio" value="x"/> 1 : 2</label><br/><label><input name="q19" type="radio" value="x"/> 3 : 1</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q20.</b> 
+If nine-point circle = incircle, triangle must be?
+<br/><label><input name="q20" type="radio" value="x"/> Acute</label><br/><label><input name="q20" type="radio" value="x"/> Right</label><br/><label><input name="q20" type="radio" value="c"/> Equilateral</label><br/><label><input name="q20" type="radio" value="x"/> Isosceles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li>
+<li><div class="en"><b>Q1.</b> 
+Inscribed angle equals?
+<br/><label><input name="q1" type="radio" value="x"/> Central angle</label><br/><label><input name="q1" type="radio" value="c"/> Half central angle</label><br/><label><input name="q1" type="radio" value="x"/> Twice central angle</label><br/><label><input name="q1" type="radio" value="x"/> Arc length</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q2.</b> 
+Angle in a semicircle is always?
+<br/><label><input name="q2" type="radio" value="x"/> 45°</label><br/><label><input name="q2" type="radio" value="x"/> 60°</label><br/><label><input name="q2" type="radio" value="c"/> 90°</label><br/><label><input name="q2" type="radio" value="x"/> 180°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q3.</b> 
+Angles subtended by same chord on same segment are?
+<br/><label><input name="q3" type="radio" value="x"/> Different</label><br/><label><input name="q3" type="radio" value="x"/> Supplementary</label><br/><label><input name="q3" type="radio" value="x"/> Complementary</label><br/><label><input name="q3" type="radio" value="c"/> Equal</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q4.</b> 
+Central angle subtended by arc AB equals?
+<br/><label><input name="q4" type="radio" value="x"/> ½∠ACB</label><br/><label><input name="q4" type="radio" value="c"/> 2∠ACB</label><br/><label><input name="q4" type="radio" value="x"/> ∠ACB</label><br/><label><input name="q4" type="radio" value="x"/> 90°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q5.</b> 
+If chord AB = chord CD, then?
+<br/><label><input name="q5" type="radio" value="x"/> Arcs unequal</label><br/><label><input name="q5" type="radio" value="c"/> Angles equal</label><br/><label><input name="q5" type="radio" value="x"/> Angles supplementary</label><br/><label><input name="q5" type="radio" value="x"/> No relation</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q6.</b> 
+If two arcs equal, their central angles are?
+<br/><label><input name="q6" type="radio" value="c"/> Equal</label><br/><label><input name="q6" type="radio" value="x"/> Different</label><br/><label><input name="q6" type="radio" value="x"/> Right angles</label><br/><label><input name="q6" type="radio" value="x"/> Supplementary</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q7.</b> 
+If a tangent and chord meet at point A, angle between them equals?
+<br/><label><input name="q7" type="radio" value="c"/> Angle in opposite segment</label><br/><label><input name="q7" type="radio" value="x"/> Central angle</label><br/><label><input name="q7" type="radio" value="x"/> Arc sum</label><br/><label><input name="q7" type="radio" value="x"/> π/3</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q8.</b> 
+Power of point: If secant intersects circle at points A,B,C,D then?
+<br/><label><input name="q8" type="radio" value="x"/> AB = CD</label><br/><label><input name="q8" type="radio" value="c"/> AB·AC = AD·BC</label><br/><label><input name="q8" type="radio" value="x"/> AB + AD = AC + BC</label><br/><label><input name="q8" type="radio" value="x"/> AB = AC</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q9.</b> 
+If chords intersect internally, then?
+<br/><label><input name="q9" type="radio" value="c"/> AE·EB = CE·ED</label><br/><label><input name="q9" type="radio" value="x"/> AB = CD</label><br/><label><input name="q9" type="radio" value="x"/> Arcs equal</label><br/><label><input name="q9" type="radio" value="x"/> Angles equal</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q10.</b> 
+If exterior angle with tangent at A subtends arc BCA then angle equals?
+<br/><label><input name="q10" type="radio" value="c"/> ½ arc BCA</label><br/><label><input name="q10" type="radio" value="x"/> arc BCA</label><br/><label><input name="q10" type="radio" value="x"/> 2 arc BCA</label><br/><label><input name="q10" type="radio" value="x"/> 0</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q11.</b> 
+Angle between two chords equals?
+<br/><label><input name="q11" type="radio" value="c"/> Half arc difference</label><br/><label><input name="q11" type="radio" value="x"/> Sum of arcs</label><br/><label><input name="q11" type="radio" value="x"/> Arc ratio</label><br/><label><input name="q11" type="radio" value="x"/> Central angle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q12.</b> 
+If a chord increases in length while center fixed, angle it subtends?
+<br/><label><input name="q12" type="radio" value="x"/> Decreases</label><br/><label><input name="q12" type="radio" value="c"/> Increases</label><br/><label><input name="q12" type="radio" value="x"/> Constant</label><br/><label><input name="q12" type="radio" value="x"/> Zero</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q13.</b> 
+If ∠ABC = 40°, arc AC equals?
+<br/><label><input name="q13" type="radio" value="x"/> 20°</label><br/><label><input name="q13" type="radio" value="x"/> 40°</label><br/><label><input name="q13" type="radio" value="c"/> 80°</label><br/><label><input name="q13" type="radio" value="x"/> 100°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q14.</b> 
+If diameter AB subtends ∠ACB, that angle equals?
+<br/><label><input name="q14" type="radio" value="x"/> 30°</label><br/><label><input name="q14" type="radio" value="x"/> 60°</label><br/><label><input name="q14" type="radio" value="c"/> 90°</label><br/><label><input name="q14" type="radio" value="x"/> 120°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q15.</b> 
+If arc length increases, central angle?
+<br/><label><input name="q15" type="radio" value="x"/> Decreases</label><br/><label><input name="q15" type="radio" value="x"/> Constant</label><br/><label><input name="q15" type="radio" value="c"/> Increases</label><br/><label><input name="q15" type="radio" value="x"/> Zero</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q16.</b> 
+If chord AB subtends angle θ at center, at circumference it is?
+<br/><label><input name="q16" type="radio" value="x"/> θ</label><br/><label><input name="q16" type="radio" value="x"/> 2θ</label><br/><label><input name="q16" type="radio" value="c"/> θ/2</label><br/><label><input name="q16" type="radio" value="x"/> 180°−θ</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q17.</b> 
+Equal chords lie?
+<br/><label><input name="q17" type="radio" value="c"/> At equal distances from center</label><br/><label><input name="q17" type="radio" value="x"/> At different distances</label><br/><label><input name="q17" type="radio" value="x"/> On diameter</label><br/><label><input name="q17" type="radio" value="x"/> Anywhere</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q18.</b> 
+If AC diameter, ∠ABC=
+<br/><label><input name="q18" type="radio" value="x"/> 45°</label><br/><label><input name="q18" type="radio" value="x"/> 60°</label><br/><label><input name="q18" type="radio" value="c"/> 90°</label><br/><label><input name="q18" type="radio" value="x"/> 180°</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q19.</b> 
+If tangent at A and chord AB form acute angle, that equals?
+<br/><label><input name="q19" type="radio" value="c"/> Angle in alternate segment</label><br/><label><input name="q19" type="radio" value="x"/> Half arc AB</label><br/><label><input name="q19" type="radio" value="x"/> Arc AB</label><br/><label><input name="q19" type="radio" value="x"/> Central angle</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q20.</b> 
+If two inscribed angles intercept same arc, ratio equals?
+<br/><label><input name="q20" type="radio" value="x"/> 2:1</label><br/><label><input name="q20" type="radio" value="x"/> ½:1</label><br/><label><input name="q20" type="radio" value="c"/> 1:1</label><br/><label><input name="q20" type="radio" value="x"/> 0</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li>
+<li><div class="en"><b>Q1.</b> 
+In an acute triangle, orthocenter lies?
+<br/><label><input name="q1" type="radio" value="c"/> Inside</label><br/><label><input name="q1" type="radio" value="x"/> Outside</label><br/><label><input name="q1" type="radio" value="x"/> On vertex</label><br/><label><input name="q1" type="radio" value="x"/> On midpoint</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q2.</b> 
+In an obtuse triangle, circumcenter lies?
+<br/><label><input name="q2" type="radio" value="x"/> Inside</label><br/><label><input name="q2" type="radio" value="c"/> Outside</label><br/><label><input name="q2" type="radio" value="x"/> On side</label><br/><label><input name="q2" type="radio" value="x"/> At orthocenter</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q3.</b> 
+In a right triangle, circumcenter is?
+<br/><label><input name="q3" type="radio" value="c"/> Midpoint of hypotenuse</label><br/><label><input name="q3" type="radio" value="x"/> Vertex</label><br/><label><input name="q3" type="radio" value="x"/> Centroid</label><br/><label><input name="q3" type="radio" value="x"/> Orthocenter</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q4.</b> 
+If ∠A &gt; 90°, altitude from A falls?
+<br/><label><input name="q4" type="radio" value="x"/> Inside BC</label><br/><label><input name="q4" type="radio" value="c"/> Outside BC</label><br/><label><input name="q4" type="radio" value="x"/> On midpoint</label><br/><label><input name="q4" type="radio" value="x"/> Undefined</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q5.</b> 
+If a² &gt; b² + c², triangle is?
+<br/><label><input name="q5" type="radio" value="x"/> Acute</label><br/><label><input name="q5" type="radio" value="x"/> Right</label><br/><label><input name="q5" type="radio" value="c"/> Obtuse at A</label><br/><label><input name="q5" type="radio" value="x"/> Isosceles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q6.</b> 
+If a² = b² + c², then?
+<br/><label><input name="q6" type="radio" value="x"/> Obtuse</label><br/><label><input name="q6" type="radio" value="x"/> Acute</label><br/><label><input name="q6" type="radio" value="c"/> Right at A</label><br/><label><input name="q6" type="radio" value="x"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q7.</b> 
+If circumcenter lies inside triangle, triangle must be?
+<br/><label><input name="q7" type="radio" value="c"/> Acute</label><br/><label><input name="q7" type="radio" value="x"/> Obtuse</label><br/><label><input name="q7" type="radio" value="x"/> Right</label><br/><label><input name="q7" type="radio" value="x"/> Any</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q8.</b> 
+If orthocenter lies outside, triangle is?
+<br/><label><input name="q8" type="radio" value="x"/> Acute</label><br/><label><input name="q8" type="radio" value="c"/> Obtuse</label><br/><label><input name="q8" type="radio" value="x"/> Right</label><br/><label><input name="q8" type="radio" value="x"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q9.</b> 
+Longest side is opposite?
+<br/><label><input name="q9" type="radio" value="x"/> Smallest angle</label><br/><label><input name="q9" type="radio" value="c"/> Largest angle</label><br/><label><input name="q9" type="radio" value="x"/> Right angle</label><br/><label><input name="q9" type="radio" value="x"/> Median</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q10.</b> 
+If ∠A = 120°, projection of BC on BA is?
+<br/><label><input name="q10" type="radio" value="x"/> Positive</label><br/><label><input name="q10" type="radio" value="x"/> Zero</label><br/><label><input name="q10" type="radio" value="c"/> Negative</label><br/><label><input name="q10" type="radio" value="x"/> Equal to AB</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q11.</b> 
+If altitude equals median, triangle is?
+<br/><label><input name="q11" type="radio" value="x"/> Right</label><br/><label><input name="q11" type="radio" value="x"/> Obtuse</label><br/><label><input name="q11" type="radio" value="c"/> Isosceles</label><br/><label><input name="q11" type="radio" value="x"/> Acute</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q12.</b> 
+If triangle has one angle &lt; 30°, opposite side is?
+<br/><label><input name="q12" type="radio" value="x"/> Longest</label><br/><label><input name="q12" type="radio" value="c"/> Shortest</label><br/><label><input name="q12" type="radio" value="x"/> Equal to other sides</label><br/><label><input name="q12" type="radio" value="x"/> Zero</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q13.</b> 
+If a &gt; b &gt; c, then ∠A?
+<br/><label><input name="q13" type="radio" value="x"/> Smallest</label><br/><label><input name="q13" type="radio" value="c"/> Largest</label><br/><label><input name="q13" type="radio" value="x"/> Right</label><br/><label><input name="q13" type="radio" value="x"/> Acute always</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q14.</b> 
+Altitude longest in?
+<br/><label><input name="q14" type="radio" value="x"/> Acute</label><br/><label><input name="q14" type="radio" value="x"/> Right</label><br/><label><input name="q14" type="radio" value="c"/> Obtuse</label><br/><label><input name="q14" type="radio" value="x"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q15.</b> 
+If ∠B = 90°, orthocenter is?
+<br/><label><input name="q15" type="radio" value="c"/> At B</label><br/><label><input name="q15" type="radio" value="x"/> Midpoint of AC</label><br/><label><input name="q15" type="radio" value="x"/> Inside</label><br/><label><input name="q15" type="radio" value="x"/> Outside</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q16.</b> 
+Circumradius R satisfies R &gt; a/2 for?
+<br/><label><input name="q16" type="radio" value="x"/> Right triangle</label><br/><label><input name="q16" type="radio" value="c"/> Obtuse triangle</label><br/><label><input name="q16" type="radio" value="x"/> Acute triangle</label><br/><label><input name="q16" type="radio" value="x"/> Equilateral</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q17.</b> 
+If inradius r is maximum, triangle is?
+<br/><label><input name="q17" type="radio" value="x"/> Right</label><br/><label><input name="q17" type="radio" value="x"/> Obtuse</label><br/><label><input name="q17" type="radio" value="c"/> Equilateral</label><br/><label><input name="q17" type="radio" value="x"/> Scalene</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q18.</b> 
+Triangle inequality fails when?
+<br/><label><input name="q18" type="radio" value="x"/> a+b &gt; c</label><br/><label><input name="q18" type="radio" value="x"/> a+b = c</label><br/><label><input name="q18" type="radio" value="c"/> a+b &lt; c</label><br/><label><input name="q18" type="radio" value="x"/> b+c &gt; a</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q19.</b> 
+If two angles are acute, the third is?
+<br/><label><input name="q19" type="radio" value="c"/> Acute</label><br/><label><input name="q19" type="radio" value="x"/> Right</label><br/><label><input name="q19" type="radio" value="x"/> Obtuse</label><br/><label><input name="q19" type="radio" value="x"/> Indeterminate</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li><li><div class="en"><b>Q20.</b> 
+If all altitudes are inside triangle, triangle is?
+<br/><label><input name="q20" type="radio" value="c"/> Acute</label><br/><label><input name="q20" type="radio" value="x"/> Right</label><br/><label><input name="q20" type="radio" value="x"/> Obtuse</label><br/><label><input name="q20" type="radio" value="x"/> Isosceles</label><br/></div><div class="bn"><b>বাংলা সংস্করণ:</b><br/>এই প্রশ্নের বাংলা অনুবাদ এখানে থাকবে।</div><button class="expbtn" onclick="toggleExplanation(this)" style="margin-top:6px;">Show Explanation</button><div class="explanation" style="display:none; margin-top:8px; padding:8px; border:1px solid #aaa; background:#f9f9f9;">Explanation: এখানে প্রতিটি প্রশ্নের ধাপে ধাপে ব্যাখ্যা যুক্ত করা হবে।</div></li>
+</ol>
+<button class="ctrl-btn" onclick="grade()">Submit &amp; Highlight</button>
+<p id="score"></p>
+<script>
+function toggleExplanation(btn){
+  let box = btn.nextElementSibling;
+  if(box.style.display === "none"){
+     box.style.display="block";
+     btn.textContent="Hide Explanation";
+  } else {
+     box.style.display="none";
+     btn.textContent="Show Explanation";
+  }
+}
+</script></body>
+</html>

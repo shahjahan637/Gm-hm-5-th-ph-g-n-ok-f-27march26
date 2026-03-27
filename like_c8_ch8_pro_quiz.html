@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 4 – Geometric Drawing | Advanced Pro Quiz</title>
+<style>
+body{font-family:Arial;padding:20px;background:#f5f5f5;}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px;}
+.question{margin-bottom:20px;padding:15px;border:1px solid #ccc;border-radius:8px;background:#fafafa;}
+.options label{display:block;margin:5px 0;padding:8px;border:1px solid #ddd;border-radius:6px;cursor:pointer;}
+.correct{background:#c8f7c5;}
+.incorrect{background:#f7c5c5;}
+button{padding:10px 20px;border:none;border-radius:6px;cursor:pointer;margin:5px;}
+</style>
+<script>
+function checkQuiz(){
+  document.querySelectorAll('.question').forEach(q=>{
+    let ans=q.dataset.ans;
+    let selected=q.querySelector('input[type=radio]:checked');
+    if(selected){
+      if(selected.value===ans){selected.parentElement.classList.add('correct');}
+      else{selected.parentElement.classList.add('incorrect');}
+    }
+  });
+}
+function resetQuiz(){
+  document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+  document.querySelectorAll('.correct,.incorrect').forEach(c=>c.classList.remove('correct','incorrect'));
+}
+</script>
+</head>
+<body>
+<div class="container">
+<h1>Chapter 4 – Geometric Drawing<br>Advanced Pro HTML Quiz</h1>
+<div class="question" data-ans="120°"><b>১. 60° এর অধিক-সম্পূরক কোণ কত?</b><div class="options"><label><input type="radio" name="q1" value="30°"> 30°</label><label><input type="radio" name="q1" value="60°"> 60°</label><label><input type="radio" name="q1" value="120°"> 120°</label><label><input type="radio" name="q1" value="180°"> 180°</label></div></div><div class="question" data-ans="27"><b>২. তিন বৃত্তের ব্যাসার্ধ যোগফল থেকে পরিধি কত? (৩.৫, ৪.৫, ৫.৫)</b><div class="options"><label><input type="radio" name="q2" value="54"> 54</label><label><input type="radio" name="q2" value="40.5"> 40.5</label><label><input type="radio" name="q2" value="27"> 27</label><label><input type="radio" name="q2" value="13"> 13</label></div></div><div class="question" data-ans="45°"><b>৩. যদি AC = AD হয় তবে ∠ADC কত?</b><div class="options"><label><input type="radio" name="q3" value="30°"> 30°</label><label><input type="radio" name="q3" value="45°"> 45°</label><label><input type="radio" name="q3" value="60°"> 60°</label><label><input type="radio" name="q3" value="75°"> 75°</label></div></div><div class="question" data-ans="1:1"><b>৪. ∆ADC ও ∆AEC – কোন অনুপাত সঠিক?</b><div class="options"><label><input type="radio" name="q4" value="2:1"> 2:1</label><label><input type="radio" name="q4" value="1:1"> 1:1</label><label><input type="radio" name="q4" value="1:2"> 1:2</label><label><input type="radio" name="q4" value="√2:1"> √2:1</label></div></div><div class="question" data-ans="4"><b>৫. স্পর্শক TQ ও TR দৈর্ঘ্য কত? (OT=5, OQ=3)</b><div class="options"><label><input type="radio" name="q5" value="3"> 3</label><label><input type="radio" name="q5" value="4"> 4</label><label><input type="radio" name="q5" value="5"> 5</label><label><input type="radio" name="q5" value="6"> 6</label></div></div><div class="question" data-ans="140°"><b>৬. 40° এর অধিক-সম্পূরক কোণ কত?</b><div class="options"><label><input type="radio" name="q6" value="75°"> 75°</label><label><input type="radio" name="q6" value="70°"> 70°</label><label><input type="radio" name="q6" value="65°"> 65°</label><label><input type="radio" name="q6" value="60°"> 60°</label></div></div><div class="question" data-ans="তৃতীয় বাহু"><b>৭. ত্রিভুজের দুই বাহুর যোগ কিসের চেয়ে বড়?</b><div class="options"><label><input type="radio" name="q7" value="সমান"> সমান</label><label><input type="radio" name="q7" value="তৃতীয় বাহু"> তৃতীয় বাহু</label><label><input type="radio" name="q7" value="অর্ধেক"> অর্ধেক</label><label><input type="radio" name="q7" value="দ্বিগুণ"> দ্বিগুণ</label></div></div><div class="question" data-ans="√(OT²–r²)"><b>৮. স্পর্শকের দৈর্ঘ্য কীভাবে পাওয়া যায়?</b><div class="options"><label><input type="radio" name="q8" value="a+b"> a+b</label><label><input type="radio" name="q8" value="√(OT²–r²)"> √(OT²–r²)</label><label><input type="radio" name="q8" value="OT+r"> OT+r</label><label><input type="radio" name="q8" value="2r"> 2r</label></div></div><div class="question" data-ans="110°"><b>৯. 70° এর অধিক-সম্পূরক কোণ কত?</b><div class="options"><label><input type="radio" name="q9" value="110°"> 110°</label><label><input type="radio" name="q9" value="55°"> 55°</label><label><input type="radio" name="q9" value="20°"> 20°</label><label><input type="radio" name="q9" value="10°"> 10°</label></div></div><div class="question" data-ans="1,2,3"><b>১০. কোন ত্রিভুজ নির্মাণ অসম্ভব?</b><div class="options"><label><input type="radio" name="q10" value="1,2,3"> 1,2,3</label><label><input type="radio" name="q10" value="5,6,7"> 5,6,7</label><label><input type="radio" name="q10" value="6,8,10"> 6,8,10</label><label><input type="radio" name="q10" value="3,4,5"> 3,4,5</label></div></div>
+<button onclick="checkQuiz()">Check Answers</button>
+<button onclick="resetQuiz()">Reset</button>
+</div>
+</body>
+</html>

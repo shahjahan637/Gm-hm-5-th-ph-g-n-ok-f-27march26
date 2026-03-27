@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Layout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <div class="max-w-4xl mx-auto p-6 bg-white shadow-md rounded-lg">
+    <!-- Cart Header -->
+    <h1 class="text-2xl font-semibold text-gray-800 mb-6">All items (3)</h1>
+
+    <!-- Cart Items List -->
+    <div class="space-y-6">
+      <!-- Cart Item 1 -->
+      <div class="flex items-center justify-between border-b pb-4">
+        <div class="flex items-center space-x-4">
+          <img src="https://via.placeholder.com/100" alt="Product 1" class="w-24 h-24 object-cover rounded-md">
+          <div>
+            <p class="text-lg font-semibold text-gray-800">ছোটদের পবিত্র কুরআনের কাহিনী - ২</p>
+            <p class="text-sm text-gray-500">৳120 X 1</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="bg-gray-200 p-2 rounded-full">-</button>
+          <span class="text-lg font-semibold text-gray-800">1</span>
+          <button class="bg-gray-200 p-2 rounded-full">+</button>
+          <span class="text-lg font-semibold text-gray-800">৳120</span>
+          <button class="text-red-500">🗑️</button>
+        </div>
+      </div>
+
+      <!-- Cart Item 2 -->
+      <div class="flex items-center justify-between border-b pb-4">
+        <div class="flex items-center space-x-4">
+          <img src="https://via.placeholder.com/100" alt="Product 2" class="w-24 h-24 object-cover rounded-md">
+          <div>
+            <p class="text-lg font-semibold text-gray-800">Mammy pokopants baby diaper XXL- 56 Pcs</p>
+            <p class="text-sm text-gray-500">৳212 X 1</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="bg-gray-200 p-2 rounded-full">-</button>
+          <span class="text-lg font-semibold text-gray-800">1</span>
+          <button class="bg-gray-200 p-2 rounded-full">+</button>
+          <span class="text-lg font-semibold text-gray-800">৳212</span>
+          <button class="text-red-500">🗑️</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Total Section -->
+    <div class="flex justify-between items-center mt-6">
+      <span class="text-xl font-semibold text-gray-800">Total</span>
+      <span class="text-xl font-semibold text-gray-800">৳332</span>
+    </div>
+  </div>
+
+</body>
+</html>

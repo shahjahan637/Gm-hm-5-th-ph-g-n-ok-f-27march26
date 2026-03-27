@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Pro HTML Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        h2 { text-align: center; color: #333; }
+        .question { margin-bottom: 20px; }
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        .options li input { margin-right: 10px; }
+        .submit-btn { width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 18px; }
+        .submit-btn:hover { background-color: #45a049; }
+        .timer { text-align: right; font-size: 18px; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Advanced Pro HTML Quiz</h2>
+        <div id="timer" class="timer">Time remaining: <span id="time">00:00</span></div>
+        <form id="quizForm">
+
+        <div class="question">
+            <p><strong>1. Let f(x) = x³ + 2x - 5. Which of the following is NOT a valid property of its inverse function f⁻¹(x)?<br> ধরা হোক f(x) = x³ + 2x - 5। নিচের কোনটি এর বিপরীত ফাংশন f⁻¹(x)-এর বৈধ গুণাবলী নয়?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q0" value="f⁻¹(f(x)) = x" required> f⁻¹(f(x)) = x <br>
+                    f⁻¹(f(x)) = x 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q0" value="f(f⁻¹(x)) = x" required> f(f⁻¹(x)) = x <br>
+                    f(f⁻¹(x)) = x 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q0" value="f⁻¹(x) is continuous for all real numbers" required> f⁻¹(x) is continuous for all real numbers <br>
+                    f⁻¹(x) সব বাস্তব সংখ্যার জন্য অবিচ্ছিন্ন 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q0" value="f⁻¹(x) = 3x² - 2" required> f⁻¹(x) = 3x² - 2 <br>
+                    f⁻¹(x) = 3x² - 2 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>2. Given two relations R = {(1, 2), (2, 3), (3, 4)} and S = {(2, 5), (3, 6)}, what is the composition S ∘ R?<br> ধরা হোক দুটি সম্পর্ক R = {(1, 2), (2, 3), (3, 4)} এবং S = {(2, 5), (3, 6)}। তাহলে S ∘ R এর সংমিশ্রণ কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q1" value="{(1, 5), (2, 6), (3, 5)}" required> {(1, 5), (2, 6), (3, 5)} <br>
+                    {(1, 5), (2, 6), (3, 5)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q1" value="{(1, 6), (2, 5), (3, 6)}" required> {(1, 6), (2, 5), (3, 6)} <br>
+                    {(1, 6), (2, 5), (3, 6)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q1" value="{(1, 5), (2, 6), (3, 7)}" required> {(1, 5), (2, 6), (3, 7)} <br>
+                    {(1, 5), (2, 6), (3, 7)} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q1" value="{(2, 5), (3, 6)}" required> {(2, 5), (3, 6)} <br>
+                    {(2, 5), (3, 6)} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>3. Let A = {2, 4, 6}, B = {1, 3, 5}, and C = {0, 1, 2, 3, 4}. What is the result of (A ∪ B) ∩ C?<br> ধরা হোক A = {2, 4, 6}, B = {1, 3, 5}, এবং C = {0, 1, 2, 3, 4}। তাহলে (A ∪ B) ∩ C এর ফলাফল কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q2" value="{2, 4}" required> {2, 4} <br>
+                    {2, 4} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q2" value="{1, 3, 5}" required> {1, 3, 5} <br>
+                    {1, 3, 5} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q2" value="{0, 2, 4}" required> {0, 2, 4} <br>
+                    {0, 2, 4} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q2" value="{2, 4, 6}" required> {2, 4, 6} <br>
+                    {2, 4, 6} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>4. Given a relation R ⊆ A × B, which of the following is true for a reflexive relation?<br> ধরা হোক একটি সম্পর্ক R ⊆ A × B। নিচের কোনটি একটি প্রতিফলিত সম্পর্কের জন্য সঠিক?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q3" value="R = {(a, b) ∈ A × B : a = b}" required> R = {(a, b) ∈ A × B : a = b} <br>
+                    R = {(a, b) ∈ A × B : a = b} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q3" value="R = {(a, b) ∈ A × B : a ≠ b}" required> R = {(a, b) ∈ A × B : a ≠ b} <br>
+                    R = {(a, b) ∈ A × B : a ≠ b} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q3" value="R = {(a, b) ∈ A × B : a ∈ A and b ∈ B}" required> R = {(a, b) ∈ A × B : a ∈ A and b ∈ B} <br>
+                    R = {(a, b) ∈ A × B : a ∈ A এবং b ∈ B} 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q3" value="R = {(a, a) ∈ A × A : a ∈ A}" required> R = {(a, a) ∈ A × A : a ∈ A} <br>
+                    R = {(a, a) ∈ A × A : a ∈ A} 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>5. Which of the following functions is both injective and surjective (bijective) on the set A = ℝ?<br> নিচের কোনটি A = ℝ সেটে ইনজেকটিভ এবং সুরজেকটিভ (বিজেকটিভ) ফাংশন?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q4" value="f(x) = x²" required> f(x) = x² <br>
+                    f(x) = x² 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q4" value="f(x) = 3x + 5" required> f(x) = 3x + 5 <br>
+                    f(x) = 3x + 5 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q4" value="f(x) = sin(x)" required> f(x) = sin(x) <br>
+                    f(x) = sin(x) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q4" value="f(x) = log(x)" required> f(x) = log(x) <br>
+                    f(x) = log(x) 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>6. If f(x) = 1 / (x - 2) and g(x) = √(x + 1), what is the domain of f(x) ∘ g(x)?<br> ধরা হোক f(x) = 1 / (x - 2) এবং g(x) = √(x + 1)। তাহলে f(x) ∘ g(x)-এর ডোমেইন কী হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q5" value="(-∞, -1) ∪ (2, ∞)" required> (-∞, -1) ∪ (2, ∞) <br>
+                    (-∞, -1) ∪ (2, ∞) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q5" value="(-1, ∞)" required> (-1, ∞) <br>
+                    (-1, ∞) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q5" value="(-1, 2)" required> (-1, 2) <br>
+                    (-1, 2) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q5" value="(-1, ∞) ∪ (2, ∞)" required> (-1, ∞) ∪ (2, ∞) <br>
+                    (-1, ∞) ∪ (2, ∞) 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>7. Let f(x) = (2x + 1) / (x - 3). Which of the following represents the inverse of f(x)?<br> ধরা হোক f(x) = (2x + 1) / (x - 3)। নিচের কোনটি f(x)-এর বিপরীত ফাংশন উপস্থাপন করে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q6" value="f⁻¹(x) = (x + 1) / (x - 2)" required> f⁻¹(x) = (x + 1) / (x - 2) <br>
+                    f⁻¹(x) = (x + 1) / (x - 2) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q6" value="f⁻¹(x) = (x - 1) / (x + 2)" required> f⁻¹(x) = (x - 1) / (x + 2) <br>
+                    f⁻¹(x) = (x - 1) / (x + 2) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q6" value="f⁻¹(x) = (x + 3) / (x - 2)" required> f⁻¹(x) = (x + 3) / (x - 2) <br>
+                    f⁻¹(x) = (x + 3) / (x - 2) 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q6" value="f⁻¹(x) = (3x - 1) / (x + 2)" required> f⁻¹(x) = (3x - 1) / (x + 2) <br>
+                    f⁻¹(x) = (3x - 1) / (x + 2) 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>8. Given sets A = {1, 2, 3} and B = {a, b, c, d}, what is the cardinality of the Cartesian product A × B?<br> ধরা হোক A = {1, 2, 3} এবং B = {a, b, c, d}। তাহলে A × B কার্টেসিয়ান গুণফলটির আকার কত হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q7" value="3" required> 3 <br>
+                    3 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q7" value="6" required> 6 <br>
+                    6 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q7" value="12" required> 12 <br>
+                    12 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q7" value="9" required> 9 <br>
+                    9 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>9. If f(x) = 2x - 1 and g(x) = x², what is the value of (f ∘ g)(3)?<br> ধরা হোক f(x) = 2x - 1 এবং g(x) = x²। তাহলে (f ∘ g)(3)-এর মান কত হবে?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q8" value="5" required> 5 <br>
+                    5 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q8" value="11" required> 11 <br>
+                    11 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q8" value="17" required> 17 <br>
+                    17 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q8" value="15" required> 15 <br>
+                    15 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <div class="question">
+            <p><strong>10. Let f(x) = x³ and g(x) = x². Which of the following statements is true about their composition f ∘ g?<br> ধরা হোক f(x) = x³ এবং g(x) = x²। তাদের সংমিশ্রণ f ∘ g সম্পর্কে নিচের কোনটি সঠিক?</strong></p>
+            <ul class="options">
+    
+                <li>
+                    <input type="radio" name="q9" value="f ∘ g is bijective" required> f ∘ g is bijective <br>
+                    f ∘ g বিজেকটিভ 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q9" value="f ∘ g is not injective" required> f ∘ g is not injective <br>
+                    f ∘ g ইনজেকটিভ নয় 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q9" value="f ∘ g is not surjective" required> f ∘ g is not surjective <br>
+                    f ∘ g সুরজেকটিভ নয় 
+                </li>
+        
+                <li>
+                    <input type="radio" name="q9" value="f ∘ g is both injective and surjective" required> f ∘ g is both injective and surjective <br>
+                    f ∘ g ইনজেকটিভ এবং সুরজেকটিভ উভয়ই 
+                </li>
+        
+            </ul>
+        </div>
+    
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+
+<script>
+// Timer functionality
+var time = 600; // 10 minutes timer
+var timerInterval = setInterval(function() {
+    var minutes = Math.floor(time / 60);
+    var seconds = time % 60;
+    document.getElementById("time").textContent = minutes.toString().padStart(2, '0') + ":" + seconds.toString().padStart(2, '0');
+    time--;
+    if (time < 0) {
+        clearInterval(timerInterval);
+        alert("Time's up!");
+        document.getElementById("quizForm").submit();
+    }
+}, 1000);
+
+// Autosave answers
+let quizAnswers = JSON.parse(localStorage.getItem("quizAnswers")) || [];
+document.querySelectorAll('input[type="radio"]').forEach((input) => {
+    input.addEventListener('change', () => {
+        quizAnswers[input.name] = input.value;
+        localStorage.setItem("quizAnswers", JSON.stringify(quizAnswers));
+    });
+});
+
+// Submit quiz
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    let correctAnswers = 0;
+    let answers = [
+        "f⁻¹(x) = (3x - 1) / (x + 2)", 
+        "{(1, 5), (2, 6), (3, 5)}", 
+        "f(x) = 3x + 5", 
+        "f⁻¹(x) = 3x² - 2", 
+        "12", 
+        "(-1, ∞) ∪ (2, ∞)", 
+        "R = {(a, a) ∈ A × A : a ∈ A}", 
+        "17", 
+        "f ∘ g is not injective", 
+        "{2, 4}"
+    ];
+
+    for (let i = 0; i < answers.length; i++) {
+        let selectedAnswer = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selectedAnswer && selectedAnswer.value === answers[i]) {
+            correctAnswers++;
+        }
+    }
+
+    alert(`You answered ${correctAnswers} out of ${answers.length} questions correctly.`);
+});
+</script>
+
+</body>
+</html>
